@@ -2,6 +2,10 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning.
 
+## [1.23.1] - 2026-11-29
+
+- Updated repository CI maintenance tooling and contributor pull request workflow guidelines.
+
 ## [1.23.0] - 2026-11-29
 
 - Added an anonymous in-game **Send Feedback** modal (`CapyFeedbackModal.tsx`, lazily loaded from `CapyGameView.tsx` and accessible from both **About** and **Settings -> Saves & App** alongside the direct **Report a Bug** link) so players can submit bug reports, feature requests, or general feedback to `capyboop/capygame` Issues without needing a GitHub account.
