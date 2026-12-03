@@ -2,7 +2,7 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.55.0] - 2026-12-03 ([`v1.55.0`](https://github.com/capyboop/capygame/compare/57199b4...v1.55.0))
+## [1.55.0] - 2026-12-03 ([`3009c6a`](https://github.com/capyboop/capygame/commit/3009c6a))
 
 - Refactored Capytorio's autopilot tutorial planners onto a shared modular spatial core and unified belt, fluid pipe, heat pipe, power pole, and walking pathfinder so all future Space Age stage tutorials build on one tested foundation. *(Est. ~3d by hand / ~25m AI)*
 - Added a declarative parametric blueprint stamp engine and a data-driven production ratio solver with live factory bottleneck auditing, laying the groundwork for an intelligent guided-tour and factory-optimizer agent all the way to the Shattered Planet endgame. *(Est. ~4d by hand / ~25m AI)*
