@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.50.0] - 2026-12-02 ([`v1.50.0`](https://github.com/capyboop/capygame/compare/be76dc4...v1.50.0))
+## [1.50.1] - 2026-12-02 ([`v1.50.1`](https://github.com/capyboop/capygame/compare/44ee8e7...v1.50.1))
+
+- Moved the Capytorio tutorial autopilot window to a compact top-left dock on desktop screens and collapsed the playback speed buttons into a single speed dropdown so controls stay on one crisp row and leave the center viewport unobstructed while the tutorial builds. *(Est. ~3h by hand / ~10m AI)*
+
+## [1.50.0] - 2026-12-02 ([`44ee8e7`](https://github.com/capyboop/capygame/commit/44ee8e7))
 
 - Expanded Capytorio's WebAssembly map generator from Nauvis alone to all five Space Age planets: Nauvis, Vulcanus, Gleba, Fulgora, and Aquilo. Each world renders its authentic biomes, planetary liquids (water, volcanic lava, wetlands, heavy oil oceans, and ammoniacal seas), native resource patches, and a clear landing pad around spawn. *(Est. ~4d by hand / ~25m AI)*
 - Added all five planets as live orbiting 3D worlds in the CapySol solar system with real WASM-generated surface globes, custom atmospheric lighting, cloud layers, and volcanic lava glow. *(Est. ~3d by hand / ~20m AI)*
