@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.50.1] - 2026-12-02 ([`v1.50.1`](https://github.com/capyboop/capygame/compare/44ee8e7...v1.50.1))
+## [1.50.2] - 2026-12-03 ([`v1.50.2`](https://github.com/capyboop/capygame/compare/b75d62e...v1.50.2))
+
+- Optimized search discovery and social sharing previews for `capyboop.com` by adding real `robots.txt` and `sitemap.xml` crawler files, plain-English page titles and descriptions, Open Graph and Twitter preview cards, structured `schema.org` game metadata, and canonical links on the home, Privacy Policy, and Terms of Service pages. *(Est. ~3h by hand / ~10m AI)*
+
+## [1.50.1] - 2026-12-02 ([`b75d62e`](https://github.com/capyboop/capygame/commit/b75d62e))
 
 - Moved the Capytorio tutorial autopilot window to a compact top-left dock on desktop screens and collapsed the playback speed buttons into a single speed dropdown so controls stay on one crisp row and leave the center viewport unobstructed while the tutorial builds. *(Est. ~3h by hand / ~10m AI)*
 
