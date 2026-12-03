@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.59.4] - 2026-12-03 ([`v1.59.4`](https://github.com/capyboop/capygame/compare/ffeb08b...v1.59.4))
+## [1.59.5] - 2026-12-03 ([`v1.59.5`](https://github.com/capyboop/capygame/compare/404d802...v1.59.5))
+
+- Streamlined pull request automation so verified changes with passing builds and full readiness checks merge and deploy automatically without waiting on manual sign-off, while keeping explicit human-review holds available for changes that need owner intervention. *(Est. ~4h by hand / ~12m AI)*
+
+## [1.59.4] - 2026-12-03 ([`404d802`](https://github.com/capyboop/capygame/commit/404d802))
 
 - Fixed Starter Factory tutorial belt routing so Iron and Copper ore/plate belts no longer cut across the open expansion area in front of off-patch smelting arrays, keeping room ahead of every smelting column clear for effortless furnace expansion. *(Est. ~4h by hand / ~15m AI)*
 - Sped up Steam Power tutorial water pipe laying so long straight pipe runs lay continuously at running speed (with smooth flank walking and bulk pocket crafting in survival mode) instead of pausing slowly one pipe at a time. *(Est. ~3h by hand / ~12m AI)*
