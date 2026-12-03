@@ -2,7 +2,12 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.59.3] - 2026-12-03 ([`v1.59.3`](https://github.com/capyboop/capygame/compare/38e1413...v1.59.3))
+## [1.59.4] - 2026-12-03 ([`v1.59.4`](https://github.com/capyboop/capygame/compare/ffeb08b...v1.59.4))
+
+- Fixed Starter Factory tutorial belt routing so Iron and Copper ore/plate belts no longer cut across the open expansion area in front of off-patch smelting arrays, keeping room ahead of every smelting column clear for effortless furnace expansion. *(Est. ~4h by hand / ~15m AI)*
+- Sped up Steam Power tutorial water pipe laying so long straight pipe runs lay continuously at running speed (with smooth flank walking and bulk pocket crafting in survival mode) instead of pausing slowly one pipe at a time. *(Est. ~3h by hand / ~12m AI)*
+
+## [1.59.3] - 2026-12-03 ([`ffeb08b`](https://github.com/capyboop/capygame/commit/ffeb08b))
 
 - Gave every Capytorio Meadow Sausage Dog body segment its own pair of articulated walking legs and paws that ripple in a traveling millipede-style gait wave from chest to tail, matching the elongated Forest Sanctuary Capybara dachshund body as dogs grow longer carrying oranges. *(Est. ~4h by hand / ~10m AI)*
 
