@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.58.0] - 2026-12-03 ([`v1.58.0`](https://github.com/capyboop/capygame/compare/83e37be...v1.58.0))
+## [1.58.1] - 2026-12-03 ([`v1.58.1`](https://github.com/capyboop/capygame/compare/6f7c7fb...v1.58.1))
+
+- Replaced segmented Sausage Dog torso capsules with a smooth, continuous curved dachshund body that flows seamlessly from chest to rump around tight turns with zero seams, gaps, or zig-zag offsets while keeping carried oranges aligned cleanly along the spine. *(Est. ~1d by hand / ~12m AI)*
+
+## [1.58.0] - 2026-12-03 ([`6f7c7fb`](https://github.com/capyboop/capygame/commit/6f7c7fb))
 
 - Fixed `CapytorioRailRenderer` world-origin alignment (`CAPYTORIO_WORLD_ORIGIN_X/Z`) and camera culling so 3D railways, elevated viaducts, signals, trains, and drivable vehicles render directly on Capytorio Island right where you build them. *(Est. ~1d by hand / ~10m AI)*
 - Added effortless Factorio-style Smart Rail Dragging drawn live as translucent 3-sleeper ghost tracks: hover with the Rail tool to see a live ghost rail under your cursor, hold-drag to route smooth 16-direction curves and elevated overpasses with auto-inferred headings, existing-rail tangent snapping, `[R]` mid-drag heading rotation, `[G]` Ground/Elevated toggle, and `Shift`-drag (or low-stock fallback) for persistent blueprint rail ghosts saved in `v6` saves with zero HUD clutter. *(Est. ~4d by hand / ~25m AI)*
