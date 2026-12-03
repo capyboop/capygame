@@ -2,95 +2,99 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.49.0] - 2026-12-02 (#49)
+## [1.49.1] - 2026-12-02 ([`v1.49.1`](https://github.com/capyboop/capygame/compare/4ebfec6...v1.49.1))
+
+- Preserved clickable commit links across `CHANGELOG.md` when publishing to `capyboop/capygame`, automatically remapping every merged pull request and historical commit link to its matching commit on the public repository so readers can browse changed files for every release directly.
+
+## [1.49.0] - 2026-12-02 ([`dcf1086`](https://github.com/capyboop/capygame/commit/dcf1086))
 
 - Redesigned Iron and Copper mining and smelting in the Smart Starter Factory tutorial into easily expandable, straight-line aligned counter-flow columns. Opposing on-patch drills feed a left-aligned off-patch Splitter and counter-flow center plate belt with an inline buffer chest and underground exit, keeping the far end completely open for adding more drills or furnaces and preventing raw-ore side-loading. *(Est. ~2.5d by hand / ~40m AI)*
 - Upgraded Smart Starter Factory tutorial re-runs so existing Stone mining and Stone brick setups are always adopted and never recreated, and re-running on an existing factory expands existing Iron and Copper mining and smelting lines in place instead of duplicating Stone or the Starter Hub. *(Est. ~2.5d by hand / ~40m AI)*
 - Sped up tutorial belt laying across both the Smart Starter Factory and Coal Power tutorials so the Capybara runs continuously along long straight belt lines without stop-and-aim pauses, placing straight belts as fast as you can run while keeping corners crisp and readable. *(Est. ~2d by hand / ~40m AI)*
 - Hardened tutorial autopilot belt dragging and emergency pole wiring so autopilot corners never retroactively weave unplanned underground belts across unrelated nearby belts or drain starter underground belt stock, and borrowing an unpowered furnace never collides with planned tiles. *(Est. ~2.5d by hand / ~45m AI)*
 
-## [1.48.2] - 2026-12-02 (#48)
+## [1.48.2] - 2026-12-02 ([`13ce2ac`](https://github.com/capyboop/capygame/commit/13ce2ac))
 
 - Added clickable links to all merged pull requests and historical commit hashes in `CHANGELOG.md`, making it easy to jump straight from any release note to its full PR or commit on GitHub. *(Est. ~2h by hand / ~5m AI)*
 - Shortened changelog entries into concise 1--3 sentence plain-English summaries describing what changed and why it helps, leaving detailed implementation notes for pull request descriptions. *(Est. ~2h by hand / ~5m AI)*
 - Updated clean-room mirror export tooling so private commit URLs strip cleanly alongside PR links without creating broken links on the public mirror. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.48.1] - 2026-12-02 (#47)
+## [1.48.1] - 2026-12-02 ([`c903c6d`](https://github.com/capyboop/capygame/commit/c903c6d))
 
 - Fixed Google Drive Sign-In hanging on retries after offline or flaky connections, and preloaded sign-in when opening Save & Cloud Sync so first-click sign-in works reliably on Safari and mobile browsers. *(Est. ~4h by hand / ~10m AI)*
 - Hardened canvas pointer cancellation so interrupted drags and lost touch captures reset cleanly without triggering accidental builds, demolishes, inspections, or jumps. *(Est. ~6h by hand / ~10m AI)*
 - Fixed the return links inside the in-game Privacy Policy and Terms of Service modals so they navigate cleanly instead of loading a nested copy of CapyGame inside the modal. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.48.0] - 2026-12-02 (#46)
+## [1.48.0] - 2026-12-02 ([`7345224`](https://github.com/capyboop/capygame/commit/7345224))
 
 - Updated the Burner mining drill with a dedicated 3D model and one-sided ore output matching Factorio 2.1, plus a new Flip action (`[H]` or HUD buttons) to switch between left and right output. This makes compact opposing drill layouts easy to build and preserves flipped designs across undo, copy/paste, saves, and blueprints. *(Est. ~1.5d by hand / ~25m AI)*
 - Redesigned the Coal Power Plant autopilot tutorial to build a self-powering 6-drill coal mine and a midpoint power row sized for exact boiler fuel demand, with open room to scale toward a full 1:20:40 setup. Re-running the tutorial automatically doubles the existing plant and coal mine in place instead of running duplicate belts. *(Est. ~1w by hand / ~1.5h AI)*
 - Streamlined tutorial travel into a shorter single circuit and added smooth zoom-out fast walking across long distances in both Capytorio tutorials. The camera zooms back in gently on arrival so every building placement stays calm and easy to follow. *(Est. ~4d by hand / ~1h AI)*
 
-## [1.47.1] - 2026-12-02 (#45)
+## [1.47.1] - 2026-12-02 ([`356d96b`](https://github.com/capyboop/capygame/commit/356d96b))
 
 - Removed the heart button above the bottom-right zoom rail to keep camera zoom and flight controls uncluttered. *(Est. ~3h by hand / ~5m AI)*
 - Automatically swapped the top-right tile inspector for a compact Organs dropdown whenever you zoom in to see transparent organs, letting you jump between body systems with a single tap or pin the list open to read descriptions. *(Est. ~1d by hand / ~20m AI)*
 - Adjusted organ-selection camera framing so the entire transparent Capybara stays comfortably centered on both landscape screens and narrow portrait phones. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.47.0] - 2026-12-02 (#44)
+## [1.47.0] - 2026-12-02 ([`4056219`](https://github.com/capyboop/capygame/commit/4056219))
 
 - Added fluid-network and connected-partner highlighting when selecting, hovering, or placing an underground pipe, even with Alt-mode off. Animated tunnel dashes, a pulsing beacon on the linked exit, and partner coordinates in the inspector make long underground plumbing easy to trace at a glance. *(Est. ~2d by hand / ~25m AI)*
 - Added smart underground pipe dragging that automatically places paired entry and exit pipes up to 10 tiles apart, rotates the exit to match your drag direction, and chains seamlessly over longer distances. Dragging clears straight-through regular pipes while preserving T-branches and restoring pulled-back pipes if you shorten or undo. *(Est. ~3d by hand / ~30m AI)*
 
-## [1.46.1] - 2026-12-02 (#40)
+## [1.46.1] - 2026-12-02 ([`393c301`](https://github.com/capyboop/capygame/commit/393c301))
 
 - Started frozen-world Capybara anatomy exploration and the Organs menu earlier as you zoom in, so the full transparent body and all living internal organs are clearly visible even on portrait mobile screens. *(Est. ~1d by hand / ~20m AI)*
 - Redesigned the Organs menu into a compact top-right dropdown with single-tap expand/collapse, scrollable access to all 11 body systems, and quick Orbit, Pan, Reset, and Exit controls that stay clear of mobile zoom buttons and bottom toolbars. *(Est. ~1d by hand / ~20m AI)*
 - Paused outside-world timers, weather, water ripples, and gameplay shortcuts whenever Anatomy Explorer is active, so zooming in to inspect organs never triggers accidental movement, builds, or combo loss. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.46.0] - 2026-12-02 (#41)
+## [1.46.0] - 2026-12-02 ([`9332baf`](https://github.com/capyboop/capygame/commit/9332baf))
 
 - Redesigned Iron mining and smelting in the Smart Starter-Factory tutorial to keep the ore patch clear of furnaces and smelt raw ore in a clean off-patch array. This makes it much easier for players to expand drills and furnaces later without tearing down starter layouts. *(Est. ~2.5d by hand / ~45m AI)*
 - Matched tutorial autopilot walking speed to normal on-foot speed while slowing building placement to a calm, easy-to-follow pace at `1x`. Players can study each placement step comfortably without waiting through sluggish walks, while `4x` remains available for quick runs. *(Est. ~2.5d by hand / ~45m AI)*
 - Added phase goals and collapsible "Why" engineering notes in the tutorial bar explaining the factory design choices behind each step across both tutorials. *(Est. ~1.5d by hand / ~30m AI)*
 
-## [1.45.1] - 2026-12-02 (#43)
+## [1.45.1] - 2026-12-02 ([`68ecfa7`](https://github.com/capyboop/capygame/commit/68ecfa7))
 
 - Aligned Boiler and Heat Exchanger water consumption to Factorio's 1:10 water-to-steam ratio, so a single Offshore pump now supports up to 200 Boilers or 116 Heat Exchangers. *(Est. ~2d by hand / ~30m AI)*
 - Enforced authentic fuel-slot limits, stack-based machine input/output buffers, 9x9 square Beacon coverage, and Space Age rocket-capacity signals so high-ingredient recipes and multi-fuel burners behave accurately without artificial stalls or overflows. *(Est. ~2.5d by hand / ~45m AI)*
 - Fixed a rare Starter Tutorial routing bug where an underground belt exit could loop back onto itself, making automated tutorial runs more reliable across seeds. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.45.0] - 2026-12-02 (#42)
+## [1.45.0] - 2026-12-02 ([`f3ad564`](https://github.com/capyboop/capygame/commit/f3ad564))
 
 - Started fading in the Capybara's living internal organs as soon as you begin zooming in, while the entire Capybara still fits comfortably on screen. Early preloading keeps the cutaway smooth with zero pop-in. *(Est. ~1d by hand / ~15m AI)*
 - Added zoom-adaptive shadows that tighten automatically as you zoom closer to your Capybara, producing crisp close-up shadows in both live gameplay and Anatomy Explorer. *(Est. ~1d by hand / ~20m AI)*
 - Added visible bolted pipe couplings with live fluid sight-glasses between touching fluid buildings, plus Factorio-style Alt-mode fluid icons along filled pipes so you can spot active and dry lines at a glance. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.44.0] - 2026-12-02 (#36)
+## [1.44.0] - 2026-12-02 ([`1510bb1`](https://github.com/capyboop/capygame/commit/1510bb1))
 
 - Upgraded both Capytorio autopilot tutorials with multi-tier power-pole routing and expanded starter poles, ensuring distant ore patches and shoreline power sites stay reliably powered on any map seed. *(Est. ~4d by hand / ~1h AI)*
 - Accelerated tutorial planning and enabled full Free Build Mode support in both tutorials so players can run them cleanly even with zero starter items. *(Est. ~2d by hand / ~30m AI)*
 - Added a **Move** button to the top-right tile info panel to pick up and reposition any building as a ghost while keeping its recipes, modules, and settings intact, and enlarged tiny panel buttons alongside new **UI Size** and **Text Size** sliders in Settings. *(Est. ~4d by hand / ~1h AI)*
 - Fixed the backwards `Pipe to ground` 3D model so it connects flush with regular pipes, made Inventory, Crafting, and Capypedia searches match across all categories regardless of active filters, and improved Capypedia sorting so live items appear first in progression order. *(Est. ~2d by hand / ~30m AI)*
 
-## [1.43.0] - 2026-12-02 (#39)
+## [1.43.0] - 2026-12-02 ([`d9f44b8`](https://github.com/capyboop/capygame/commit/d9f44b8))
 
 - Added 3D internal biology camera exploration with smooth fly-in, 360-degree orbit, full-body panning, and micro-zoom. Zooming close or selecting an organ pauses the outside world while keeping the Capybara's living heartbeat, breathing, blood flow, and nerve impulses animated. *(Est. ~1w by hand / ~45m AI)*
 - Added the interactive **Organs & Biology** menu (accessible from the HUD, menus, or `[O]`) to spotlight any of 11 biological systems, switch between Orbit and Pan controls, and view live heart-rate telemetry. *(Est. ~2d by hand / ~40m AI)*
 - Isolated mouse, keyboard, touch-pinch, Escape, and Android Back gestures inside Anatomy Explorer so orbiting and panning never clash with building tools or the touch joystick. *(Est. ~2d by hand / ~40m AI)*
 
-## [1.42.0] - 2026-12-02 (#37)
+## [1.42.0] - 2026-12-02 ([`3ec3f5a`](https://github.com/capyboop/capygame/commit/3ec3f5a))
 
 - Added direct links throughout Capypedia to the Official Factorio Wiki, Factoriopedia Online, and Wube Software's `factorio-data` source repository. Players can jump straight from any of the 351 Factorio-backed entries to official reference pages while keeping Capytorio-original entries free of broken links. *(Est. ~1.5d by hand / ~20m AI)*
 
-## [1.41.0] - 2026-12-02 (#38)
+## [1.41.0] - 2026-12-02 ([`81a2f38`](https://github.com/capyboop/capygame/commit/81a2f38))
 
 - Added biomechanical Capybara skeletal movement with realistic joint bending and world-locked footsteps that adapt to uneven terrain with zero foot-sliding. *(Est. ~1w by hand / ~45m AI)*
 - Made ground-level heat pipes walkable with reactive hot-pipe foot avoidance: your Capybara strolls calmly across cold pipes, steps into cool pockets around hot pipes, and hops playfully with steam puffs and sizzle audio over scorching grids. *(Est. ~2.5d by hand / ~45m AI)*
 - Added continuous micro-zoom into a living 3D internal Capybara anatomy rig revealing flexing muscles, moving bones, a beating heart, breathing lungs, digestive organs, flowing blood vessels, and firing nerves. *(Est. ~1.5w by hand / ~1h AI)*
 
-## [1.40.1] - 2026-12-01 (#35)
+## [1.40.1] - 2026-12-01 ([`baef7f8`](https://github.com/capyboop/capygame/commit/baef7f8))
 
 - Audited and aligned all 10 Capytorio catalog packs and simulation rules with Factorio 2.1.26 data, fixing stack sizes, rocket weights, spoilage, fuel values, power draws, footprints, and per-machine module slot limits. *(Est. ~1d by hand / ~20m AI)*
 - Added authentic fuel and spent-fuel slot capacities across Nuclear reactors and all burner machines so manual loading and inserter fueling match Factorio expectations. *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.40.0] - 2026-12-01 (#34)
+## [1.40.0] - 2026-12-01 ([`7494bff`](https://github.com/capyboop/capygame/commit/7494bff))
 
 - Added the Thermal Heat Network and full Nuclear Power loop, including Nuclear reactors with neighbor bonuses, Heating towers, glowing floor-level Heat pipes, Heat exchangers, Steam turbines, and Uranium mining and enrichment. *(Est. ~2w by hand / ~1.5h AI)*
 - Added 5-tier Quality, Speed/Efficiency/Productivity/Quality modules, Beacons, and the Recycler so players can upgrade item quality and scale late-game factory throughput. *(Est. ~1.5w by hand / ~1h AI)*
@@ -99,365 +103,365 @@ All notable changes to CapyGame are documented in this file using Semantic Versi
 - Added a **Free Build Mode** toggle in Capytorio Settings for sandbox testing, plus pinnable Quickbar item slots, two-way chest transfers, in-place chest upgrades, and cleaner blueprint toolbar ergonomics. *(Est. ~2.5d by hand / ~45m AI)*
 - Fixed an orbital UFO landing physics bug that could make the Capybara sink underground when arriving at Capytorio from space. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.39.0] - 2026-12-01 (#33)
+## [1.39.0] - 2026-12-01 ([`783f7e4`](https://github.com/capyboop/capygame/commit/783f7e4))
 
 - Split Capytorio's gameplay controller into a lazy-loaded chunk and eliminated per-frame memory allocations, keeping cold startup lean and frame rates smooth. *(Est. ~3d by hand / ~45m AI)*
 - Added multi-surface background simulation support, upgraded Boilers into a dedicated building type, and added automatic IndexedDB overflow storage so large factories exceeding 1.5 MB save and export reliably without hitting browser `localStorage` limits. *(Est. ~1w by hand / ~1.5h AI)*
 - Shipped a Factorio 2.1.25 simulation fidelity update covering unified burner fuel rules, accurate Steam turbine thermal scaling, underground belt weaving, Pumpjack richness floors, authentic chest slot counts, and data-driven tech modifiers. *(Est. ~1w by hand / ~1.5h AI)*
 
-## [1.38.0] - 2026-12-01 (#32)
+## [1.38.0] - 2026-12-01 ([`bf334b8`](https://github.com/capyboop/capygame/commit/bf334b8))
 
 - Split Capytorio's Factorio 2.1.25 catalog into 10 lazy-fetched Lua data packs cached offline, covering Base Game, Space Age, Quality, Elevated Rails, 22 fluids, 8 planets, and non-lethal Sausage Dog factions without bloating the initial app bundle. *(Est. ~1.5w by hand / ~1h AI)*
 - Upgraded Capypedia to **Capypedia 2.0**, which now loads on demand from any game mode, adds Live vs. Upcoming filters and new categories, and displays solid, fluid, and probability recipes accurately. *(Est. ~1w by hand / ~45m AI)*
 
-## [1.37.0] - 2026-12-01 (#29)
+## [1.37.0] - 2026-12-01 ([`c99c8bf`](https://github.com/capyboop/capygame/commit/c99c8bf))
 
 - Added automatic window-state persistence so reloading or returning from a background mobile tab restores your open Capypedia page, Settings tab, Capytorio drawer, or inspected tile right where you left off. *(Est. ~2d by hand / ~40m AI)*
 - Made holding Zoom Out (`-`) climb seamlessly from any surface mode all the way to the Multiverse, and upgraded holding Zoom In (`+`) to dive smoothly back to your exact ground position in seconds. *(Est. ~2d by hand / ~30m AI)*
 - Added `0.1x` and `0.5x` slow-motion tutorial speeds, calmer reading pauses, and full tutorial step Undo so players can study, rewind, and replay autopilot actions comfortably. *(Est. ~2.5d by hand / ~40m AI)*
 
-## [1.36.0] - 2026-12-01 (#30)
+## [1.36.0] - 2026-12-01 ([`09b04d7`](https://github.com/capyboop/capygame/commit/09b04d7))
 
 - Moved far-field Nauvis macro terrain generation into a fast off-thread WebAssembly worker and expanded the planetary terrain rings, eliminating frame drops during high-altitude flight and zooming. *(Est. ~1w by hand / ~45m AI)*
 - Seamless 1:1 land-to-orbit planet transitions now shrink your exact live continents smoothly onto the curved Nauvis globe all the way into interstellar space. *(Est. ~1w by hand / ~45m AI)*
 - Added realistic gravity-turn orbital launch, peaceful inertial orbital piloting, and supersonic atmospheric re-entry complete with glowing plasma bow-shock visuals, aerobraking drag, wind audio, and an inline speed indicator. *(Est. ~1w by hand / ~45m AI)*
 
-## [1.35.1] - 2026-12-01 (#31)
+## [1.35.1] - 2026-12-01 ([`7356086`](https://github.com/capyboop/capygame/commit/7356086))
 
 - Unified the top menu bar across all three game modes into one consistent dark-glass pill cluster with a compact dropdown menu. This removes jumping header bars and duplicate buttons, keeping Undo and tile inspector panels rock-steady. *(Est. ~2.5d by hand / ~45m AI)*
 
-## [1.35.0] - 2026-11-30 (#28)
+## [1.35.0] - 2026-11-30 ([`697b550`](https://github.com/capyboop/capygame/commit/697b550))
 
 - Added the interactive **Coal Power Plant (Autopilot)** tutorial in Capypedia, guiding players through building a self-starting coal power station and smartly adopting or repairing existing water and power setups. *(Est. ~1.5w by hand / ~1h AI)*
 - Tied the UFO Landing Pad's 40 MW reactor power to the docked UFO so taking off drops pad power while keeping its Substation relay active for your coal or solar grid. *(Est. ~3d by hand / ~1h AI)*
 - Polished Capybara traversal and charm: power poles are now walkable, pipes trigger vaulting hops, underground belts carry you beneath the surface, idle inserters playfully relocate you, and water triggers diving, swimming, and wet-fur shakes on shore. *(Est. ~1w by hand / ~1.5h AI)*
 - Improved smart-dragging for belts, pipes, underground belts, and poles, upgraded storage chests to Factorio stack sizes with an optional auto-collect toggle, split Capypedia Tutorials into Capytorio and CapyGame guides, and added automatic stale-preview redirects and reload recovery for Beta and PR preview links. *(Est. ~3d by hand / ~1h AI)*
 
-## [1.34.0] - 2026-11-30 (#27)
+## [1.34.0] - 2026-11-30 ([`713405c`](https://github.com/capyboop/capygame/commit/713405c))
 
 - Added Factorio-style segment-based fluid mechanics with 8 base fluids, Offshore pumps, Pumps, Storage tanks, Boilers, Steam engines, Steam turbines, Pumpjacks, Oil refineries, Chemical plants, and one-click fluid flushing. *(Est. ~2w by hand / ~1.5h AI)*
 - Expanded the recipe and technology catalog with authentic oil processing, cracking, lubricant, sulfuric acid, and fluid-requiring advanced items, backed by auto-connecting 3D pipes, fluid sight-glasses, and live fluid gauges. *(Est. ~3d by hand / ~45m AI)*
 - Added unified smart dragging for pipes and belts that automatically jumps obstacles with underground pairs, trots your Capybara alongside the line, and pocket-crafts replacement belts, pipes, or poles on the fly. *(Est. ~4d by hand / ~1h AI)*
 
-## [1.33.0] - 2026-11-30 (#26)
+## [1.33.0] - 2026-11-30 ([`a79ba2b`](https://github.com/capyboop/capygame/commit/a79ba2b))
 
 - Added connected electrical power networks with Small, Medium, and Big electric poles, Substations, sagging 3D copper wires, blue coverage previews, and No-Power lightning alerts above unpowered buildings. *(Est. ~1.5w by hand / ~1h AI)*
 - Turned the UFO Landing Pad into a built-in 40 MW Substation hub, added smart pole-drag spacing, and implemented Solar panels and Accumulators synced to Nauvis's day/night cycle with authentic power priorities. *(Est. ~3d by hand / ~1h AI)*
 - Updated the Smart Starter-Factory tutorial to automatically wire electric poles across every starter mining outpost and hub. *(Est. ~1.5d by hand / ~30m AI)*
 
-## [1.32.0] - 2026-11-30 (#25)
+## [1.32.0] - 2026-11-30 ([`3340ec6`](https://github.com/capyboop/capygame/commit/3340ec6))
 
 - Aligned Capytorio's recipes, technologies, and naming to Factorio 2.1.25, upgraded Electric furnaces to 3x3 with starter stock on the Landing Pad, and added harvestable Wood from trees. *(Est. ~4d by hand / ~1h AI)*
 - Merged duplicate building and item tabs into one unified pocket inventory, polished single-tap pinning vs. full modal inspection, and cleaned up chest and Capypedia screens. *(Est. ~3d by hand / ~45m AI)*
 - Made belt splitters alternate your riding Capybara across output lanes like an item, matched the day/night cycle to Factorio's 7-minute Nauvis cycle, and made the on-foot Home button walk back to wherever your UFO is parked. *(Est. ~4d by hand / ~1h AI)*
 
-## [1.31.7] - 2026-11-30 (#24)
+## [1.31.7] - 2026-11-30 ([`d03d01b`](https://github.com/capyboop/capygame/commit/d03d01b))
 
 - Made tapping the parked UFO or Launch Pad consistently open the Landing Pad inspector instead of accidentally boarding, reserving boarding strictly for the explicit **Board UFO** button. *(Est. ~1.5d by hand / ~20m AI)*
 - Allowed walking freely through belt splitters without getting stuck while keeping passive conveyor riding intact, and boosted the Landing Pad starter power core to 40 MW with a more generous starter kit. *(Est. ~1.5d by hand / ~25m AI)*
 - Upgraded Starter Tutorial hero pathfinding to smooth 8-directional obstacle-avoiding movement, added streaming belt placement while crafting, and simplified the tutorial into 7 cleaner phases with safer startup handling. *(Est. ~2.5d by hand / ~40m AI)*
 
-## [1.31.6] - 2026-11-30 (#23)
+## [1.31.6] - 2026-11-30 ([`f25bb4c`](https://github.com/capyboop/capygame/commit/f25bb4c))
 
 - Fixed machines overfilling their output buffers past capacity on multi-item recipes or productivity bonuses. *(Est. ~2h by hand / ~5m AI)*
 - Added live input buffer capacity counts alongside output counts in the machine inspector so you can see buffer fullness at a glance. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.31.5] - 2026-11-30 (#22)
+## [1.31.5] - 2026-11-30 ([`c057a3f`](https://github.com/capyboop/capygame/commit/c057a3f))
 
 - Guaranteed that live factory progress, machine buffers, belt items, and crafting queues save synchronously before page reloads or tab switches, preventing lost progress while keeping multi-tab save conflict protection intact. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.31.4] - 2026-11-30 (#21)
+## [1.31.4] - 2026-11-30 ([`0d7e8c5`](https://github.com/capyboop/capygame/commit/0d7e8c5))
 
 - Added modular test scripts and a smart changed-file test runner so local development verifies changes much faster while CI continues running the full test suite. *(Est. ~1d by hand / ~20m AI)*
 - Updated Starter Tutorial unit tests to run a fresh random map seed per run (with optional multi-seed soak runs on demand) to catch edge cases faster. *(Est. ~1d by hand / ~15m AI)*
 
-## [1.31.3] - 2026-11-30 (#20)
+## [1.31.3] - 2026-11-30 ([`90204e7`](https://github.com/capyboop/capygame/commit/90204e7))
 
 - Fixed machines appearing to keep running when their output buffer is full on a backed-up belt: animations, gears, and progress now pause cleanly until space opens up, and standing nearby no longer silently drains assembler or furnace outputs. *(Est. ~1.5d by hand / ~25m AI)*
 - Collapsed empty Module Sockets by default and locked Input/Output buffer heights in the machine info panel so buttons never jump around while items move. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.31.2] - 2026-11-30 (#19)
+## [1.31.2] - 2026-11-30 ([`6776ad8`](https://github.com/capyboop/capygame/commit/6776ad8))
 
 - Added internal development roadmap documentation and excluded internal planning files from public mirror exports. *(Est. ~3h by hand / ~5m AI)*
 
-## [1.31.1] - 2026-11-30 (#18)
+## [1.31.1] - 2026-11-30 ([`89dbded`](https://github.com/capyboop/capygame/commit/89dbded))
 
 - Added a dedicated [`CAPYTORIO.md`](./CAPYTORIO.md) guide covering Capytorio's architecture, gameplay systems, controls, and save format. *(Est. ~3h by hand / ~5m AI)*
 - Audited and synchronized project guides, contributor docs, and Privacy Policy storage disclosures so documentation matches live behavior. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.31.0] - 2026-11-30 (#17)
+## [1.31.0] - 2026-11-30 ([`6a72cd6`](https://github.com/capyboop/capygame/commit/6a72cd6))
 
 - Combined **About CapyGame** and **Interactive Tutorials** directly into **Capypedia** under a new Guide category, accessible from all three game modes with Back/Forward navigation. *(Est. ~1d by hand / ~20m AI)*
 - Split Capypedia data and icons into lightweight lazy chunks so pressing **Help** from Infinite Zoom or Forest Games opens instantly without downloading heavy 3D factory bundles. *(Est. ~3d by hand / ~45m AI)*
 
-## [1.30.3] - 2026-11-29 (#16)
+## [1.30.3] - 2026-11-29 ([`2ccc135`](https://github.com/capyboop/capygame/commit/2ccc135))
 
 - Added CI job timeouts and automatic cancellation for superseded builds on GitHub Pages and Cloudflare workflows so newer commits deploy faster without getting stuck behind stale runs. *(Est. ~6h by hand / ~10m AI)*
 
-## [1.30.2] - 2026-11-29 (#15)
+## [1.30.2] - 2026-11-29 ([`bbf1bd5`](https://github.com/capyboop/capygame/commit/bbf1bd5))
 
 - Switched CapyGame's source code to the **PolyForm Noncommercial License 1.0.0** and original creative assets to **CC BY-NC-SA 4.0**, keeping the game free to play, study, and mod noncommercially while preventing commercial repackaging. *(Est. ~1.5d by hand / ~20m AI)*
 - Updated repository licenses, contributor docs, and Terms of Service (including explicit permission for gameplay recording and streaming) to match. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.30.1] - 2026-11-29 (`0b42282`)
+## [1.30.1] - 2026-11-29 ([`594f98e`](https://github.com/capyboop/capygame/commit/594f98e))
 
 - Moved the About CapyGame action buttons inside the scrollable modal body so they no longer take up permanent vertical space on mobile screens. *(Est. ~3h by hand / ~10m AI)*
 
-## [1.30.0] - 2026-11-29 (`0b42282`)
+## [1.30.0] - 2026-11-29 ([`594f98e`](https://github.com/capyboop/capygame/commit/594f98e))
 
 - Made pressing **Help** while inspecting a building open its matching Capypedia entry directly with live context. *(Est. ~4h by hand / ~10m AI)*
 - Added **Place More** and **Craft +1** buttons to the building inspector so you can equip or craft additional copies of an inspected building in one tap. *(Est. ~1d by hand / ~15m AI)*
 
-## [1.29.0] - 2026-11-29 (`0b42282`)
+## [1.29.0] - 2026-11-29 ([`594f98e`](https://github.com/capyboop/capygame/commit/594f98e))
 
 - Added mobile long-press support (450 ms hold with a visual progress bar and haptic feedback) across inventory, crafting, quickbar, and recipe slots to open Capypedia entries without needing a keyboard Alt key. *(Est. ~1.5d by hand / ~25m AI)*
 - Made the Capytorio **Help** button automatically open the Capypedia entry for whichever inventory item or crafting recipe is currently selected. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.28.0] - 2026-11-29 (`2a91f4b`)
+## [1.28.0] - 2026-11-29 ([`fffb9c5`](https://github.com/capyboop/capygame/commit/fffb9c5))
 
 - Added multi-tab save conflict protection so stale browser tabs never silently overwrite newer progress or resurrect deleted saves. When two open tabs diverge, an in-app banner lets you load the latest save or explicitly keep playing in the current tab. *(Est. ~1.5d by hand / ~25m AI)*
 - Unified Capytorio's Character Inventory into one deduplicated grid with Owned/All and Craftable filters, and made tapping a craft tile select it first before crafting. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.27.0] - 2026-11-29 (`4e03983`)
+## [1.27.0] - 2026-11-29 ([`55133f1`](https://github.com/capyboop/capygame/commit/55133f1))
 
 - Upgraded the Smart Starter-Factory tutorial to salvage UFO supplies first, build scalable direct-insertion smelting and gear lines, rotate or split the starter hub to fit tight terrain, and route belts around obstacles with underground tunnels. *(Est. ~1.5d by hand / ~30m AI)*
 - Added automatic stall recovery, upstream self-repair, walk-while-crafting, dynamic re-routing around player-built obstacles, and reuse of existing player power or smelting builds. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.26.2] - 2026-11-29 (`3308926`)
+## [1.26.2] - 2026-11-29 ([`86377a7`](https://github.com/capyboop/capygame/commit/86377a7))
 
 - Renamed the Settings reset button to **Delete all save data** and added an in-app confirmation dialog so players cannot accidentally wipe progress in one click. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.26.1] - 2026-11-29 (`92b171f`)
+## [1.26.1] - 2026-11-29 ([`693da61`](https://github.com/capyboop/capygame/commit/693da61))
 
 - Improved the Starter Factory tutorial's smelting layout, batched Supply Chest trips, and redesigned the tutorial director bar for cleaner mobile readability with a single speed-cycle button. *(Est. ~1d by hand / ~25m AI)*
 
-## [1.26.0] - 2026-11-29 (`92b171f`)
+## [1.26.0] - 2026-11-29 ([`693da61`](https://github.com/capyboop/capygame/commit/693da61))
 
 - Allowed placing any Belt Splitter directly on top of existing belts without demolishing them first, refunding replaced belts and carried items with full Undo/Redo support. *(Est. ~1d by hand / ~15m AI)*
 - Made splitters passable so riding a belt into a splitter carries your Capybara smoothly through its output lanes like an item. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.25.3] - 2026-11-29 (#14)
+## [1.25.3] - 2026-11-29 ([`4cdf167`](https://github.com/capyboop/capygame/commit/4cdf167))
 
 - Hardened the post-deploy Cloudflare smoke test to fall back cleanly to API deployment checks when Cloudflare Bot Fight Mode challenges CI probes, preventing false deployment failures while keeping bot protection active. *(Est. ~1d by hand / ~15m AI)*
 
-## [1.25.2] - 2026-11-29 (`cc58456`)
+## [1.25.2] - 2026-11-29 ([`d72d296`](https://github.com/capyboop/capygame/commit/d72d296))
 
 - Fixed Starter Tutorial layout, smelting, and belt-starvation bugs on tight Nauvis seeds so all four starter outputs produce reliably across map presets. *(Est. ~4h by hand / ~10m AI)*
 - Added obstacle-avoiding hero pathfinding, automatic pause when you take manual control, and clearer mobile recovery buttons (`Retry` and `World Gen`) if a build tile is blocked. *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.25.1] - 2026-11-29 (`3695e99`)
+## [1.25.1] - 2026-11-29 ([`e0300c3`](https://github.com/capyboop/capygame/commit/e0300c3))
 
 - Fixed a startup shader-warmup crash when a renderer is disposed or loses WebGL context by switching to cancellable, one-material-per-frame shader compilation. *(Est. ~6h by hand / ~10m AI)*
 - Renamed user-facing "Capytoriopedia" labels to **Capypedia** and removed the redundant bottom footer for a cleaner encyclopedia layout. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.25.0] - 2026-11-29 (`3695e99`)
+## [1.25.0] - 2026-11-29 ([`e0300c3`](https://github.com/capyboop/capygame/commit/e0300c3))
 
 - Added the interactive **Smart Starter-Factory (Autopilot)** tutorial for Capytorio, which scans your live map seed and walks your Capybara step-by-step through mining, smelting, crafting, power, and automated starter production. *(Est. ~2w by hand / ~1.5h AI)*
 - Included live captions, Pause/Resume, speed controls (`1x`/`2x`/`4x`), a 3D ground beacon, and seamless Take Over so you can keep playing with the live factory at any moment. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.24.1] - 2026-11-29 (`9f82491`)
+## [1.24.1] - 2026-11-29 ([`58e5947`](https://github.com/capyboop/capygame/commit/58e5947))
 
 - Smoothed Capytorio building collisions with rounded corners and a slimmer squeeze radius so your Capybara can slip comfortably between adjacent buildings and diagonal corners without clipping inside walls. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.24.0] - 2026-11-29 (`d2067ee`)
+## [1.24.0] - 2026-11-29 ([`06201d2`](https://github.com/capyboop/capygame/commit/06201d2))
 
 - Upgraded smart belt dragging on desktop and mobile to lay gap-free straight runs and 90-degree corners in one undoable stroke, and added in-place belt-line reversal that preserves carried items at zero extra cost. *(Est. ~1.5d by hand / ~25m AI)*
 - Hid the Capytorio Redo button until an action has been undone to keep the HUD uncluttered. *(Est. ~2h by hand / ~5m AI)*
 
-## [1.23.4] - 2026-11-29 (#13)
+## [1.23.4] - 2026-11-29 ([`1cb5af7`](https://github.com/capyboop/capygame/commit/1cb5af7))
 
 - Enabled dedicated `/beta/` and per-PR `/pull/<number>/` GitHub Pages preview deployments with automatic preview links posted on open pull requests, making it easy to test changes live before merging. *(Est. ~1.5d by hand / ~20m AI)*
 - Added automatic cleanup of closed-PR preview folders while keeping the main site and `/beta/` preview protected. *(Est. ~1d by hand / ~15m AI)*
 
-## [1.23.3] - 2026-11-29 (#12)
+## [1.23.3] - 2026-11-29 ([`21b7a0e`](https://github.com/capyboop/capygame/commit/21b7a0e))
 
 - Fixed the Capytorio World Generator drawer resetting unsaved edits on refresh ticks, added smooth live slider previews on fresh worlds, and cached terrain kernels so switching world settings feels snappy. *(Est. ~2.5d by hand / ~40m AI)*
 - Sped up GitHub Actions CI by running type-checking and unit tests concurrently before production builds. *(Est. ~2d by hand / ~30m AI)*
 
-## [1.23.2] - 2026-11-29 (#11)
+## [1.23.2] - 2026-11-29 ([`adb7229`](https://github.com/capyboop/capygame/commit/adb7229))
 
 - Added dedicated third-party license attribution crediting Frank Hamand's [`frankh/factorio-mapgen`](https://github.com/frankh/factorio-mapgen) WASM Nauvis terrain generator (`MIT`) and Wube Software game-data notices across About CapyGame and repository docs. *(Est. ~3d by hand / ~45m AI)*
 - Refreshed `README.md` into a concise indie-game overview, cleaned up unused debug screenshots, and transitioned the repository to a standard dual FOSS license structure (later updated to PolyForm Noncommercial in `1.30.2`). *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.23.1] - 2026-11-29 (#10)
+## [1.23.1] - 2026-11-29 ([`29de2d3`](https://github.com/capyboop/capygame/commit/29de2d3))
 
 - Updated repository CI maintenance tooling and contributor pull request workflow guidelines so automated pull requests are cleanly structured and easy to review. *(Est. ~2.5d by hand / ~45m AI)*
 
-## [1.23.0] - 2026-11-29 (#8)
+## [1.23.0] - 2026-11-29 ([`b65762f`](https://github.com/capyboop/capygame/commit/b65762f))
 
 - Added an anonymous in-game **Send Feedback** modal in About and Settings backed by a rate-limited Cloudflare Worker relay, allowing players to report bugs or suggest features without needing a GitHub account. *(Est. ~3d by hand / ~30m AI)*
 
-## [1.22.0] - 2026-11-29 (#9)
+## [1.22.0] - 2026-11-29 ([`80b6730`](https://github.com/capyboop/capygame/commit/80b6730))
 
 - Added a **Capytorio Inspiration & Attribution** card in About CapyGame and Capypedia thanking Wube Software for Factorio, clarifying non-affiliation, and linking to `wube/factorio-data`. *(Est. ~1d by hand / ~15m AI)*
 - Added direct **Report a Bug** buttons in About and Settings alongside updated Privacy Policy and Terms of Service support links. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.21.0] - 2026-11-28 (`effdac8`)
+## [1.21.0] - 2026-11-28 ([`db13783`](https://github.com/capyboop/capygame/commit/db13783))
 
 - Completely separated Forest World from Capytorio's surface map and physics so Forest terrain and obstacles never bleed into your factory. *(Est. ~1d by hand / ~15m AI)*
 - Placed Forest World on the opposite hemisphere of Capy-Earth with dual orbital beacons and a new **Other Side** orbital maneuver, letting you fly your UFO freely between both worlds from orbit. *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.20.0] - 2026-11-28 (`eae27b2`)
+## [1.20.0] - 2026-11-28 ([`7305abf`](https://github.com/capyboop/capygame/commit/7305abf))
 
 - Fixed UFO flight orientation so the craft faces forward with natural pitch and banking, improved high-altitude framing, raised cloud decks clear of factory views, and expanded sun/moon shadow draw distance. *(Est. ~4h by hand / ~10m AI)*
 - Added automatic Landing Pad touchdown when zooming down over the pad, defaulted Capytorio to the Inspect tool, scaled walking speed with camera height, and enabled the on-foot Home button to sprint back to base. *(Est. ~1d by hand / ~25m AI)*
 
-## [1.19.1] - 2026-11-28 (`4ce3d5a`)
+## [1.19.1] - 2026-11-28 ([`e35346a`](https://github.com/capyboop/capygame/commit/e35346a))
 
 - Fixed the flying UFO turning transparent or disappearing at high altitudes and replaced the abrupt orbit-to-ground jump with a smooth, reversible atmospheric entry transition. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.19.0] - 2026-11-28 (`a2b4c46`)
+## [1.19.0] - 2026-11-28 ([`d13dc0a`](https://github.com/capyboop/capygame/commit/d13dc0a))
 
 - Added automatic browser-storage location persistence so reloading CapyGame returns you to your exact last game mode, factory tile, Forest spot, or Infinite Zoom scale—even inside embedded preview frames—while still letting explicit `#hash` links take priority. *(Est. ~2d by hand / ~40m AI)*
 
-## [1.18.0] - 2026-11-28 (`9d0d6f3`)
+## [1.18.0] - 2026-11-28 ([`17da4b1`](https://github.com/capyboop/capygame/commit/17da4b1))
 
 - Added shareable deep-link URL hashes (`#factory,x,z`, `#zoom,level`, and `#forest`) that boot straight into the requested mode and location and stay synced as you explore. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.17.0] - 2026-11-28 (`374071b`)
+## [1.17.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Unified the surface and space zoom controls into one pixel-locked bottom-right rail so you can hold `-` smoothly from ground level all the way to the Multiverse without buttons shifting underneath your thumb. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.16.0] - 2026-11-28 (`374071b`)
+## [1.16.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Moved the flying altitude readout into the top-right info card, moved **Home** and **Enter Orbit** onto the bottom-right icon rail, and compacted the Capytorio quickbar into a single clean row with a combined Character button for Inventory and Crafting. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.15.0] - 2026-11-28 (`374071b`)
+## [1.15.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Added a live flying altitude readout and locked the UFO camera smoothly to the craft across all altitudes, eliminating high-altitude sky clipping and ensuring seamless jumps from air flight into planetary orbit. *(Est. ~1d by hand / ~25m AI)*
 
-## [1.14.0] - 2026-11-28 (`374071b`)
+## [1.14.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Centered UFO landings directly onto the Home Landing Pad with an animated pad deployment and Capybara disembark hop, and made launching Capytorio from space smoothly zoom through every cosmic scale down to the surface. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.13.0] - 2026-11-28 (`374071b`)
+## [1.13.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Improved high-altitude UFO camera framing and boosted upper-atmosphere flight speeds so exploring distant continents feels fast and readable. *(Est. ~6h by hand / ~15m AI)*
 - Replaced the Surveyor Beacon with an interactive **Landing Pad** at `(0, 0)` that stores starter supplies and supplies 12 MW of continuous base power right from the start. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.12.0] - 2026-11-28 (`374071b`)
+## [1.12.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Made **Land UFO** appear only when hovering low over clear dry land, added an **Enter Orbit** button at high altitude, synced the tile inspector underneath your flying UFO, and added an in-flight **Home** autopilot button. *(Est. ~2d by hand / ~30m AI)*
 
-## [1.11.0] - 2026-11-28 (`374071b`)
+## [1.11.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Simplified the Capytorio top HUD into one uncluttered line, tucked World Generator and Alt-Mode into the Menu strip, and added a dedicated **Capytorio** tab inside Settings. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.10.0] - 2026-11-28 (`374071b`)
+## [1.10.0] - 2026-11-28 ([`69cf34a`](https://github.com/capyboop/capygame/commit/69cf34a))
 
 - Reorganized Settings into five accessible tabs (`Gameplay`, `Graphics`, `World`, `Audio`, and `Saves & App`) with keyboard navigation and a pinned Basic/Advanced toggle for quicker discovery. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.9.1] - 2026-11-28 (`5152f36`)
+## [1.9.1] - 2026-11-28 ([`0aa95e7`](https://github.com/capyboop/capygame/commit/0aa95e7))
 
 - Fixed dry land turning light blue at mid-altitude zoom, smoothed UFO climbing during local air flight, and reset Capytorio zoom cleanly to ground level when returning from orbit. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.9.0] - 2026-11-28 (`adc5e70`)
+## [1.9.0] - 2026-11-28 ([`b695c2e`](https://github.com/capyboop/capygame/commit/b695c2e))
 
 - Removed the stuck static boot overlay so CapyGame loads directly into the live 3D viewport, and added solid building and UFO collisions while keeping flat belts walkable. *(Est. ~4h by hand / ~10m AI)*
 - Added local-air UFO fast-travel flight with a live dry-land landing reticle so you can take off, cruise over your factory, and land anywhere on dry ground. *(Est. ~1d by hand / ~15m AI)*
 
-## [1.8.0] - 2026-11-27 (`02347b7`)
+## [1.8.0] - 2026-11-27 ([`f7e1d24`](https://github.com/capyboop/capygame/commit/f7e1d24))
 
 - Added a 5-ring planetary terrain clipmap with live factory footprints, procedural drifting cloud layers, and atmospheric haze so Nauvis coastlines, forests, and factories remain crisp all the way from ground level into high orbit. *(Est. ~1.5w by hand / ~1h AI)*
 
-## [1.7.0] - 2026-11-27 (`02347b7`)
+## [1.7.0] - 2026-11-27 ([`f7e1d24`](https://github.com/capyboop/capygame/commit/f7e1d24))
 
 - Integrated the genuine `frankh/factorio-mapgen` WebAssembly Nauvis terrain generator for authentic biomes, all 6 resources, and 18 tree species, while expanding 3D view distance and adding automatic FPS-adaptive detail scaling. *(Est. ~2w by hand / ~1.5h AI)*
 
-## [1.6.1] - 2026-11-27 (`02347b7`)
+## [1.6.1] - 2026-11-27 ([`f7e1d24`](https://github.com/capyboop/capygame/commit/f7e1d24))
 
 - Fixed overlapping mixed-resource ore blobs and ore bleeding into water, giving each resource clean separation, dry shoreline buffers, crisper coastlines, and proper pumpjack spacing. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.6.0] - 2026-11-27 (`02347b7`)
+## [1.6.0] - 2026-11-27 ([`f7e1d24`](https://github.com/capyboop/capygame/commit/f7e1d24))
 
 - Added a live seeded Factorio-style World Generator drawer with 5 biomes, 5 world presets, and Factorio map exchange string import/export so players can customize and preview new worlds instantly. *(Est. ~1w by hand / ~45m AI)*
 - Added all 6 Nauvis resources including Crude Oil and Uranium Ore along with Pumpjacks, Centrifuges, Solid Fuel, and Nuclear Fuel Cells. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.5.2] - 2026-11-27 (`a8efd1e`)
+## [1.5.2] - 2026-11-27 ([`e1deb88`](https://github.com/capyboop/capygame/commit/e1deb88))
 
 - Updated the app title to **CapyBoop Game** and fixed mobile Capytorio HUD spacing so quickbar buttons, zoom controls, and the top-right tile info panel reflow cleanly without clipping or overlapping. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.5.1] - 2026-11-27 (`43238cc`)
+## [1.5.1] - 2026-11-27 ([`a2a956a`](https://github.com/capyboop/capygame/commit/a2a956a))
 
 - Added a concise Terms of Service page and embedded in-game viewer alongside Privacy Policy in About and Settings, clarifying free client-side play and player save ownership. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.5.0] - 2026-11-27 (`601caca`)
+## [1.5.0] - 2026-11-27 ([`84a1154`](https://github.com/capyboop/capygame/commit/84a1154))
 
 - Overhauled Web Audio into a warm 3-bus studio mixer with mode-specific ambient soundscapes, subtle wooden UI clicks, and independent Master, SFX, Music, and UI Click controls in Settings. *(Est. ~1w by hand / ~45m AI)*
 - Split Capytorio into smaller on-demand chunks for faster startup and added a graceful recovery overlay if the browser temporarily loses WebGL graphics context. *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.4.2] - 2026-11-27 (`1ff5c7a`)
+## [1.4.2] - 2026-11-27 ([`0e8adff`](https://github.com/capyboop/capygame/commit/0e8adff))
 
 - Adjusted cross-origin headers so Google Sign-In popups and profile avatars work cleanly, and fixed embedded preview iframe focus traps and first-click freezes so clicking in and out of the game feels seamless. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.4.1] - 2026-11-27 (`49cb238`)
+## [1.4.1] - 2026-11-27 ([`bfd49be`](https://github.com/capyboop/capygame/commit/bfd49be))
 
 - Replaced the Firebase SDK with direct, lazy-loaded Google Identity Services OAuth for Google Drive cloud saves, cutting bundle weight while keeping tokens strictly in memory. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.4.0] - 2026-11-26 (`e73ada7`)
+## [1.4.0] - 2026-11-26 ([`43f8713`](https://github.com/capyboop/capygame/commit/43f8713))
 
 - Upgraded save portability with full-profile JSON backup/restore and optional Google Drive cloud sync featuring side-by-side overwrite/restore confirmations, plus Android Play Games detection. *(Est. ~1d by hand / ~25m AI)*
 - Restored fast lazy cold-boot loading of 3D bundles, fixed Forest Micro-Glade fade transitions, and added Play Store preflight readiness checks. *(Est. ~3h by hand / ~10m AI)*
 
-## [1.3.0] - 2026-11-26 (`af5a859`)
+## [1.3.0] - 2026-11-26 ([`10834a6`](https://github.com/capyboop/capygame/commit/10834a6))
 
 - Lazy-loaded Forest districts, micro-dioramas, and universe shaders on demand to keep initial loads fast, added Android hardware Back button dismissal for modals, and applied notch and gesture-bar safe-area insets across the HUD. *(Est. ~2d by hand / ~30m AI)*
 - Added Google Play TWA packaging scaffolding and refreshed store screenshots. *(Est. ~4h by hand / ~10m AI)*
 
-## [1.2.10] - 2026-11-26 (`ee68d76`)
+## [1.2.10] - 2026-11-26 ([`9116589`](https://github.com/capyboop/capygame/commit/9116589))
 
 - Trimmed startup bundle and Service Worker precache weight by lazy-loading secondary modals, moving periodic factory autosaves off animation frames to eliminate hitches, and replacing a stale Forest bounty with **Orchard Shake**. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.2.9] - 2026-11-26 (`c6f8f8f`)
+## [1.2.9] - 2026-11-26 ([`1995da4`](https://github.com/capyboop/capygame/commit/1995da4))
 
 - Switched to mode-scoped lazy world building and leaner NPC crowd detail so entering Capytorio skips downloading Forest physics and switching modes no longer causes brief freezes. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.2.8] - 2026-11-26 (`1827c35`)
+## [1.2.8] - 2026-11-26 ([`df5e659`](https://github.com/capyboop/capygame/commit/df5e659))
 
 - Restored lazy loading of 3D bundles, replaced the oversized favicon with a lightweight SVG, and cleaned up mobile top-bar crowding across all three modes. *(Est. ~3h by hand / ~5m AI)*
 
-## [1.2.7] - 2026-11-26 (`ce8914b`)
+## [1.2.7] - 2026-11-26 ([`3453cf7`](https://github.com/capyboop/capygame/commit/3453cf7))
 
 - Toned down harsh bloom halos on shiny glass, metal, and water surfaces so reflections look natural and comfortable on the eyes. *(Est. ~6h by hand / ~10m AI)*
 
-## [1.2.6] - 2026-11-26 (`ce8914b`)
+## [1.2.6] - 2026-11-26 ([`3453cf7`](https://github.com/capyboop/capygame/commit/3453cf7))
 
 - Restored one-tap Forest and Capytorio quick-skip buttons in the Infinite Zoom bottom bar and displayed the active zoom scale cleanly in both Basic and Advanced modes. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.2.5] - 2026-11-26 (`ce8914b`)
+## [1.2.5] - 2026-11-26 ([`3453cf7`](https://github.com/capyboop/capygame/commit/3453cf7))
 
 - Fixed a startup crash when toggling flight trajectory during Infinite Zoom, added selectable error text with one-tap Copy Error buttons, and stopped CapyGame from stealing keyboard focus when running in an unfocused embedded window. *(Est. ~3h by hand / ~10m AI)*
 
-## [1.2.4] - 2026-11-26 (`7de1d4e`)
+## [1.2.4] - 2026-11-26 ([`0d82447`](https://github.com/capyboop/capygame/commit/0d82447))
 
 - Renamed "CapyGame 3D" to **CapyGame** across titles, manifests, and documentation. *(Est. ~2h by hand / ~10m AI)*
 
-## [1.2.3] - 2026-11-26 (`0e74465`)
+## [1.2.3] - 2026-11-26 ([`c533525`](https://github.com/capyboop/capygame/commit/c533525))
 
 - Standardized 3D rendering on WebGL2 across desktop and mobile for consistent cosmic visuals without experimental backend glitches, and fixed medium-width Infinite Zoom HUD overlap. *(Est. ~6h by hand / ~15m AI)*
 
-## [1.2.2] - 2026-11-26 (`0e74465`)
+## [1.2.2] - 2026-11-26 ([`c533525`](https://github.com/capyboop/capygame/commit/c533525))
 
 - Softened harsh metallic glare across Capytorio machines and terrain with richer satin finishes, replaced Alt-Mode text labels with crisp item icons, and switched Undo/Redo to compact icon buttons for mobile screens. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.2.1] - 2026-11-26 (`1215ee0`)
+## [1.2.1] - 2026-11-26 ([`7c881da`](https://github.com/capyboop/capygame/commit/7c881da))
 
 - Smoothed Infinite Zoom transitions from Planet down to DNA by removing visual gaps, adding a Chromatin Fiber bridge into the DNA helix, and smoothing sky crossfades and camera pitch. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.2.0] - 2026-11-26 (`1215ee0`)
+## [1.2.0] - 2026-11-26 ([`7c881da`](https://github.com/capyboop/capygame/commit/7c881da))
 
 - Separated CapyGame into three focused standalone modes (**Infinite Zoom**, **Forest Games**, and **Capytorio**) with a top-bar switcher so each mode has a clean world, lighting, and HUD. *(Est. ~1.5w by hand / ~1h AI)*
 - Made Infinite Zoom a pure continuous zoom from Multiverse to Planck scale and unified all four Forest mini-games onto one bridge-free island connected by meadow footpaths. *(Est. ~1d by hand / ~20m AI)*
 
-## [1.1.2] - 2026-11-25 (`c42f727`)
+## [1.1.2] - 2026-11-25 ([`a6d9161`](https://github.com/capyboop/capygame/commit/a6d9161))
 
 - Enabled moving freely around your Capytorio factory while Copy, Cut, or Paste blueprint mode is active, with the blueprint ghost tracking smoothly alongside your cursor or Capybara. *(Est. ~3h by hand / ~10m AI)*
 
-## [1.1.1] - 2026-11-25 (`c42f727`)
+## [1.1.1] - 2026-11-25 ([`a6d9161`](https://github.com/capyboop/capygame/commit/a6d9161))
 
 - Improved cold-boot speed by splitting Three.js out of the initial entry bundle, lazily building Alpine mountain meshes, compiling shaders asynchronously, and enabling Service Worker navigation preload. *(Est. ~1.5d by hand / ~25m AI)*
 
-## [1.1.0] - 2026-11-25 (`4536578`)
+## [1.1.0] - 2026-11-25 ([`c497530`](https://github.com/capyboop/capygame/commit/c497530))
 
 - Renamed the overview modal to **About CapyGame** with live version display, added interactive tutorial launchers with a non-blocking step banner, and made the Help button easy to reach across all modes. *(Est. ~2h by hand / ~5m AI)*
 - Adopted SemVer versioning and synchronized `CHANGELOG.md` workflow rules. *(Est. ~2h by hand / ~5m AI)*
@@ -468,115 +472,115 @@ Initial `1.0.0` development history spanning `2026-11-10` through `2026-11-25` p
 
 ### 2026-11-25
 
-- Restored clean `npm ci` lockfile sync, simplified unit test execution, fixed the Capytorio integrity percentage readout and repair tooltip, disposed `InstancedMesh` GPU buffers, and tightened Service Worker and error boundary origin isolation (`4fff42d`). *(Est. ~6h by hand / ~15m AI)*
-- Added deployment safeguards, security headers, and engine/physics/UI hardening across the codebase (`433059c`). *(Est. ~1.5d by hand / ~25m AI)*
-- Fixed 1-frame UFO touchdown camera/hero pops, aligned Capytorio orbital fade curves, optimized camera handling and audio state transitions, and removed oversized debug media (`122f2de`). *(Est. ~1d by hand / ~15m AI)*
-- Optimized scene rendering and culling specifically for Capytorio factory mode (`cac52dd`). *(Est. ~6h by hand / ~15m AI)*
+- Restored clean `npm ci` lockfile sync, simplified unit test execution, fixed the Capytorio integrity percentage readout and repair tooltip, disposed `InstancedMesh` GPU buffers, and tightened Service Worker and error boundary origin isolation ([`b0eabfc`](https://github.com/capyboop/capygame/commit/b0eabfc)). *(Est. ~6h by hand / ~15m AI)*
+- Added deployment safeguards, security headers, and engine/physics/UI hardening across the codebase ([`3a493df`](https://github.com/capyboop/capygame/commit/3a493df)). *(Est. ~1.5d by hand / ~25m AI)*
+- Fixed 1-frame UFO touchdown camera/hero pops, aligned Capytorio orbital fade curves, optimized camera handling and audio state transitions, and removed oversized debug media ([`0f13d21`](https://github.com/capyboop/capygame/commit/0f13d21)). *(Est. ~1d by hand / ~15m AI)*
+- Optimized scene rendering and culling specifically for Capytorio factory mode ([`6bce4c8`](https://github.com/capyboop/capygame/commit/6bce4c8)). *(Est. ~6h by hand / ~15m AI)*
 
 ### 2026-11-24
 
-- Added the UFO boarding and orbital flight launch/landing sequence between surface worlds and space (`624f890`). *(Est. ~1.5w by hand / ~1h AI)*
-- Implemented the crisp Alt-Mode overlay layer displaying recipes and machine icons in Capytorio (`f3f0a70`). *(Est. ~1d by hand / ~15m AI)*
-- Normalized triangle winding for curved transport belts so belt geometry renders right-side-out (`ac7514b`). *(Est. ~6h by hand / ~15m AI)*
-- Optimized development server configuration (`f587f0b`). *(Est. ~1h by hand / ~5m AI)*
-- Added the steam turbine machine and expanded entity icon variants (`7fa5e6c`). *(Est. ~6h by hand / ~15m AI)*
-- Optimized Service Worker caching and lazy-loaded heavy UI panels (`0b01a6f`). *(Est. ~6h by hand / ~15m AI)*
-- Optimized terrain rendering performance and HUD telemetry updates (`b26f3ad`). *(Est. ~6h by hand / ~10m AI)*
-- Ignored the `.aistudio` directory in git (`ea2ebff`). *(Est. ~0.5h by hand / ~2m AI)*
-- Cleaned up Capytorio engine internals and UI assets (`cb4fd7a`). *(Est. ~4h by hand / ~10m AI)*
-- Cleaned up shader warmup state and optimized dependencies (`32ed210`). *(Est. ~3h by hand / ~5m AI)*
-- Added Factorio blueprint string import and export support to Capytorio (`c69ef3f`). *(Est. ~4d by hand / ~40m AI)*
+- Added the UFO boarding and orbital flight launch/landing sequence between surface worlds and space ([`d3569eb`](https://github.com/capyboop/capygame/commit/d3569eb)). *(Est. ~1.5w by hand / ~1h AI)*
+- Implemented the crisp Alt-Mode overlay layer displaying recipes and machine icons in Capytorio ([`d055923`](https://github.com/capyboop/capygame/commit/d055923)). *(Est. ~1d by hand / ~15m AI)*
+- Normalized triangle winding for curved transport belts so belt geometry renders right-side-out ([`391a1cf`](https://github.com/capyboop/capygame/commit/391a1cf)). *(Est. ~6h by hand / ~15m AI)*
+- Optimized development server configuration ([`c887df3`](https://github.com/capyboop/capygame/commit/c887df3)). *(Est. ~1h by hand / ~5m AI)*
+- Added the steam turbine machine and expanded entity icon variants ([`bb0b12d`](https://github.com/capyboop/capygame/commit/bb0b12d)). *(Est. ~6h by hand / ~15m AI)*
+- Optimized Service Worker caching and lazy-loaded heavy UI panels ([`ddd43b0`](https://github.com/capyboop/capygame/commit/ddd43b0)). *(Est. ~6h by hand / ~15m AI)*
+- Optimized terrain rendering performance and HUD telemetry updates ([`ae684ad`](https://github.com/capyboop/capygame/commit/ae684ad)). *(Est. ~6h by hand / ~10m AI)*
+- Ignored the `.aistudio` directory in git ([`12f090e`](https://github.com/capyboop/capygame/commit/12f090e)). *(Est. ~0.5h by hand / ~2m AI)*
+- Cleaned up Capytorio engine internals and UI assets ([`e5e052c`](https://github.com/capyboop/capygame/commit/e5e052c)). *(Est. ~4h by hand / ~10m AI)*
+- Cleaned up shader warmup state and optimized dependencies ([`70b5614`](https://github.com/capyboop/capygame/commit/70b5614)). *(Est. ~3h by hand / ~5m AI)*
+- Added Factorio blueprint string import and export support to Capytorio ([`ef57071`](https://github.com/capyboop/capygame/commit/ef57071)). *(Est. ~4d by hand / ~40m AI)*
 
 ### 2026-11-23
 
-- Enabled GitHub Pages auto-deploy on `capyboop/capygame` and guarded build artifact propagation (#7) (`086df33`). *(Est. ~1h by hand / ~5m AI)*
-- Added offshore pump support for Capytorio and refined dev server config (`666d48b`). *(Est. ~6h by hand / ~15m AI)*
-- Updated 3rd-person sightline occlusion to smooth `4x4` screen-space Bayer dither transparency (`0f4a0d7`). *(Est. ~6h by hand / ~15m AI)*
-- Switched sightline occlusion to a focused play-area cutout corridor (`d07b164`). *(Est. ~6h by hand / ~10m AI)*
-- Added public community docs, issue/PR templates, and clean-room replay workflow for `capyboop/capygame` (#6) (`d9afb09`). *(Est. ~6h by hand / ~15m AI)*
-- Implemented custom Capytorio hover tooltips and optimized cosmic initialization (`69d5464`). *(Est. ~6h by hand / ~15m AI)*
+- Enabled GitHub Pages auto-deploy on `capyboop/capygame` and guarded build artifact propagation ([#7](https://github.com/capyboop/capygame/commit/8d84a32)) ([`8d84a32`](https://github.com/capyboop/capygame/commit/8d84a32)). *(Est. ~1h by hand / ~5m AI)*
+- Added offshore pump support for Capytorio and refined dev server config ([`4a3e449`](https://github.com/capyboop/capygame/commit/4a3e449)). *(Est. ~6h by hand / ~15m AI)*
+- Updated 3rd-person sightline occlusion to smooth `4x4` screen-space Bayer dither transparency ([`5fc6fcd`](https://github.com/capyboop/capygame/commit/5fc6fcd)). *(Est. ~6h by hand / ~15m AI)*
+- Switched sightline occlusion to a focused play-area cutout corridor ([`30ae96d`](https://github.com/capyboop/capygame/commit/30ae96d)). *(Est. ~6h by hand / ~10m AI)*
+- Added public community docs, issue/PR templates, and clean-room replay workflow for `capyboop/capygame` ([#6](https://github.com/capyboop/capygame/commit/1d91e9e)) ([`1d91e9e`](https://github.com/capyboop/capygame/commit/1d91e9e)). *(Est. ~6h by hand / ~15m AI)*
+- Implemented custom Capytorio hover tooltips and optimized cosmic initialization ([`195e964`](https://github.com/capyboop/capygame/commit/195e964)). *(Est. ~6h by hand / ~15m AI)*
 
 ### 2026-11-22
 
-- Implemented entity settings copy and paste across Capytorio factory machines (`4c9b7d6`). *(Est. ~3h by hand / ~5m AI)*
-- Added the built-in Capytoriopedia (`Pedia`) reference system (`e52b08e`). *(Est. ~6h by hand / ~15m AI)*
-- Added support for partial blueprint pasting when some tiles are obstructed (`e9e93e2`). *(Est. ~1d by hand / ~15m AI)*
-- Added clipboard copy and cut selection tools for factory layouts (`42eb77b`). *(Est. ~3h by hand / ~5m AI)*
-- Implemented interactive box and lasso clipboard selection controls (`72b4742`). *(Est. ~6h by hand / ~15m AI)*
-- Added tile hover previews and machine inspection state in Capytorio (`c990705`). *(Est. ~6h by hand / ~15m AI)*
+- Implemented entity settings copy and paste across Capytorio factory machines ([`009c5b7`](https://github.com/capyboop/capygame/commit/009c5b7)). *(Est. ~3h by hand / ~5m AI)*
+- Added the built-in Capytoriopedia (`Pedia`) reference system ([`7b4adce`](https://github.com/capyboop/capygame/commit/7b4adce)). *(Est. ~6h by hand / ~15m AI)*
+- Added support for partial blueprint pasting when some tiles are obstructed ([`053365b`](https://github.com/capyboop/capygame/commit/053365b)). *(Est. ~1d by hand / ~15m AI)*
+- Added clipboard copy and cut selection tools for factory layouts ([`3e9f80e`](https://github.com/capyboop/capygame/commit/3e9f80e)). *(Est. ~3h by hand / ~5m AI)*
+- Implemented interactive box and lasso clipboard selection controls ([`613297a`](https://github.com/capyboop/capygame/commit/613297a)). *(Est. ~6h by hand / ~15m AI)*
+- Added tile hover previews and machine inspection state in Capytorio ([`3a5c5cd`](https://github.com/capyboop/capygame/commit/3a5c5cd)). *(Est. ~6h by hand / ~15m AI)*
 
 ### 2026-11-21
 
-- Extracted the Capytorio interface into a dedicated `CapytorioHud` component (`04bf89a`). *(Est. ~6h by hand / ~15m AI)*
-- Updated Cloudflare Worker routing to redirect `capyboop.com/paint` and `paint.capyboop.com` straight to `capypaint.com` (#5) (`27478a0`). *(Est. ~1h by hand / ~5m AI)*
+- Extracted the Capytorio interface into a dedicated `CapytorioHud` component ([`fa0acf0`](https://github.com/capyboop/capygame/commit/fa0acf0)). *(Est. ~6h by hand / ~15m AI)*
+- Updated Cloudflare Worker routing to redirect `capyboop.com/paint` and `paint.capyboop.com` straight to `capypaint.com` ([#5](https://github.com/capyboop/capygame/commit/1f2ec53)) ([`1f2ec53`](https://github.com/capyboop/capygame/commit/1f2ec53)). *(Est. ~1h by hand / ~5m AI)*
 
 ### 2026-11-19
 
-- Added Cloudflare Worker redirect from `capyboop.com/paint` to `paint.capyboop.com` (#4) (`75c1a7d`). *(Est. ~1h by hand / ~5m AI)*
-- Implemented the dual-lane transport belt simulation and distinct 3D item shapes (`8185fc9`). *(Est. ~1.5w by hand / ~1h AI)*
-- Configured Cloudflare Worker deployment for `capyboop.com` (#3) (`5114f04`). *(Est. ~6h by hand / ~15m AI)*
+- Added Cloudflare Worker redirect from `capyboop.com/paint` to `paint.capyboop.com` ([#4](https://github.com/capyboop/capygame/commit/d0a19cd)) ([`d0a19cd`](https://github.com/capyboop/capygame/commit/d0a19cd)). *(Est. ~1h by hand / ~5m AI)*
+- Implemented the dual-lane transport belt simulation and distinct 3D item shapes ([`db8a5a9`](https://github.com/capyboop/capygame/commit/db8a5a9)). *(Est. ~1.5w by hand / ~1h AI)*
+- Configured Cloudflare Worker deployment for `capyboop.com` ([#3](https://github.com/capyboop/capygame/commit/1062286)) ([`1062286`](https://github.com/capyboop/capygame/commit/1062286)). *(Est. ~6h by hand / ~15m AI)*
 
 ### 2026-11-18
 
-- Implemented mobile zoom controls and smooth orbit-to-surface transitions (`fa2e6ca`). *(Est. ~6h by hand / ~15m AI)*
-- Refined the Capytorio UI, pocket crafting workflow, and HUD responsiveness (`68ebd75`). *(Est. ~6h by hand / ~15m AI)*
-- Updated cosmic Playwright tests to use reliable click interactions (`73f8318`). *(Est. ~6h by hand / ~15m AI)*
+- Implemented mobile zoom controls and smooth orbit-to-surface transitions ([`d15960a`](https://github.com/capyboop/capygame/commit/d15960a)). *(Est. ~6h by hand / ~15m AI)*
+- Refined the Capytorio UI, pocket crafting workflow, and HUD responsiveness ([`a35d723`](https://github.com/capyboop/capygame/commit/a35d723)). *(Est. ~6h by hand / ~15m AI)*
+- Updated cosmic Playwright tests to use reliable click interactions ([`2dd3fde`](https://github.com/capyboop/capygame/commit/2dd3fde)). *(Est. ~6h by hand / ~15m AI)*
 
 ### 2026-11-17
 
-- Added the Capytorio Lua data integration layer for Factorio-compatible recipes and technologies (`41f78bb`). *(Est. ~1w by hand / ~45m AI)*
-- Added orbital/surface gameplay math helpers and updated store metadata (`1a9574c`). *(Est. ~1d by hand / ~20m AI)*
+- Added the Capytorio Lua data integration layer for Factorio-compatible recipes and technologies ([`829c9ea`](https://github.com/capyboop/capygame/commit/829c9ea)). *(Est. ~1w by hand / ~45m AI)*
+- Added orbital/surface gameplay math helpers and updated store metadata ([`a862113`](https://github.com/capyboop/capygame/commit/a862113)). *(Est. ~1d by hand / ~20m AI)*
 
 ### 2026-11-16
 
-- Persisted the player's Straight vs. Spiral flight trajectory preference in settings (`575b7c2`). *(Est. ~6h by hand / ~15m AI)*
-- Set curved 360-degree Spiral flight as the default space trajectory (`207a875`). *(Est. ~6h by hand / ~10m AI)*
-- Refactored spaceship cruise control physics for smooth momentum-damped flight (`b80afaa`). *(Est. ~1d by hand / ~15m AI)*
-- Replaced the space speed slider with compact 3-button media transport controls (`Rewind`, `Play/Pause`, `Fast Forward`) (`9b4968d`). *(Est. ~1d by hand / ~15m AI)*
-- Updated hero starting positions and tuned jump physics in tests (`43bd6a9`). *(Est. ~2h by hand / ~10m AI)*
+- Persisted the player's Straight vs. Spiral flight trajectory preference in settings ([`5240f88`](https://github.com/capyboop/capygame/commit/5240f88)). *(Est. ~6h by hand / ~15m AI)*
+- Set curved 360-degree Spiral flight as the default space trajectory ([`815e2e6`](https://github.com/capyboop/capygame/commit/815e2e6)). *(Est. ~6h by hand / ~10m AI)*
+- Refactored spaceship cruise control physics for smooth momentum-damped flight ([`ce2b4af`](https://github.com/capyboop/capygame/commit/ce2b4af)). *(Est. ~1d by hand / ~15m AI)*
+- Replaced the space speed slider with compact 3-button media transport controls (`Rewind`, `Play/Pause`, `Fast Forward`) ([`a4c1cee`](https://github.com/capyboop/capygame/commit/a4c1cee)). *(Est. ~1d by hand / ~15m AI)*
+- Updated hero starting positions and tuned jump physics in tests ([`6bed2c6`](https://github.com/capyboop/capygame/commit/6bed2c6)). *(Est. ~2h by hand / ~10m AI)*
 
 ### 2026-11-15
 
-- Added fullscreen toggle support and vertical spine physics coupling (`49ea9b4`). *(Est. ~1d by hand / ~20m AI)*
-- Implemented Dachshund Capy-Snake hybrid body mechanics and orange trail growth (`7e13347`). *(Est. ~6h by hand / ~15m AI)*
-- Updated world scale parameters and Play Store roadmap documentation (`140a5cd`). *(Est. ~3h by hand / ~10m AI)*
-- Added `UniverseScaleMath` utilities and expanded the unit test suite (`9c8f0a9`). *(Est. ~6h by hand / ~15m AI)*
-- Updated E2E test coverage and improved PWA offline cache resilience (`1229827`). *(Est. ~6h by hand / ~15m AI)*
-- Merged pull request #2 (`capyboop/docs/drop-3d-branding`) dropping the `3D` suffix across docs (`2b2f08b`). *(Est. ~1h by hand / ~5m AI)*
-- Merged pull request #1 (`capyboop/antigravity/capyboop-mirror-and-ci`) setting up the public mirror and CI (`683ab10`). *(Est. ~3d by hand / ~1h AI)*
-- Dropped the `3D` suffix from CapyGame repository documentation (`ad2f23c`). *(Est. ~1h by hand / ~5m AI)*
-- Added the Forest Micro-Diorama glade system (`10^-2 m`) with 11 randomized specimens (`9218c9f`). *(Est. ~1w by hand / ~45m AI)*
+- Added fullscreen toggle support and vertical spine physics coupling ([`a9058bc`](https://github.com/capyboop/capygame/commit/a9058bc)). *(Est. ~1d by hand / ~20m AI)*
+- Implemented Dachshund Capy-Snake hybrid body mechanics and orange trail growth ([`232ee39`](https://github.com/capyboop/capygame/commit/232ee39)). *(Est. ~6h by hand / ~15m AI)*
+- Updated world scale parameters and Play Store roadmap documentation ([`5ae70ad`](https://github.com/capyboop/capygame/commit/5ae70ad)). *(Est. ~3h by hand / ~10m AI)*
+- Added `UniverseScaleMath` utilities and expanded the unit test suite ([`2ff6fea`](https://github.com/capyboop/capygame/commit/2ff6fea)). *(Est. ~6h by hand / ~15m AI)*
+- Updated E2E test coverage and improved PWA offline cache resilience ([`8804d8c`](https://github.com/capyboop/capygame/commit/8804d8c)). *(Est. ~6h by hand / ~15m AI)*
+- Merged pull request [#2](https://github.com/capyboop/capygame/commit/58fac71) (`capyboop/docs/drop-3d-branding`) dropping the `3D` suffix across docs ([`58fac71`](https://github.com/capyboop/capygame/commit/58fac71)). *(Est. ~1h by hand / ~5m AI)*
+- Merged pull request [#1](https://github.com/capyboop/capygame/commit/32e398b) (`capyboop/antigravity/capyboop-mirror-and-ci`) setting up the public mirror and CI ([`32e398b`](https://github.com/capyboop/capygame/commit/32e398b)). *(Est. ~3d by hand / ~1h AI)*
+- Dropped the `3D` suffix from CapyGame repository documentation ([`5e4cec6`](https://github.com/capyboop/capygame/commit/5e4cec6)). *(Est. ~1h by hand / ~5m AI)*
+- Added the Forest Micro-Diorama glade system (`10^-2 m`) with 11 randomized specimens ([`7c8ac47`](https://github.com/capyboop/capygame/commit/7c8ac47)). *(Est. ~1w by hand / ~45m AI)*
 
 ### 2026-11-14
 
-- Configured the clean-room `capyboop` mirror and hardened CI workflows (`6bb73cc`). *(Est. ~6h by hand / ~10m AI)*
-- Added kid-friendly Basic Mode and automated scale-band thumbnail captures (`e36edf9`). *(Est. ~6h by hand / ~15m AI)*
-- Implemented the Yuzu Mountain ghost recording and playback system (`4a36345`). *(Est. ~6h by hand / ~15m AI)*
-- Configured Cloudflare Pages deployment pipeline (`e87b664`). *(Est. ~4h by hand / ~10m AI)*
-- Implemented low-memory mode to bound GPU texture and buffer footprint (`d7c1925`). *(Est. ~6h by hand / ~15m AI)*
-- Implemented `O(1)` hidden-subtree scene matrix culling and WebGPU optimizations (`1404b95`). *(Est. ~1d by hand / ~20m AI)*
-- Updated the application favicon (`3b1188b`). *(Est. ~1h by hand / ~5m AI)*
-- Added desktop/iframe mouselook camera controls and configurable sensitivity/inversion settings (`6aaa597`). *(Est. ~1d by hand / ~15m AI)*
+- Configured the clean-room `capyboop` mirror and hardened CI workflows ([`0d3cf7a`](https://github.com/capyboop/capygame/commit/0d3cf7a)). *(Est. ~6h by hand / ~10m AI)*
+- Added kid-friendly Basic Mode and automated scale-band thumbnail captures ([`0c49912`](https://github.com/capyboop/capygame/commit/0c49912)). *(Est. ~6h by hand / ~15m AI)*
+- Implemented the Yuzu Mountain ghost recording and playback system ([`566517d`](https://github.com/capyboop/capygame/commit/566517d)). *(Est. ~6h by hand / ~15m AI)*
+- Configured Cloudflare Pages deployment pipeline ([`168d002`](https://github.com/capyboop/capygame/commit/168d002)). *(Est. ~4h by hand / ~10m AI)*
+- Implemented low-memory mode to bound GPU texture and buffer footprint ([`4557fb1`](https://github.com/capyboop/capygame/commit/4557fb1)). *(Est. ~6h by hand / ~15m AI)*
+- Implemented `O(1)` hidden-subtree scene matrix culling and WebGPU optimizations ([`9b9fbf0`](https://github.com/capyboop/capygame/commit/9b9fbf0)). *(Est. ~1d by hand / ~20m AI)*
+- Updated the application favicon ([`2fac2ad`](https://github.com/capyboop/capygame/commit/2fac2ad)). *(Est. ~1h by hand / ~5m AI)*
+- Added desktop/iframe mouselook camera controls and configurable sensitivity/inversion settings ([`cb0d905`](https://github.com/capyboop/capygame/commit/cb0d905)). *(Est. ~1d by hand / ~15m AI)*
 
 ### 2026-11-13
 
-- Expanded universe zoom scale documentation and updated the project roadmap (`0406b46`). *(Est. ~3h by hand / ~10m AI)*
-- Integrated native WebGPU initialization and Three.js Shading Language (TSL) pipelines (`97b4710`). *(Est. ~1.5w by hand / ~1h AI)*
-- Added the Chrono-Vessel spacecraft rig and Chrono-Genesis pilot/universe setup configurator (`bdd094c`). *(Est. ~1w by hand / ~45m AI)*
+- Expanded universe zoom scale documentation and updated the project roadmap ([`369e505`](https://github.com/capyboop/capygame/commit/369e505)). *(Est. ~3h by hand / ~10m AI)*
+- Integrated native WebGPU initialization and Three.js Shading Language (TSL) pipelines ([`5020d71`](https://github.com/capyboop/capygame/commit/5020d71)). *(Est. ~1.5w by hand / ~1h AI)*
+- Added the Chrono-Vessel spacecraft rig and Chrono-Genesis pilot/universe setup configurator ([`1b81db2`](https://github.com/capyboop/capygame/commit/1b81db2)). *(Est. ~1w by hand / ~45m AI)*
 
 ### 2026-11-12
 
-- Implemented whole-screen sightline clearing for unobstructed 3rd-person visibility (`74c0a5b`). *(Est. ~6h by hand / ~15m AI)*
-- Implemented localized sightline occlusion fading (`8d3cda4`). *(Est. ~6h by hand / ~15m AI)*
-- Added automated unit testing, updated helper scripts, and synced docs (`0083a36`). *(Est. ~6h by hand / ~15m AI)*
-- Implemented the unified stellar system architecture for continuous cosmic zooming (`1892f0b`). *(Est. ~1.5w by hand / ~1h AI)*
-- Flattened the repository directory structure to the project root (`cefcc16`). *(Est. ~6h by hand / ~10m AI)*
+- Implemented whole-screen sightline clearing for unobstructed 3rd-person visibility ([`fb7933c`](https://github.com/capyboop/capygame/commit/fb7933c)). *(Est. ~6h by hand / ~15m AI)*
+- Implemented localized sightline occlusion fading ([`28cefdd`](https://github.com/capyboop/capygame/commit/28cefdd)). *(Est. ~6h by hand / ~15m AI)*
+- Added automated unit testing, updated helper scripts, and synced docs ([`8258428`](https://github.com/capyboop/capygame/commit/8258428)). *(Est. ~6h by hand / ~15m AI)*
+- Implemented the unified stellar system architecture for continuous cosmic zooming ([`42a6dee`](https://github.com/capyboop/capygame/commit/42a6dee)). *(Est. ~1.5w by hand / ~1h AI)*
+- Flattened the repository directory structure to the project root ([`d5630eb`](https://github.com/capyboop/capygame/commit/d5630eb)). *(Est. ~6h by hand / ~10m AI)*
 
 ### 2026-11-10
 
-- Removed Android APK build steps from the web deployment workflow (`228c96a`). *(Est. ~3h by hand / ~10m AI)*
-- Improved robustness of the Android build pipeline step (`b19e0f6`). *(Est. ~6h by hand / ~10m AI)*
-- Updated application configuration and build pipeline scripts (`e68e13e`). *(Est. ~4h by hand / ~10m AI)*
-- Expanded CapyGame with DNA evolution traits and Sanctuary building placement (`3323d36`). *(Est. ~6h by hand / ~15m AI)*
-- Added GitHub Actions automation for cleaning up stale branches and PR previews (`50ab5a9`). *(Est. ~6h by hand / ~15m AI)*
-- Initial commit establishing the CapyGame 3D universe simulator and archipelago (`af29e1e`). *(Est. ~4w by hand / ~3h AI)*
+- Removed Android APK build steps from the web deployment workflow ([`c42ea77`](https://github.com/capyboop/capygame/commit/c42ea77)). *(Est. ~3h by hand / ~10m AI)*
+- Improved robustness of the Android build pipeline step ([`d74f5e1`](https://github.com/capyboop/capygame/commit/d74f5e1)). *(Est. ~6h by hand / ~10m AI)*
+- Updated application configuration and build pipeline scripts ([`9a3c7d3`](https://github.com/capyboop/capygame/commit/9a3c7d3)). *(Est. ~4h by hand / ~10m AI)*
+- Expanded CapyGame with DNA evolution traits and Sanctuary building placement ([`4ab307a`](https://github.com/capyboop/capygame/commit/4ab307a)). *(Est. ~6h by hand / ~15m AI)*
+- Added GitHub Actions automation for cleaning up stale branches and PR previews ([`0a66176`](https://github.com/capyboop/capygame/commit/0a66176)). *(Est. ~6h by hand / ~15m AI)*
+- Initial commit establishing the CapyGame 3D universe simulator and archipelago ([`4b0f058`](https://github.com/capyboop/capygame/commit/4b0f058)). *(Est. ~4w by hand / ~3h AI)*
