@@ -2,7 +2,12 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.54.2] - 2026-12-03 ([`v1.54.2`](https://github.com/capyboop/capygame/compare/7687073...v1.54.2))
+## [1.55.0] - 2026-12-03 ([`v1.55.0`](https://github.com/capyboop/capygame/compare/57199b4...v1.55.0))
+
+- Refactored Capytorio's autopilot tutorial planners onto a shared modular spatial core and unified belt, fluid pipe, heat pipe, power pole, and walking pathfinder so all future Space Age stage tutorials build on one tested foundation. *(Est. ~3d by hand / ~25m AI)*
+- Added a declarative parametric blueprint stamp engine and a data-driven production ratio solver with live factory bottleneck auditing, laying the groundwork for an intelligent guided-tour and factory-optimizer agent all the way to the Shattered Planet endgame. *(Est. ~4d by hand / ~25m AI)*
+
+## [1.54.2] - 2026-12-03 ([`57199b4`](https://github.com/capyboop/capygame/commit/57199b4))
 
 - Scaled Capytorio Meadow Sausage Dogs, their articulated dachshund spines, and wild Kennels up to match the Capybara player's world-space height and bulk so pups feel eye-to-eye on the meadow while keeping carried oranges authentic fruit size perched snugly on their backs. *(Est. ~2h by hand / ~8m AI)*
 
