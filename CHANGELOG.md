@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.52.0] - 2026-12-03 ([`v1.52.0`](https://github.com/capyboop/capygame/compare/3130ce7...v1.52.0))
+## [1.53.0] - 2026-12-03 ([`v1.53.0`](https://github.com/capyboop/capygame/compare/f0de462...v1.53.0))
+
+- Added a dedicated pull request preview entry inside Capypedia when playing a PR preview build, opening directly from the `PR #N` badge or top testing banner in About CapyGame. Testers can read the PR summary, follow a clickable `GitHub PR #N` link, jump to the full in-game Changelog, and check off Human Testing steps right inside the game with a Refresh button for live updates. *(Est. ~1d by hand / ~20m AI)*
+
+## [1.52.0] - 2026-12-03 ([`f0de462`](https://github.com/capyboop/capygame/commit/f0de462))
 
 - Chopped trees in Capytorio now stay in the world as physical rolling logs instead of vanishing on harvest. Felled trees topple away from you, bounce across the meadow, roll when nudged or carried by belts, and shake loose collectible Fresh oranges onto the grass as they tumble. *(Est. ~1.5d by hand / ~20m AI)*
 - Added playful non-lethal Meadow Sausage Dogs and wild Kennels across Nauvis that are irresistibly attracted to fallen oranges and rolling orange-laden trees. Sausage Dogs sprint straight toward fallen oranges, carry each collected orange visibly along their elongating dachshund spine, and cleanly pop carried oranges back onto dry land when booped by the Capybara or shooed by Gun and Laser turrets (with a live Peaceful Sausage Dogs toggle in Settings). *(Est. ~2.5d by hand / ~25m AI)*
