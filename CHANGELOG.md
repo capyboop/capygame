@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.59.1] - 2026-12-03 ([`v1.59.1`](https://github.com/capyboop/capygame/compare/08b5b77...v1.59.1))
+## [1.59.2] - 2026-12-03 ([`v1.59.2`](https://github.com/capyboop/capygame/compare/18fb2c9...v1.59.2))
+
+- Fixed a Three.js environment lighting blur clipping warning during startup by keeping the prefiltered studio-and-sky reflection blur radius within the GPU's 20-sample Gaussian limit, preventing reflection banding artifacts and console noise. *(Est. ~1h by hand / ~5m AI)*
+
+## [1.59.1] - 2026-12-03 ([`18fb2c9`](https://github.com/capyboop/capygame/commit/18fb2c9))
 
 - Fixed Google Analytics 4 reporting by switching Consent Mode v2 to region-aware defaults that stay cookieless in the EEA, UK, and Switzerland while enabling first-party analytics elsewhere so live and standard dashboards populate without ad tracking or cookie banners. Added app-level event tagging, `?ga_debug=1` DebugView support, and updated the Privacy Policy and Settings disclosures. *(Est. ~4h by hand / ~10m AI)*
 
