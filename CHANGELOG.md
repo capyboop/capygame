@@ -2,7 +2,13 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.55.1] - 2026-12-03 ([`v1.55.1`](https://github.com/capyboop/capygame/compare/a4a25ba...v1.55.1))
+## [1.56.0] - 2026-12-03 ([`v1.56.0`](https://github.com/capyboop/capygame/compare/1cc916c...v1.56.0))
+
+- Added 16-direction ground and elevated railways with a Factorio 2.0 Smart Rail Planner that auto-routes smooth curved tracks and inserts concrete ramps and viaduct piers over buildings and water once Elevated Rails is researched. Includes a quick Ground/Elevated layer toggle (`[G]` or HUD button) designed for both desktop and narrow mobile screens. *(Est. ~1.5w by hand / ~25m AI)*
+- Added automated rail block partitioning and deadlock-safe regular and chain signals (`Green`, `Yellow`, `Red`, and `Blue` states), plus articulated multi-car trains with Locomotives, Cargo wagons, and 50,000-unit Fluid wagons that dock with station pumps and support Train Groups and dynamic Fuel-Low, Wildcard, and Circuit Interrupts. *(Est. ~1.5w by hand / ~25m AI)*
+- Added drivable Cars, armored Tanks with pivot steering and tree-clearing treads, and 8-legged IK Spidertrons that step smoothly over factory buildings, belts, pipes, and shallow water and follow autonomous remote waypoints. Press `[Enter]` or tap the vehicle button to hop in and drive with WASD or the mobile touch joystick. *(Est. ~1w by hand / ~20m AI)*
+
+## [1.55.1] - 2026-12-03 ([`1cc916c`](https://github.com/capyboop/capygame/commit/1cc916c))
 
 - Fixed assembling machines so crafted items stay in their internal output buffer instead of auto-ejecting directly into adjacent storage chests or belts, matching authentic Factorio logistics where inserters must extract finished goods into provider chests, storage chests, belts, or downstream machines. *(Est. ~1d by hand / ~15m AI)*
 - Updated the Smart Starter Factory tutorial Mall with dedicated output inserters feeding the Transport belt and Inserter pickup chests so every assembling machine in the tutorial uses authentic inserter extraction. *(Est. ~1d by hand / ~15m AI)*
