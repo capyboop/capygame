@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.54.1] - 2026-12-03 ([`v1.54.1`](https://github.com/capyboop/capygame/compare/a92233b...v1.54.1))
+## [1.54.2] - 2026-12-03 ([`v1.54.2`](https://github.com/capyboop/capygame/compare/7687073...v1.54.2))
+
+- Scaled Capytorio Meadow Sausage Dogs, their articulated dachshund spines, and wild Kennels up to match the Capybara player's world-space height and bulk so pups feel eye-to-eye on the meadow while keeping carried oranges authentic fruit size perched snugly on their backs. *(Est. ~2h by hand / ~8m AI)*
+
+## [1.54.1] - 2026-12-03 ([`7687073`](https://github.com/capyboop/capygame/commit/7687073))
 
 - Configured the default cookieless Google Analytics 4 tag for production builds on `capyboop.com`, keeping zero `_ga` cookies via Consent Mode v2 while honoring the in-game **Anonymous Analytics** opt-out toggle, browser privacy signals, and custom environment overrides. *(Est. ~1h by hand / ~5m AI)*
 
