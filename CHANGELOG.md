@@ -2,9 +2,14 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
+## [1.60.8] - 2026-12-04
+
+- Fixed the Auto GPU Optimizer on phones without a hardware GPU timer so CPU-bound frames stop lowering graphics tiers and automatically unwind prior GPU quality reductions back to Tier 1, while splitting Capytorio's world simulation profiler into depth-3 sub-phases for fallen trees, rails, vehicles, spilled items, and Sausage Dog kennels, AI, and solid collisions. *(Est. ~1d by hand / ~25m AI)*
+- Sped up Capytorio's factory machine loop (skipping inert buildings and empty belts while caching neighbor links, belt curves, and drill ore lookups until factory layout changes) and cut Sausage Dog simulation and rendering overhead via cached standing-tree and solid-machine tile lookups, exact collision pass early-outs, throttled raiding target rescans, and tighter camera-coupled render LOD. *(Est. ~1.5d by hand / ~30m AI)*
+
 ## [1.60.7] - 2026-12-04
 
-- Sausage dogs more than about 60 tiles from the Capybara now update a quarter as often (catching up on the skipped time each update) and skip dog-to-dog shoving, roughly halving the dog simulation cost with 48 raiding dogs. Nearby dogs behave exactly as before, far dogs still jam belts every frame, and the performance log now shows how many dogs are in the far band ([`v1.60.7`](https://github.com/capyboop/capygame/compare/5f7d9a8...v1.60.7)). *(Est. ~4h by hand / ~25m AI)*
+- Sausage dogs more than about 60 tiles from the Capybara now update a quarter as often (catching up on the skipped time each update) and skip dog-to-dog shoving, roughly halving the dog simulation cost with 48 raiding dogs. Nearby dogs behave exactly as before, far dogs still jam belts every frame, and the performance log now shows how many dogs are in the far band ([`4365f0a`](https://github.com/capyboop/capygame/commit/4365f0a)). *(Est. ~4h by hand / ~25m AI)*
 
 ## [1.60.6] - 2026-12-04
 
