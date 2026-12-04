@@ -2,9 +2,13 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
+## [1.60.5] - 2026-12-04
+
+- Performance reports (Summary, Analysis, and Detail) now start with a full system summary: app version, Android build number, commit, build time, release channel, page URL, device, GPU, memory, scene, and sausage dog state, so every pasted report shows exactly which build and device produced it ([`v1.60.5`](https://github.com/capyboop/capygame/compare/d6db24f...v1.60.5)). *(Est. ~3h by hand / ~15m AI)*
+
 ## [1.60.4] - 2026-12-03
 
-- Applied the first round of Capytorio performance quick wins found by the new district profiler: sausage dogs skip collision checks against far-away dogs and kennels and reuse tile lookups within a frame, belt items stop re-uploading empty or unused GPU buffers every frame, tree/ore props and the ground deck rebuild less often while walking, HUD snapshots stop deep-copying the blueprint library, tutorial autopilot skips repeated line-of-sight scans, and the auto-optimizer no longer lowers graphics quality when the CPU (not the GPU) is the bottleneck ([`v1.60.4`](https://github.com/capyboop/capygame/compare/60ad462...v1.60.4)). *(Est. ~2d by hand / ~40m AI)*
+- Applied the first round of Capytorio performance quick wins found by the new district profiler: sausage dogs skip collision checks against far-away dogs and kennels and reuse tile lookups within a frame, belt items stop re-uploading empty or unused GPU buffers every frame, tree/ore props and the ground deck rebuild less often while walking, HUD snapshots stop deep-copying the blueprint library, tutorial autopilot skips repeated line-of-sight scans, and the auto-optimizer no longer lowers graphics quality when the CPU (not the GPU) is the bottleneck ([`d6db24f`](https://github.com/capyboop/capygame/commit/d6db24f)). *(Est. ~2d by hand / ~40m AI)*
 
 ## [1.60.3] - 2026-12-03
 
