@@ -2,7 +2,12 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.60.1] - 2026-12-03 ([`v1.60.1`](https://github.com/capyboop/capygame/compare/875fafa...v1.60.1))
+## [1.60.2] - 2026-12-03 ([`v1.60.2`](https://github.com/capyboop/capygame/compare/6675bd0...v1.60.2))
+
+- Dramatically sped up Capytorio Starter Factory planning (up to 4--7x faster via local 2D prefix-sum terrain caching and deferred smelter template builds) so launching interactive tutorials stays snappy in-game and cuts local test run times in half. *(Est. ~1d by hand / ~15m AI)*
+- Simplified unit test orchestration into a single parallel in-process batched runner (`scripts/run-unit-tests.mjs`) and switched GitHub Actions pull-request and deploy checks to fast targeted CI testing (`npm run test:ci`) while keeping the full 30-suite verification available locally for development work. *(Est. ~1d by hand / ~20m AI)*
+
+## [1.60.1] - 2026-12-03 ([`6675bd0`](https://github.com/capyboop/capygame/commit/6675bd0))
 
 - Hardened Capytorio Meadow Sausage Dog belt jamming so upstream belts, drills, splitters, tunnels, and inserters wait cleanly behind jammed tiles without stuffing extra items, while Peaceful mode and active Autopilot tutorials immediately clear belt jams as dogs retreat home. *(Est. ~1d by hand / ~15m AI)*
 - Refined underground belt tunnel suction, splitter lane routing, and open-gate navigation so dogs never get re-sucked from exit hoods across consecutive tunnel chains, avoid blocked splitter exits while honoring splitter output priority, keep smooth wall clearance while emerging underground, let Smart-Drag walk effortlessly through hero-opened Gates, and always resume cleanly whenever a tutorial pauses, undoes, or resets. *(Est. ~1.5d by hand / ~18m AI)*
