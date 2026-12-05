@@ -2,7 +2,13 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.66.0] - 2026-12-05 ([`v1.66.0`](https://github.com/capyboop/capygame/compare/4c3b6b6...v1.66.0))
+## [1.67.0] - 2026-12-05
+
+- Calibrated the orbit-to-surface planet shader and clipmap ring handoff (removing double tonemapping, matching linear Rayleigh haze and daylight exposure, unifying the 32 km globe activation altitude, and fixing world-space orbital pyramid anchor alignment) so planetary surface textures stay seamless from ground level to orbit and back. *(Est. ~2d by hand / ~35m AI)*
+- Massively expanded on-foot Capytorio zoom out to Low Earth Orbit (~260 km) without auto-entering orbital flight; tapping **Home** runs the capybara flush up to touching the UFO so **Board** is immediately ready, while holding **Home** rapidly dives the camera back down as you return. *(Est. ~1d by hand / ~20m AI)*
+- Upgraded zooming out from planet orbit into a top-down **Solar System Map** with labelled planets and orbital rings (tap any planet to fly straight to its orbit, or keep zooming out smoothly to Galaxy and Multiverse space), paired with the orbital space flight menu (`Solar`, `Vulcanus`, `Nauvis`, `Gleba`, `Fulgora`, `Aquilo`) for instant solar-map or planet selection. *(Est. ~1.5d by hand / ~35m AI)*
+
+## [1.66.0] - 2026-12-05 ([`15cecbd`](https://github.com/capyboop/capygame/commit/15cecbd))
 
 - Upgraded Capytorio's Rocket Silo to an authentic Space Age `9x9` orbital launch complex (`50` Rocket parts per launch, `1,000 kg` payload weight enforcement from `items.lua`, auto-fulfill requests, and Space platform starter pack deployment) paired with `8x8` Cargo landing pads, orthogonally chained `4x4` Cargo bays (`+20` slots, `+2` drop-pod hatches), directional `4x5` / `5x4` Landing pad unloading bays for direct inserter-to-belt extraction, and automated orbital drop-pod deliveries. *(Est. ~1w by hand / ~20m AI)*
 - Added buildable zero-gravity Space Platforms (`feature-capytorio-space`, `31.49 kB`) with conductive `space_platform_foundation` decks, `8x8` Space platform hubs, `3x3` Asteroid collectors harvesting drifting SoA asteroid chunks, `2x3` Crushers, zero-gravity orbital Space science pack synthesis (`surface_conditions`), daisy-chainable dual-propellant `4x5` Thrusters (`Thruster fuel` + `Thruster oxidizer`) with continuous solar scaling (`600%` Vulcanus / `300%` Nauvis / `200%` Gleba / `120%` Fulgora / `60%` Aquilo), and pooled 3D orbital markers across CapySol. *(Est. ~1.5w by hand / ~25m AI)*
