@@ -2,7 +2,12 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.91.2] - 2026-12-08 ([`v1.91.2`](https://github.com/capyboop/capygame/compare/2da1f73...v1.91.2))
+## [1.91.3] - 2026-12-08 ([`v1.91.3`](https://github.com/capyboop/capygame/compare/dce7793...v1.91.3))
+
+- Eliminated all 7 remaining Rollup circular chunk warnings across the main Capytorio bundle and background simulation workers by extracting stateless simulation constants and placeable/tile/module helpers into a pure `CapytorioSimConstants.ts` catalog leaf, moving `CapytorioSurfaceState.ts` into the catalog leaf, isolating `CapytorioBlueprintParamModal.tsx` as a standalone lazy UI modal, and routing shared worker collision/grid helpers into `worker-capytorio-shared`. *(Est. ~4h by hand / ~12m AI)*
+- Hardened `scripts/verify-playstore-readiness.mjs` with a full-bundle static circular-chunk DAG detector across all `dist/assets/*.js` files, expanded isolated V8 ESM evaluation probes to cover all 49 core, feature, and worker entry chunks, and added fail-fast `exit` handling to the probe worker pool so circular-chunk TDZ regressions cannot slip past CI. *(Est. ~3h by hand / ~10m AI)*
+
+## [1.91.2] - 2026-12-08 ([`dce7793`](https://github.com/capyboop/capygame/commit/dce7793))
 
 - Fixed Capytorio underground belt lanes so a backed-up lane never blocks the opposite lane from flowing smoothly through entrance and exit hoods, with chain-parity entrance/exit pairing and open-half side-loading support. *(Est. ~4h by hand / ~10m AI)*
 - Rebuilt the 3D Underground Belt model into distinct Factorio-shaped entrance and exit sloped armored hoods with an open side-loadable belt half, recessed depth-punched subterranean pit, and sloped animated conveyor ramp so items visibly descend underground and emerge rising out of the exit. *(Est. ~1d by hand / ~15m AI)*
