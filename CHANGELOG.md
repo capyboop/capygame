@@ -2,7 +2,12 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.93.0] - 2026-12-08 ([`v1.93.0`](https://github.com/capyboop/capygame/compare/8a70a55...v1.93.0))
+## [1.93.1] - 2026-12-08 ([`v1.93.1`](https://github.com/capyboop/capygame/compare/1ef0fb2...v1.93.1))
+
+- Accelerated the unit-test runner (`scripts/run-unit-tests.mjs`) with V8 bytecode compilation caching (`NODE_COMPILE_CACHE`), auto-calibrated EMA per-suite LPT timing weights (`node_modules/.cache/capygame-unit-timings.json`), workload-aware multi-core worker scaling (up to 10 workers), transparent virtual within-file sharding for heavy Capytorio tutorial suites, accurate leaf-test counting, `--bail`/`-b` fail-fast worker termination, strict CLI flag validation, and slowest-suites telemetry. *(Est. ~1d by hand / ~18m AI)*
+- Added an mtime-checked Node disk fast-path in `CapytorioData.ts` that hydrates from `public/data/capytorio/catalog-manifest.json` with automatic raw `.lua` fallback and explicit raw-Lua parser parity verification in `CapytorioCatalogSchema.test.ts`, and added memoized serialized checkpoints plus parallelizable per-seed tests in `CapytorioTutorialScience.test.ts` to cut redundant simulation preambles with zero coverage loss. *(Est. ~6h by hand / ~12m AI)*
+
+## [1.93.0] - 2026-12-08 ([`1ef0fb2`](https://github.com/capyboop/capygame/commit/1ef0fb2))
 
 - Added FFF-442 universal horizontal (`[H]`) and vertical (`[V]`) entity flipping across all inserters, `Pumpjack` corner nozzles, `Burner mining drill`, asymmetric multi-port fluid machines (`Oil refinery`, `Chemical plant`, `Biochamber`, `Electromagnetic plant`, `Cryogenic plant`, `Foundry`, `Thruster`, `Fusion reactor`, `Fusion generator`), fluid-active `Assembling machine 2`/`3`, and blueprints (while keeping train stops and rail signals non-flippable), moving Survey Beacon return to `Home` and Camera Mode toggle to `Shift+V`. *(Est. ~2d by hand / ~18m AI)*
 - Implemented canonical FFF-442 inserter drop-lane selection (far vs near on perpendicular belts, right vs left on parallel belts without opposite-lane spill), `±0.22`-tile yellow drop-lane chevron indicators in Alt-mode and cursor placement previews, 100% pre-midpoint splitter input-half routing for inserter drops, `Spoiled first`/`Freshest first` inserter priority with spoilage preservation, and 8-way diagonal `Flamethrower turret` orientation with rear-corner L-junction passthrough ports. *(Est. ~2d by hand / ~20m AI)*
