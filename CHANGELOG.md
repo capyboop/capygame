@@ -2,7 +2,14 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.91.3] - 2026-12-08 ([`v1.91.3`](https://github.com/capyboop/capygame/compare/dce7793...v1.91.3))
+## [1.92.0] - 2026-12-08 ([`v1.92.0`](https://github.com/capyboop/capygame/compare/3acd764...v1.92.0))
+
+- Guarded Capytorio hand-mining against pressurized fluid patches (`Crude oil`, `Sulfuric acid`, `Lithium brine`, `Fluorine`), `Uranium ore`, and `Tungsten ore` with throttled tool hints, fluid-well minimum-yield decay floors, resource-aware `[Q]` pipette selection, and finite persisted Swamp World marsh foraging spots. *(Est. ~1d by hand / ~10m AI)*
+- Activated the full live fluid-to-barrel pipeline across all 9 barrelable fluids (18 `Fill`/`Empty` barrel recipes unlocked by `Fluid handling`), adding dynamic `Assembling machine 2`/`3` fluid output ports, zero-loss output-full backpressure holds, Factorio 1.1 and 2.0 blueprint fill-barrel import support, and full Inventory/filter picker visibility. *(Est. ~1.5d by hand / ~12m AI)*
+- Enforced FFF-442 `Quality module` bans on asteroid reprocessing recipes, strict intermediate-only `Productivity module` rules across base/Space Age recipes and Recyclers (plus socketed Lab/Biolab productivity), automatic incompatible module ejection on recipe switches (to `Space platform hub` or protected deck spill in orbit), and full quality-tier preservation for socketed modules across modifiers, blueprints, saves, and refunds. *(Est. ~1.5d by hand / ~15m AI)*
+- Upgraded Beeport construction ghosts and `Upgrade planner` swaps to preserve flipped orientation, quality tiers, combinator/splitter/train-stop settings, quality modules, and deferred circuit wires across Surface, Personal, and Vehicle Beeports, with layer-aware footprint AABB deduplication and same-variant quality upgrades. *(Est. ~1.5d by hand / ~15m AI)*
+
+## [1.91.3] - 2026-12-08 ([`3acd764`](https://github.com/capyboop/capygame/commit/3acd764))
 
 - Eliminated all 7 remaining Rollup circular chunk warnings across the main Capytorio bundle and background simulation workers by extracting stateless simulation constants and placeable/tile/module helpers into a pure `CapytorioSimConstants.ts` catalog leaf, moving `CapytorioSurfaceState.ts` into the catalog leaf, isolating `CapytorioBlueprintParamModal.tsx` as a standalone lazy UI modal, and routing shared worker collision/grid helpers into `worker-capytorio-shared`. *(Est. ~4h by hand / ~12m AI)*
 - Hardened `scripts/verify-playstore-readiness.mjs` with a full-bundle static circular-chunk DAG detector across all `dist/assets/*.js` files, expanded isolated V8 ESM evaluation probes to cover all 49 core, feature, and worker entry chunks, and added fail-fast `exit` handling to the probe worker pool so circular-chunk TDZ regressions cannot slip past CI. *(Est. ~3h by hand / ~10m AI)*
