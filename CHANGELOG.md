@@ -2,7 +2,11 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.101.0] - 2026-12-08 ([`v1.101.0`](https://github.com/capyboop/capygame/compare/638cb9c...v1.101.0))
+## [1.101.1] - 2026-12-08 ([`v1.101.1`](https://github.com/capyboop/capygame/compare/37d3a2d...v1.101.1))
+
+- Fixed returning players seeing stale `'crate'` cubes for belts and inserters on belts because `public/sw.js` served unhashed `catalog-manifest.json` cache-first under `v3`: moved `catalog-manifest.json` to Network-first in `public/sw.js` (bumping `CACHE_GENERATION` to `v4`), bumped `catalog-manifest.json` `schemaVersion` to `2` with versioned `?v=<version>` cache-busting, added automatic stale-`'crate'` self-healing in `commitParsedCatalog()`, and boosted `belt_item` chevron/rail contrast and `inserter_item` hub/arm/claw proportions for crisp `1.0x` mobile walking readability. *(Est. ~0.5d by hand / ~10m AI)*
+
+## [1.101.0] - 2026-12-08 ([`37d3a2d`](https://github.com/capyboop/capygame/commit/37d3a2d))
 
 - Replaced plain-block belt and held item cubes across Capytorio with `65` sculpted multi-color 3D silhouettes (`CapytorioItemModelBuilder.ts`), including dedicated multi-tone miniatures for Transport belts, Underground belts, Splitters, Inserters, and all `318` catalog buildings and items using baked linear-RGB vertex colors with a custom per-vertex `aTintMask` shader (single draw call per shape, zero per-frame allocations) plus curated colors for all `112` placeable entities and tiered instanced pool capacities. *(Est. ~3d by hand / ~30m AI)*
 - Unified 2D UI icons and 3D Alt-Mode medallions onto a single canonical SVG icon registry (`src/capygame/capytorio/icons/`) giving every one of the `318` Capytorio catalog entries (`112` buildings, `22` fluids, `184` solid items) a unique, zero-`<text>`, theme-coherent icon, fixed all bypassed `itemId`/`variantItemId` call sites across Inventory, Crafting, Quickbar, Chests, Tooltips, Entity Inspector, and Capypedia, added unlock and science-pack icons to the Technology list and 275-node DAG tree, and added automated visual audit tests (`CapytorioItemVisualAudit.test.ts`). *(Est. ~3d by hand / ~35m AI)*
