@@ -2,7 +2,7 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.109.3] - 2026-12-09 ([`v1.109.3`](https://github.com/capyboop/capygame/compare/7820493...v1.109.3))
+## [1.109.3] - 2026-12-09 ([`a27644f`](https://github.com/capyboop/capygame/commit/a27644f))
 
 - Rationalised and accelerated CapyGame's unit test runner and PR CI pipeline: extracted `2,286` lines of zero-Three.js repository, security header, manifest, CI workflow, and clean-room mirror contracts out of `ProgressionAndPhysics.test.ts` into a fast `RepoContracts.test.ts`, unlocked within-file sharding for slow fast-group suites (`> 4s`) alongside updated cold-CI timing weights in `scripts/run-unit-tests.mjs`, cut `CapytorioTilesAndCliffs.test.ts` cliff-scan overhead (`~10.4s -> ~7.6s`) and eliminated redundant raw-Lua re-parses in batched workers, closed `scripts/test-changed.mjs` blind spots (`CapytorioItemVisualAudit`, `CapytorioQolImprovements`, `CapytorioUpsAndOptimization`, and complete Capytorio catch-all), repaired `scripts/test-pwa-offline.mjs` to derive `CACHE_GENERATION` dynamically from `public/sw.js` with self-hosted `dist/` serving and offline `catalog-manifest.json` verification, and wired `npm run test:pwa` into PR `Build & Test` CI. *(Est. ~1d by hand / ~18m AI)*
 
