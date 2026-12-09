@@ -2,7 +2,7 @@
 
 All notable changes to CapyGame are documented in this file using Semantic Versioning. Each entry ends with an estimated effort comparison showing what an average solo full-stack developer would take by hand (`h` = hours, `d` = 8h workdays, `w` = 5-day workweeks) versus AI-assisted delivery time.
 
-## [1.109.1] - 2026-12-09 ([`v1.109.1`](https://github.com/capyboop/capygame/compare/19d6e73...v1.109.1))
+## [1.109.1] - 2026-12-09 ([`3b2eabe`](https://github.com/capyboop/capygame/commit/3b2eabe))
 
 - Reworked Capytorio cliff generation and 3D escarpment rendering to match Factorio's rotated-OBB cliff tiles, `cliff_settings` frequency handling, per-chunk `cliff_elevation` one-sided terraces, and 20 `CliffOrientation` outward normals with clean front-only rock walls, sloped `Cliff explosives` passes, and terrain-grounded `(0, 0)` landing pads. *(Est. ~1.5d by hand / ~30m AI)*
 
