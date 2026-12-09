@@ -1,0 +1,1502 @@
+/**
+ * Static Repository, Security Headers, Manifest, Chunk-Split, CI Workflow & Clean-Room Mirror Contracts.
+ *
+ * Zero Three.js or WebGL runtime imports so CI/workflow/build/manifest edits verify in < 100 ms.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+test('Phase 5 Build, Security Headers, Manifest & CI Invariants', () => {
+  const root = process.cwd();
+
+  // 1. Security & cache headers in public/_headers
+  const headers = fs.readFileSync(path.resolve(root, 'public/_headers'), 'utf8');
+  assert.ok(headers.includes('Cross-Origin-Opener-Policy: same-origin-allow-popups'));
+  assert.ok(!headers.includes('Cross-Origin-Embedder-Policy: require-corp'));
+  assert.ok(headers.includes('X-Content-Type-Options: nosniff'));
+  assert.ok(headers.includes('Referrer-Policy: strict-origin-when-cross-origin'));
+  assert.ok(headers.includes('/sw.js'));
+  assert.ok(headers.includes('/manifest.webmanifest'));
+  assert.ok(headers.includes('/data/*'));
+  assert.ok(headers.includes('/assets/*.js'));
+  assert.ok(headers.includes('/assets/*.css'));
+  assert.ok(headers.includes('/assets/*.wasm'));
+  assert.ok(
+    !headers.includes('/assets/*\n  Cache-Control: public, max-age=31536000, immutable'),
+    'unhashed /assets/* images/icons must not be marked immutable'
+  );
+
+  // 2. Golden Invariant #2: relative base './' in vite.config.ts
+  const viteCfg = fs.readFileSync(path.resolve(root, 'vite.config.ts'), 'utf8');
+  assert.ok(viteCfg.includes("base: './'"), "vite.config.ts must preserve base: './'");
+
+  // 3. Manifest JSON validity and every icon/screenshot exists under public/
+  const manifestRaw = fs.readFileSync(path.resolve(root, 'public/manifest.webmanifest'), 'utf8');
+  const manifest = JSON.parse(manifestRaw) as {
+    start_url: string;
+    scope: string;
+    icons: Array<{ src: string }>;
+    screenshots: Array<{ src: string }>;
+  };
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.scope, './');
+  for (const icon of manifest.icons) {
+    assert.ok(!icon.src.startsWith('/'), `Manifest icon must be relative: ${icon.src}`);
+    assert.ok(
+      fs.existsSync(path.resolve(root, 'public', icon.src)),
+      `Manifest icon missing on disk: public/${icon.src}`
+    );
+  }
+  for (const shot of manifest.screenshots) {
+    assert.ok(!shot.src.startsWith('/'), `Manifest screenshot must be relative: ${shot.src}`);
+    assert.ok(
+      fs.existsSync(path.resolve(root, 'public', shot.src)),
+      `Manifest screenshot missing on disk: public/${shot.src}`
+    );
+  }
+
+  // 4. GitHub Pages cleanup script protects 'data' directory (present on dev repo; excluded from public mirror)
+  const cleanupScriptPath = path.resolve(root, '.github/scripts/cleanup-gh-pages-previews.mjs');
+  if (fs.existsSync(cleanupScriptPath)) {
+    const cleanupScript = fs.readFileSync(cleanupScriptPath, 'utf8');
+    assert.ok(
+      cleanupScript.includes("'data'"),
+      "cleanup-gh-pages-previews.mjs must protect 'data' directory"
+    );
+  }
+
+  // 5. tsx is installed in devDependencies, test:unit uses unified scripts/run-unit-tests.mjs, and bun.lock is absent
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(root, 'package.json'), 'utf8')) as {
+    scripts?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+  };
+  assert.ok(pkg.devDependencies?.tsx, 'tsx must be present in devDependencies');
+  assert.ok(
+    pkg.scripts?.['test:unit']?.includes('scripts/run-unit-tests.mjs'),
+    'test:unit must invoke unified scripts/run-unit-tests.mjs runner'
+  );
+  assert.equal(fs.existsSync(path.resolve(root, 'bun.lock')), false, 'bun.lock must not exist');
+
+  // 6. Privacy policy & Terms of Service invariants, cross-links, SW precache, and headers
+  const privacyHtml = fs.readFileSync(path.resolve(root, 'public/privacy.html'), 'utf8');
+  assert.ok(privacyHtml.includes('capy_game_yuzu_ghost_v1'));
+  assert.ok(privacyHtml.includes('https://github.com/capyboop/capygame/issues/new/choose'));
+  assert.equal(
+    privacyHtml.includes('href="https://github.com/capyboop/capygame/issues"'),
+    false,
+    'privacy.html must use /issues/new/choose rather than bare /issues'
+  );
+  assert.ok(privacyHtml.includes('./terms.html'), 'privacy.html must link to ./terms.html');
+  assert.ok(
+    privacyHtml.includes('href="./" target="_top"'),
+    'privacy.html return link must use target="_top" so it never nests CapyGame inside a modal iframe'
+  );
+
+  const termsHtml = fs.readFileSync(path.resolve(root, 'public/terms.html'), 'utf8');
+  assert.ok(termsHtml.includes('zero developer-hosted servers'));
+  assert.ok(termsHtml.includes('drive.file'));
+  assert.ok(termsHtml.includes('CapyGame-Cloud-Save.json'));
+  assert.ok(termsHtml.includes('Google Play Games'));
+  assert.ok(termsHtml.toLowerCase().includes('as is'));
+  assert.ok(termsHtml.includes('./privacy.html'));
+  assert.ok(termsHtml.includes('href="./"'));
+  assert.ok(
+    termsHtml.includes('href="./" target="_top"'),
+    'terms.html return link must use target="_top" so it never nests CapyGame inside a modal iframe'
+  );
+  assert.ok(termsHtml.includes('https://github.com/capyboop/capygame/issues/new/choose'));
+  assert.equal(
+    termsHtml.includes('href="https://github.com/capyboop/capygame/issues"'),
+    false,
+    'terms.html must use /issues/new/choose rather than bare /issues'
+  );
+
+  const swJs = fs.readFileSync(path.resolve(root, 'public/sw.js'), 'utf8');
+  assert.ok(swJs.includes("'./terms.html'"), 'sw.js must precache ./terms.html');
+
+  const headersFile = fs.readFileSync(path.resolve(root, 'public/_headers'), 'utf8');
+  assert.ok(headersFile.includes('/terms.html'), '_headers must cover /terms.html');
+});
+
+test('Phase 6 Runtime Performance Invariants: Mode-Scoped Lazy Surface Build, Lean NPC LOD, Non-Blocking Zoom & Lazy Modals', () => {
+  const root = process.cwd();
+  const managerSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/engine/PlayStyleManager.ts'),
+    'utf8'
+  );
+  const capytorioDataSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/capytorio/core/CapytorioData.ts'),
+    'utf8'
+  );
+  const viewSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/components/CapyGameView.tsx'),
+    'utf8'
+  );
+
+  // 1. Mode-scoped lazy surface builder isolates Capytorio from Forest districts and 4.24 MB Rapier3D physics worker
+  assert.ok(
+    managerSrc.includes('private ensureSurfaceReadyForMode(mode: PlayStyle, stage?: CosmicStage)'),
+    'PlayStyleManager must expose mode-scoped ensureSurfaceReadyForMode()'
+  );
+  assert.ok(
+    managerSrc.includes('private scheduleForestBackgroundHydration(): void'),
+    'PlayStyleManager must hydrate non-active Forest districts incrementally off the click handler'
+  );
+  assert.equal(
+    managerSrc.includes('while (this.buildNextSurfaceStep())'),
+    false,
+    'PlayStyleManager must not block mode switches with a monolithic synchronous surface build loop'
+  );
+
+  // 2. NPC herds use lean LOD tiers while Hero Capybara stays full LOD, and distant inactive herds are hidden
+  assert.ok(
+    managerSrc.includes('private getNpcCapyLodTier(): CapyLodTier'),
+    'PlayStyleManager must compute a lean NPC Capybara LOD tier separate from Hero LOD'
+  );
+  assert.ok(
+    managerSrc.includes('private syncDistrictNpcVisibility(): void'),
+    'PlayStyleManager must hide distant inactive district NPC herds while keeping unified island landmarks visible'
+  );
+
+  // 3. No synchronous renderer.compile() stall in occluder shader prewarm, and 1 layer per idle slice
+  assert.equal(
+    managerSrc.includes('this.renderer.compile(this.sanctuaryGroup, this.camera)'),
+    false,
+    'prewarmOccluderShaderPrograms must not call synchronous renderer.compile() on the main thread'
+  );
+  assert.ok(
+    managerSrc.includes('if (this.isPausedState) {\n          this.gpuEngine.render();'),
+    'setSeamlessLogScale must avoid synchronous double-render inside active unpaused click handlers'
+  );
+
+  // 4. Capytorio lazy 10-pack .lua hydration gate fetches on demand and guards automatic refreshes behind DEV mode
+  assert.ok(
+    capytorioDataSrc.includes('export function ensureCapytorioCatalogLoaded(') &&
+      capytorioDataSrc.includes('Boolean((import.meta as { env?: { DEV?: boolean } }).env?.DEV)'),
+    'CapytorioData must provide lazy ensureCapytorioCatalogLoaded() and guard automatic refreshes behind DEV mode'
+  );
+
+  // 5. Unified Capypedia, Legal/Tutorial & JSON Config modals are lazily split out of CapyGameView cold-boot bundle
+  assert.ok(
+    viewSrc.includes("import('@capytorio/ui/CapytorioPediaView')"),
+    'CapyGameView must lazy-load CapytorioPediaView'
+  );
+  assert.equal(
+    /^\s*import\s+(?!type\b)[\s\S]*?from\s+['"](@capytorio\/ui\/CapytorioPediaView|@capytorio\/core\/CapytorioPedia|\.\/CapytorioPediaView|\.\.\/engine\/CapytorioPedia)['"]/m.test(
+      viewSrc
+    ),
+    false,
+    'CapyGameView must never statically import CapytorioPediaView or CapytorioPedia on cold boot'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyAboutModal')"),
+    'CapyGameView must lazy-load CapyPrivacyModal/CapyTermsModal/CapyTutorialBanner from CapyAboutModal'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyJsonConfigModal')"),
+    'CapyGameView must lazy-load CapyJsonConfigModal'
+  );
+  assert.equal(
+    viewSrc.includes('PROCEDURAL_CONFIG_PRESETS'),
+    false,
+    'CapyGameView should not eagerly import PROCEDURAL_CONFIG_PRESETS into index.js'
+  );
+});
+
+test('Bundle-Diet & Cleanup Pass (v1.2.10): SW precache trim, idle Capytorio autosave, lazy modals & CosmicUniverseBuilder, Forest bounty cleanup', () => {
+  const root = process.cwd();
+  const swSrc = fs.readFileSync(path.resolve(root, 'public/sw.js'), 'utf8');
+  const managerSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/engine/PlayStyleManager.ts'),
+    'utf8'
+  );
+  const viewSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/components/CapyGameView.tsx'),
+    'utf8'
+  );
+
+  // 1. SW precache excludes 512px icons (755 KB) while keeping favicon.svg & icon-192.png
+  assert.equal(
+    swSrc.includes('./assets/icon-512.png'),
+    false,
+    'public/sw.js must not precache 450 KB ./assets/icon-512.png'
+  );
+  assert.equal(
+    swSrc.includes('./assets/icon-maskable-512.png'),
+    false,
+    'public/sw.js must not precache 305 KB ./assets/icon-maskable-512.png'
+  );
+  assert.ok(swSrc.includes('./assets/favicon.svg'), 'public/sw.js must keep ./assets/favicon.svg');
+  assert.ok(swSrc.includes('./assets/icon-192.png'), 'public/sw.js must keep ./assets/icon-192.png');
+
+  // 2. Periodic Capytorio autosave runs in requestIdleCallback while flushCapytorioAutosave stays synchronous
+  assert.ok(
+    managerSrc.includes('private scheduleIdleCapytorioAutosave(): void'),
+    'PlayStyleManager must schedule periodic Capytorio autosave off-frame via scheduleIdleCapytorioAutosave()'
+  );
+  assert.ok(
+    managerSrc.includes('requestIdleCallback(runSave'),
+    'scheduleIdleCapytorioAutosave must use requestIdleCallback with fallback'
+  );
+  assert.ok(
+    managerSrc.includes('public flushCapytorioAutosave(): boolean {\n    this.cancelIdleCapytorioAutosave();'),
+    'flushCapytorioAutosave must cancel pending idle callbacks and synchronously serialize'
+  );
+
+  // 3. Remaining heavy modals and secondary panels are lazy-loaded via React.lazy out of CapyGameView
+  assert.ok(
+    viewSrc.includes("import('./CapySettingsModal')"),
+    'CapyGameView must lazy-load CapySettingsModal'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyDebugReportModal')"),
+    'CapyGameView must lazy-load CapyDebugReportModal'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyFirstRunSetupModal')"),
+    'CapyGameView must lazy-load CapyFirstRunSetupModal'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyPerfLogPopover')"),
+    'CapyGameView must lazy-load CapyPerfLogPopover'
+  );
+  assert.ok(
+    viewSrc.includes("import('@universe/ui/CapyScaleAtlasAndOptics')"),
+    'CapyGameView must lazy-load CapyScaleAtlasAndOptics'
+  );
+  assert.ok(
+    viewSrc.includes("import('./CapyInfographicPanel')"),
+    'CapyGameView must lazy-load CapyInfographicPanel'
+  );
+  assert.ok(
+    viewSrc.includes("import('@forest/ui/CapyForestMenuDrawer')"),
+    'CapyGameView must lazy-load CapyForestMenuDrawer'
+  );
+
+  // 4. Legacy CosmicUniverseBuilder is dynamically imported on demand instead of statically imported/constructed at boot
+  assert.ok(
+    managerSrc.includes("import type {\n  CosmicUniverseBuilder,"),
+    'PlayStyleManager must import CosmicUniverseBuilder as type-only at top level'
+  );
+  assert.ok(
+    managerSrc.includes("import('@universe/CosmicUniverseBuilder')"),
+    'PlayStyleManager must dynamically import CosmicUniverseBuilder on demand'
+  );
+  assert.equal(
+    managerSrc.includes('new CosmicUniverseBuilder('),
+    false,
+    'PlayStyleManager must not eagerly construct CosmicUniverseBuilder in constructor'
+  );
+
+  // 5. Unused tickCapytorioEcosystemOnly is removed and Orchard Shake Forest bounty is wired
+  assert.equal(
+    managerSrc.includes('tickCapytorioEcosystemOnly'),
+    false,
+    'PlayStyleManager must not contain unused tickCapytorioEcosystemOnly method'
+  );
+  assert.ok(
+    managerSrc.includes("onBountyEvent?.('shake_citrus_trees', 1)"),
+    'PlayStyleManager must wire Orchard Shake bounty progress on Sanctuary tree shake'
+  );
+});
+
+test('v1.3.0 Chunk Split, Safe-Area Cutouts, Android Back Sentinel & TWA Manifest Invariants', () => {
+  const managerSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/engine/PlayStyleManager.ts'),
+    'utf8'
+  );
+  const simSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/universe/SeamlessUniverseSimulator.ts'),
+    'utf8'
+  );
+  const viteSrc = fs.readFileSync(path.resolve(process.cwd(), 'vite.config.ts'), 'utf8');
+  const cssSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+  const viewSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/components/CapyGameView.tsx'),
+    'utf8'
+  );
+  const telemetrySrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/components/TelemetryReadout.tsx'),
+    'utf8'
+  );
+  const quickbarSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/capytorio/ui/CapytorioQuickbar.tsx'),
+    'utf8'
+  );
+  const nativeBridgeSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/services/NativeBridge.ts'),
+    'utf8'
+  );
+
+  // 1. ForestDistrictBuilders and ForestMicroDioramaBuilder are dynamically imported on demand
+  assert.ok(
+    managerSrc.includes("import('@forest/ForestDistrictBuilders')"),
+    'PlayStyleManager must dynamically import ForestDistrictBuilders on demand'
+  );
+  assert.ok(
+    managerSrc.includes('public async ensureForestReadyAsync('),
+    'PlayStyleManager must expose ensureForestReadyAsync for async Forest chunk hydration'
+  );
+  assert.match(
+    simSrc,
+    /import\s+type\s+\{[^}]*ForestMicroDioramaHandle[^}]*\}\s+from\s+'\.\/ForestMicroDioramaBuilder'/,
+    'SeamlessUniverseSimulator must import ForestMicroDioramaBuilder as type-only at top level'
+  );
+  assert.ok(
+    simSrc.includes("import('./ForestMicroDioramaBuilder')"),
+    'SeamlessUniverseSimulator must dynamically import ForestMicroDioramaBuilder when micro layer builds'
+  );
+  assert.ok(
+    viteSrc.includes("return 'feature-universe';"),
+    'vite.config.ts must isolate SeamlessUniverseSimulator + UniverseShaders into feature-universe chunk'
+  );
+  for (const barrelRel of [
+    'src/capygame/universe/index.ts',
+    'src/capygame/forest/index.ts',
+  ]) {
+    const barrelSrc = fs.readFileSync(path.resolve(process.cwd(), barrelRel), 'utf8');
+    assert.equal(
+      /^\s*(?:import|export)\s+(?!type\b)/m.test(barrelSrc),
+      false,
+      `${barrelRel} must contain strictly type-only exports (zero runtime imports)`
+    );
+  }
+
+  // 2. Obsolete breakout gallery screenshot is removed
+  assert.equal(
+    fs.existsSync(path.resolve(process.cwd(), 'docs/gallery/capygame_breakout.png')),
+    false,
+    'Obsolete docs/gallery/capygame_breakout.png must be removed'
+  );
+
+  // 3. Safe-area cutout utilities exist in CSS and are wired into pinned HUD bars
+  for (const cls of [
+    '.hud-safe-top',
+    '.hud-safe-bottom',
+    '.hud-safe-bottom-left',
+    '.hud-safe-bottom-right',
+    '.hud-safe-flight-panel',
+    '.hud-safe-quickbar',
+  ]) {
+    assert.ok(cssSrc.includes(cls), `src/index.css must define ${cls}`);
+  }
+  assert.ok(viewSrc.includes('hud-safe-top'), 'CapyGameView top bar must apply hud-safe-top');
+  assert.ok(viewSrc.includes('hud-safe-bottom'), 'CapyGameView flight strip must apply hud-safe-bottom');
+  assert.ok(
+    telemetrySrc.includes('hud-safe-bottom'),
+    'TelemetryReadout surface actions must apply hud-safe-bottom'
+  );
+  assert.ok(
+    quickbarSrc.includes('hud-safe-quickbar'),
+    'CapytorioQuickbar must apply hud-safe-quickbar'
+  );
+
+  // 4. NativeBridge implements popstate history sentinel + Capacitor backButton hook
+  assert.ok(
+    nativeBridgeSrc.includes("window.addEventListener('popstate', this.handlePopState)"),
+    'NativeBridge must listen for popstate to dismiss open modals on Android hardware Back'
+  );
+  assert.ok(
+    nativeBridgeSrc.includes("addListener?.('backButton'"),
+    'NativeBridge must wire optional Capacitor backButton listener'
+  );
+
+  // 5. Manifest & TWA packaging templates are valid JSON and aligned to v1.3.0
+  const manifest = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/manifest.webmanifest'), 'utf8')
+  ) as { screenshots: Array<{ label: string }> };
+  assert.equal(
+    manifest.screenshots.some((s) => s.label.includes('Skydiving Rings')),
+    false,
+    'public/manifest.webmanifest must not contain stale Skydiving Rings label'
+  );
+
+  const assetLinks = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'public/.well-known/assetlinks.json'), 'utf8')
+  ) as Array<{ target?: { namespace?: string; package_name?: string; sha256_cert_fingerprints?: string[] } }>;
+  assert.equal(assetLinks[0]?.target?.namespace, 'android_app');
+  assert.equal(assetLinks[0]?.target?.package_name, 'com.capyboop.capygame');
+  assert.ok((assetLinks[0]?.target?.sha256_cert_fingerprints?.length ?? 0) >= 1);
+
+  const twa = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'twa-manifest.json'), 'utf8')) as {
+    packageId: string;
+    host: string;
+    appVersionName: string;
+    minSdkVersion: number;
+  };
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'package.json'), 'utf8')) as {
+    version: string;
+  };
+  assert.equal(twa.packageId, 'com.capyboop.capygame');
+  assert.equal(twa.host, 'capyboop.com');
+  assert.equal(twa.appVersionName, pkg.version);
+  assert.ok(twa.minSdkVersion >= 24);
+});
+
+test('v1.5.2 Window Title & Mobile HUD Layout Invariants: CapyBoop Game title, two-row mobile quickbar, and zero HUD overlap', () => {
+  const root = process.cwd();
+  const indexHtml = fs.readFileSync(path.resolve(root, 'index.html'), 'utf8');
+  const cssSrc = fs.readFileSync(path.resolve(root, 'src/index.css'), 'utf8');
+  const quickbarSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/capytorio/ui/CapytorioQuickbar.tsx'),
+    'utf8'
+  );
+  const infoPanelSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/capytorio/ui/CapytorioEntityInfoPanel.tsx'),
+    'utf8'
+  );
+  const viewSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/components/CapyGameView.tsx'),
+    'utf8'
+  );
+
+  // 1. Window title, OpenGraph title, and Apple web app title are set to "Capytorio"
+  assert.ok(
+    indexHtml.includes('<title>Capytorio</title>'),
+    'index.html <title> must be Capytorio'
+  );
+  assert.ok(
+    indexHtml.includes('property="og:title" content="Capytorio"'),
+    'index.html og:title must be Capytorio'
+  );
+  assert.ok(
+    indexHtml.includes('name="apple-mobile-web-app-title" content="Capytorio"'),
+    'index.html apple-mobile-web-app-title must be Capytorio'
+  );
+
+  // 2. CapytorioQuickbar stays on one compact line with icon-only right-side action buttons and combined Character (Inventory+Craft) button
+  assert.ok(
+    quickbarSrc.includes('flex flex-row items-center justify-between gap-1'),
+    'CapytorioQuickbar toolbar must remain a single compact horizontal line on all viewports'
+  );
+  assert.equal(
+    quickbarSrc.includes('capytorio-drawer-craft-btn'),
+    false,
+    'Separate Craft button must be combined into the Character (Inventory & Crafting) button'
+  );
+  assert.ok(
+    quickbarSrc.includes("drawerTab === 'inventory' || drawerTab === 'craft'"),
+    'Combined Character quickbar button must track and toggle both inventory and craft tabs'
+  );
+
+  // 3. CapytorioEntityInfoPanel clears the single top line (hidden) and Menu + Capytorio strip (visible)
+  assert.ok(
+    infoPanelSrc.includes('top-[calc(44px+var(--sat))]'),
+    'CapytorioEntityInfoPanel must sit cleanly below the single top line when Menu is hidden'
+  );
+  assert.ok(
+    infoPanelSrc.includes('top-[calc(88px+var(--sat))]'),
+    'CapytorioEntityInfoPanel must sit below the Menu bar and Capytorio menu strip when Menu is visible'
+  );
+  assert.ok(
+    infoPanelSrc.includes('data-testid="ufo-altitude-readout"') &&
+      infoPanelSrc.includes('<UfoInlineAltitude store={telemetryStore} />'),
+    'CapytorioEntityInfoPanel must render live UFO altitude inline alongside coordinates'
+  );
+
+  // 4. Unified bottom-right zoom, UFO & space rail stays pixel-locked from surface to multiverse
+  assert.ok(
+    viewSrc.includes("bottom-[calc(86px+var(--sab))] right-[calc(0.5rem+var(--sar))]"),
+    'Unified bottom-right zoom rail must clear the single-line quickbar and stay anchored across surface and space'
+  );
+  assert.ok(
+    viewSrc.includes('variant="ufo_rail_actions"'),
+    'CapyGameView must mount UFO Home and Orbit icon buttons inside the bottom-right zoom rail'
+  );
+  assert.equal(
+    viewSrc.includes('speed-rewind-btn') || viewSrc.includes('speed-fast-forward-btn'),
+    false,
+    'Duplicate Rewind and Fast Forward buttons must be removed in Infinite Zoom'
+  );
+  assert.equal(
+    viewSrc.includes('right-flight-speed-panel'),
+    false,
+    'Separate right-flight-speed-panel must be consolidated into the unified mobile-zoom-controls rail'
+  );
+  const trajIdx = viewSrc.indexOf('data-testid="toggle-flight-trajectory-btn"');
+  const zoomInIdx = viewSrc.indexOf('data-testid="mobile-zoom-in-btn"');
+  const playPauseIdx = viewSrc.indexOf('data-testid="speed-play-pause-btn"');
+  const zoomOutIdx = viewSrc.indexOf('data-testid="mobile-zoom-out-btn"');
+  assert.ok(
+    trajIdx > 0 &&
+      zoomInIdx > trajIdx &&
+      playPauseIdx > zoomInIdx &&
+      zoomOutIdx > playPauseIdx,
+    'Unified rail must order controls top-to-bottom as Straight/Spiral -> + -> Pause/Play -> - so - stays anchored'
+  );
+  assert.equal(
+    /\.hud-safe-quickbar\s*\{[^}]*padding-bottom:\s*var\(--sab\)/.test(cssSrc),
+    false,
+    '.hud-safe-quickbar must not double-stack padding-bottom: var(--sab) on top of bottom safe-area offset'
+  );
+});
+
+test('v1.10.0 Tabbed Settings Menu Invariants: 6 accessible tabs (including Capytorio), ARIA tablist/tabpanel, keyboard navigation, and Basic/Advanced header toggle', () => {
+  const settingsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/capygame/components/CapySettingsModal.tsx'),
+    'utf8'
+  );
+
+  for (const tabId of ['gameplay', 'capytorio', 'graphics', 'world', 'audio', 'saves']) {
+    assert.ok(
+      settingsSrc.includes(`id: '${tabId}'`),
+      `CapySettingsModal must define '${tabId}' settings tab`
+    );
+  }
+  assert.ok(
+    settingsSrc.includes('data-testid="settings-tablist"'),
+    'CapySettingsModal must expose settings-tablist test ID'
+  );
+  assert.ok(
+    settingsSrc.includes('data-testid={`settings-tab-${id}`}'),
+    'CapySettingsModal must expose per-tab settings-tab-<id> test IDs'
+  );
+  assert.ok(
+    settingsSrc.includes('role="tablist"') &&
+      settingsSrc.includes('role="tab"') &&
+      settingsSrc.includes('role="tabpanel"') &&
+      settingsSrc.includes('aria-selected={isActive}'),
+    'CapySettingsModal must implement accessible ARIA tablist, tab, and tabpanel roles'
+  );
+  assert.ok(
+    settingsSrc.includes("e.key === 'ArrowRight'") && settingsSrc.includes("e.key === 'ArrowLeft'"),
+    'CapySettingsModal must support ArrowLeft/ArrowRight keyboard tab navigation'
+  );
+  assert.ok(
+    settingsSrc.includes('data-testid="settings-mode-panel"') &&
+      settingsSrc.includes('data-testid="settings-mode-basic-btn"') &&
+      settingsSrc.includes('data-testid="settings-mode-advanced-btn"'),
+    'CapySettingsModal must preserve Basic/Advanced mode controls in the modal header'
+  );
+  assert.ok(
+    settingsSrc.includes('Delete all save data') &&
+      !settingsSrc.includes('Reset State') &&
+      settingsSrc.includes('data-testid="settings-delete-save-btn"') &&
+      settingsSrc.includes('data-testid="confirm-delete-save-dialog"') &&
+      settingsSrc.includes('data-testid="confirm-delete-save-btn"') &&
+      settingsSrc.includes('data-testid="cancel-delete-save-btn"') &&
+      !settingsSrc.includes('window.confirm'),
+    'CapySettingsModal must label save deletion as "Delete all save data" and guard it behind an in-app confirmation dialog'
+  );
+});
+
+test('v1.11.0 Rationalised Capytorio Top Line, Menu-Hidden World/Alt, and Dedicated Capytorio Settings Tab', () => {
+  const root = process.cwd();
+  const hudSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/capytorio/ui/CapytorioHud.tsx'),
+    'utf8'
+  );
+  const viewSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/components/CapyGameView.tsx'),
+    'utf8'
+  );
+  const settingsSrc = fs.readFileSync(
+    path.resolve(root, 'src/capygame/components/CapySettingsModal.tsx'),
+    'utf8'
+  );
+
+  // 1. CapytorioHud no longer renders a second floating top-right row or onscreen Alt button
+  assert.equal(
+    hudSrc.includes('data-testid="capytorio-top-right-menu"'),
+    false,
+    'CapytorioHud must not render a second floating top-right row'
+  );
+  assert.equal(
+    hudSrc.includes('data-testid="capytorio-alt-mode-btn"'),
+    false,
+    'CapytorioHud must not keep Alt-Mode floating onscreen in the history strip'
+  );
+  assert.equal(
+    hudSrc.includes('data-testid="capytorio-drawer-worldgen-btn"'),
+    false,
+    'CapytorioHud must not keep World floating onscreen outside the Menu'
+  );
+
+  // 2. CapyGameView uses one consistent floating pill top-right cluster (Tech, Help, Menu)
+  //    and tucks World & Alt cleanly inside the unified top-menu-dropdown (zero second-row menu strip or duplicate Factory Settings button)
+  assert.ok(
+    viewSrc.includes('data-testid="unified-top-bar"') &&
+      viewSrc.includes('data-testid="collapsed-top-right-bar"') &&
+      viewSrc.includes('data-testid="capytorio-drawer-tech-btn"') &&
+      viewSrc.includes('data-testid="capytorio-drawer-pedia-btn"') &&
+      viewSrc.includes('data-testid="reveal-top-bar-btn"'),
+    'CapyGameView must render Tech, Capypedia/Help, and Menu together along the single floating top pill line'
+  );
+  assert.ok(
+    viewSrc.includes('data-testid="top-menu-dropdown"') &&
+      viewSrc.includes('data-testid="capytorio-drawer-worldgen-btn"') &&
+      viewSrc.includes('data-testid="capytorio-alt-mode-btn"'),
+    'CapyGameView must place World and Alt inside the unified top-menu-dropdown'
+  );
+  assert.equal(
+    viewSrc.includes('data-testid="capytorio-menu-strip"'),
+    false,
+    'CapyGameView must not render a second dangling capytorio-menu-strip below the top bar'
+  );
+  assert.equal(
+    viewSrc.includes('data-testid="capytorio-menu-settings-btn"'),
+    false,
+    'CapyGameView must not duplicate Settings as a separate Factory Settings pill'
+  );
+
+  // 3. Dedicated Capytorio tab in CapySettingsModal houses all Capytorio game settings
+  for (const testId of [
+    'settings-capytorio-camera-mode',
+    'settings-capytorio-alt-mode',
+    'settings-capytorio-belt-spill',
+    'settings-capytorio-worldgen-btn',
+    'settings-capytorio-beacon-btn',
+  ]) {
+    assert.ok(
+      settingsSrc.includes(`data-testid="${testId}"`),
+      `CapySettingsModal Capytorio tab must include ${testId}`
+    );
+  }
+});
+
+
+test('CI workflows run lint and fast test:ci concurrently with strict exit-code checks before build:vite', () => {
+  const root = process.cwd();
+  const pkg = JSON.parse(fs.readFileSync(path.resolve(root, 'package.json'), 'utf8')) as {
+    scripts?: Record<string, string>;
+  };
+
+  assert.equal(
+    pkg.scripts?.build,
+    'tsc -p tsconfig.json --noEmit && vite build',
+    'Local npm run build must remain unchanged (tsc + vite build)'
+  );
+  assert.equal(
+    pkg.scripts?.['build:vite'],
+    'vite build',
+    'package.json must expose build:vite for CI pipelines that already ran lint'
+  );
+  assert.equal(
+    pkg.scripts?.lint,
+    'tsc -p tsconfig.json --noEmit',
+    'package.json lint script must remain strict tsc --noEmit'
+  );
+  assert.ok(
+    pkg.scripts?.['test:ci']?.includes('scripts/test-changed.mjs --ci'),
+    'package.json must expose fast test:ci script for GitHub Actions'
+  );
+
+  const assertParallelWorkflow = (relPath: string) => {
+    const wfPath = path.resolve(root, relPath);
+    const wf = fs.readFileSync(wfPath, 'utf8');
+    assert.equal(/^\t/m.test(wf), false, `${relPath} must not contain tab indentation`);
+    assert.ok(wf.includes('set -euo pipefail'), `${relPath} must enable set -euo pipefail`);
+    assert.match(wf, /npm run lint &\s*\n\s*PID_LINT=\$!/, `${relPath} must background npm run lint`);
+    assert.match(
+      wf,
+      /npm run test:ci[\s\S]*?PID_TEST=\$!/,
+      `${relPath} must background fast npm run test:ci`
+    );
+    assert.match(
+      wf,
+      /LINT_STATUS=0\s*\n\s*wait "\$PID_LINT" \|\| LINT_STATUS=\$\?/,
+      `${relPath} must explicitly capture PID_LINT exit code`
+    );
+    assert.match(
+      wf,
+      /TEST_STATUS=0\s*\n\s*wait "\$PID_TEST" \|\| TEST_STATUS=\$\?/,
+      `${relPath} must explicitly capture PID_TEST exit code`
+    );
+    assert.match(
+      wf,
+      /if \[ "\$LINT_STATUS" -ne 0 \] \|\| \[ "\$TEST_STATUS" -ne 0 \]; then[\s\S]*?exit 1\s*\n\s*fi/,
+      `${relPath} must fail the job if either parallel check exits non-zero`
+    );
+    assert.match(wf, /^\s+npm run build:vite\s*$/m, `${relPath} must run npm run build:vite`);
+    assert.equal(
+      /^\s+npm run build\s*$/m.test(wf),
+      false,
+      `${relPath} must not redundantly run npm run build (double tsc)`
+    );
+    assert.match(wf, /^\s+npm run verify:playstore\s*$/m, `${relPath} must run npm run verify:playstore`);
+  };
+
+  // Publicly exported workflow: assert unconditionally
+  assertParallelWorkflow('.github/workflows/deploy-branch.yml');
+
+  // Dev-only workflow (excluded from clean-room public mirror): assert whenever present
+  const cfPath = path.resolve(root, '.github/workflows/deploy-cloudflare.yml');
+  if (fs.existsSync(cfPath)) {
+    assertParallelWorkflow('.github/workflows/deploy-cloudflare.yml');
+    const cfWf = fs.readFileSync(cfPath, 'utf8');
+    assert.ok(
+      cfWf.includes('find dist -type f -size +25M'),
+      'deploy-cloudflare.yml must preserve the 25 MiB per-asset check'
+    );
+    assert.ok(
+      cfWf.includes('cf-mitigated') &&
+        cfWf.includes('is_cloudflare_bot_challenge') &&
+        cfWf.includes('/workers/scripts/capygame/deployments'),
+      'deploy-cloudflare.yml must verify active Worker deployments via Cloudflare API when Bot Fight Mode challenges curl with HTTP 403'
+    );
+
+    // Behavioral check: only Cloudflare 403 bot challenges pass classification; 502, 404, and non-Cloudflare 403 must still fail
+    const classifyScript = [
+      'set -euo pipefail',
+      'header_value() {',
+      '  local file="$1"; local name="$2"',
+      '  tr -d "\\r" < "${file}" | awk -v target="${name}" \'index($0,":")>0 { key=substr($0,1,index($0,":")-1); if(tolower(key)==tolower(target)){ val=substr($0,index($0,":")+1); sub(/^[ \\t]+/,"",val); last=val } } END{ print last }\'',
+      '}',
+      'is_cloudflare_bot_challenge() {',
+      '  local status="$1"; local hdr_file="$2"; local body_file="$3"',
+      '  [ "${status}" = "403" ] || return 1',
+      '  local mitigated server',
+      '  mitigated="$(header_value "${hdr_file}" "cf-mitigated")"',
+      '  [ -n "${mitigated}" ] && return 0',
+      '  server="$(header_value "${hdr_file}" "server" | tr "[:upper:]" "[:lower:]")"',
+      '  if [ "${server}" = "cloudflare" ] && [ -s "${body_file}" ] && grep -Eiq "Just a moment|challenge-platform|cf-chl|Attention Required|Enable JavaScript and cookies" "${body_file}"; then return 0; fi',
+      '  return 1',
+      '}',
+      'HDR="$(mktemp)"; BODY="$(mktemp)"; trap \'rm -f "$HDR" "$BODY"\' EXIT',
+      'printf "HTTP/2 403\\r\\ncf-mitigated: challenge\\r\\nserver: cloudflare\\r\\n" > "$HDR"; : > "$BODY"',
+      'is_cloudflare_bot_challenge 403 "$HDR" "$BODY"',
+      'printf "HTTP/2 403\\r\\nserver: cloudflare\\r\\n" > "$HDR"; printf "<title>Just a moment...</title>" > "$BODY"',
+      'is_cloudflare_bot_challenge 403 "$HDR" "$BODY"',
+      'printf "HTTP/2 403\\r\\nserver: nginx\\r\\n" > "$HDR"; printf "Forbidden" > "$BODY"',
+      '! is_cloudflare_bot_challenge 403 "$HDR" "$BODY"',
+      'printf "HTTP/2 502\\r\\ncf-mitigated: challenge\\r\\nserver: cloudflare\\r\\n" > "$HDR"',
+      '! is_cloudflare_bot_challenge 502 "$HDR" "$BODY"',
+    ].join('\n');
+    execFileSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', classifyScript], {
+      stdio: 'pipe',
+    });
+  }
+
+  // Genuine behavioral check of the exact parallel wait pattern under bash -eo pipefail
+  const combos: Array<{ lintExit: number; testExit: number; expectedExit: number }> = [
+    { lintExit: 0, testExit: 0, expectedExit: 0 },
+    { lintExit: 2, testExit: 0, expectedExit: 1 },
+    { lintExit: 0, testExit: 1, expectedExit: 1 },
+    { lintExit: 2, testExit: 1, expectedExit: 1 },
+  ];
+
+  for (const combo of combos) {
+    const script = [
+      'set -euo pipefail',
+      `(exit ${combo.lintExit}) &`,
+      'PID_LINT=$!',
+      `(exit ${combo.testExit}) &`,
+      'PID_TEST=$!',
+      'LINT_STATUS=0',
+      'wait "$PID_LINT" || LINT_STATUS=$?',
+      'TEST_STATUS=0',
+      'wait "$PID_TEST" || TEST_STATUS=$?',
+      'if [ "$LINT_STATUS" -ne 0 ] || [ "$TEST_STATUS" -ne 0 ]; then',
+      '  exit 1',
+      'fi',
+    ].join('\n');
+
+    let actualExit = 0;
+    try {
+      execFileSync('bash', ['--noprofile', '--norc', '-eo', 'pipefail', '-c', script], {
+        stdio: 'pipe',
+      });
+    } catch (err) {
+      actualExit = (err as { status?: number }).status ?? 1;
+    }
+    assert.equal(
+      actualExit,
+      combo.expectedExit,
+      `Parallel wait combo (lint=${combo.lintExit}, test=${combo.testExit}) must exit ${combo.expectedExit}`
+    );
+  }
+});
+
+test('deploy-branch.yml deploys main, beta, and same-repo PR previews while preserving /beta/ and /pull/', async () => {
+  const root = process.cwd();
+  const wfPath = path.resolve(root, '.github/workflows/deploy-branch.yml');
+  assert.equal(fs.existsSync(wfPath), true, 'deploy-branch.yml must exist');
+  const wf = fs.readFileSync(wfPath, 'utf8');
+
+  assert.equal(/^\t/m.test(wf), false, 'deploy-branch.yml must not contain tab indentation');
+
+  const pushBlockMatch = wf.match(/^  push:\n([\s\S]*?)^  pull_request:/m);
+  assert.ok(pushBlockMatch, 'deploy-branch.yml must define a push trigger block');
+  assert.match(pushBlockMatch[1], /^\s+- main\s*$/m, 'push.branches must include main');
+  assert.match(pushBlockMatch[1], /^\s+- beta\s*$/m, 'push.branches must include beta');
+
+  const prBlockMatch = wf.match(/^  pull_request:\n([\s\S]*?)^  workflow_dispatch:/m);
+  assert.ok(prBlockMatch, 'deploy-branch.yml must define a pull_request trigger block');
+  assert.match(prBlockMatch[1], /^\s+- main\s*$/m, 'pull_request.branches must include main');
+  assert.match(prBlockMatch[1], /^\s+- beta\s*$/m, 'pull_request.branches must include beta');
+
+  const buildJobMatch = wf.match(/^  build:\n([\s\S]*?)^  deploy:/m);
+  assert.ok(buildJobMatch, 'deploy-branch.yml must define a build job before deploy');
+  const buildJob = buildJobMatch[1];
+  assert.match(
+    buildJob,
+    /^\s{4}timeout-minutes:\s*15\s*$/m,
+    'build job must enforce timeout-minutes: 15 so hung tests never stall deploys for hours'
+  );
+  assert.match(
+    buildJob,
+    /concurrency:\s*\n\s+group:[^\n]*github\.event\.inputs\.target_branch[\s\S]*?cancel-in-progress:\s*true/,
+    'build job must isolate target_branch and cancel superseded builds via cancel-in-progress: true'
+  );
+
+  const deployJobMatch = wf.match(/^  deploy:\n([\s\S]*)$/m);
+  assert.ok(deployJobMatch, 'deploy-branch.yml must define a deploy job');
+  const deployJob = deployJobMatch[1];
+  assert.match(
+    deployJob,
+    /^\s{4}timeout-minutes:\s*10\s*$/m,
+    'deploy job must enforce timeout-minutes: 10'
+  );
+
+  const deployIfMatch = deployJob.match(/^\s{4}if:\s*(.+)$/m);
+  assert.ok(deployIfMatch, 'deploy job must define an if: condition');
+  const deployIf = deployIfMatch[1].trim();
+  assert.ok(
+    deployIf.includes("needs.build.outputs.skip != 'true'"),
+    'deploy job must respect needs.build.outputs.skip'
+  );
+  assert.ok(
+    deployIf.includes(
+      "(github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)"
+    ),
+    'deploy job must gate pull_request deploys strictly to same-repo PRs'
+  );
+  assert.equal(
+    deployIf.includes("github.ref == 'refs/heads/main'"),
+    false,
+    'deploy job must not restrict deployments solely to refs/heads/main'
+  );
+  assert.match(
+    deployJob,
+    /group:\s*deploy-pages[\s\S]*?cancel-in-progress:\s*false/,
+    'deploy job must serialize gh-pages updates via deploy-pages concurrency group'
+  );
+
+  
+
+  const rootRsyncMatch = deployJob.match(/if \[ "\$\{TARGET_DIR\}" = "\." \]; then([\s\S]*?)else/);
+  assert.ok(rootRsyncMatch, 'deploy job must have a TARGET_DIR = "." rsync branch');
+  assert.ok(rootRsyncMatch[1].includes("--exclude '.git/'"), 'root rsync must preserve .git/');
+  assert.ok(rootRsyncMatch[1].includes("--exclude 'pull/'"), 'root rsync must preserve pull/');
+  assert.ok(rootRsyncMatch[1].includes("--exclude 'beta/'"), 'root rsync must preserve beta/');
+
+  assert.match(
+    deployJob,
+    /- name: Comment PR with preview link\n\s+if: needs\.build\.outputs\.pr != ''/,
+    'Comment PR with preview link step must guard on non-empty PR output'
+  );
+
+  const extractGithubScriptBlock = (workflowYaml: string, stepName: string): string => {
+    const escaped = stepName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const stepMatch = workflowYaml.match(
+      new RegExp(`- name:\\s*${escaped}\\s*\\n[\\s\\S]*?\\n([ \\t]+)script:\\s*\\|\\s*\\n`)
+    );
+    assert.ok(stepMatch, `Workflow must include step "${stepName}" with a script: | block`);
+    const startIdx = (stepMatch.index ?? 0) + stepMatch[0].length;
+    const remaining = workflowYaml.slice(startIdx).split('\n');
+    const firstNonEmpty = remaining.find((line) => line.trim().length > 0);
+    assert.ok(firstNonEmpty, `Step "${stepName}" script block must not be empty`);
+    const indent = firstNonEmpty.match(/^(\s*)/)?.[1].length ?? 0;
+    const lines: string[] = [];
+    for (const line of remaining) {
+      if (line.trim().length === 0) {
+        lines.push('');
+        continue;
+      }
+      const lineIndent = line.match(/^(\s*)/)?.[1].length ?? 0;
+      if (lineIndent < indent) break;
+      lines.push(line.slice(indent));
+    }
+    return lines.join('\n').trim();
+  };
+
+  const AsyncFunctionCtor = Object.getPrototypeOf(async function () {}).constructor as new (
+    ...args: string[]
+  ) => (...callArgs: unknown[]) => Promise<void>;
+
+  const targetScript = extractGithubScriptBlock(wf, 'Determine deployment target');
+  assert.equal(
+    targetScript.includes('${{'),
+    false,
+    'Determine deployment target script must not inline raw GitHub expressions'
+  );
+  const runTargetScript = new AsyncFunctionCtor('context', 'github', 'core', targetScript);
+
+  const runTargetCase = async (options: {
+    eventName: string;
+    ref: string;
+    sha?: string;
+    payload?: Record<string, unknown>;
+    openPrs?: Array<{ number: number }>;
+    prFiles?: Array<{ filename: string }>;
+  }) => {
+    const prevBase = process.env.BASE_PREVIEW_URL;
+    process.env.BASE_PREVIEW_URL = 'https://example-owner.github.io/capygame';
+    const outputs: Record<string, string> = {};
+    const failed: string[] = [];
+    let pullsListCalls = 0;
+
+    const context = {
+      eventName: options.eventName,
+      ref: options.ref,
+      sha: options.sha ?? 'deadbeef1234',
+      repo: { owner: 'example-owner', repo: 'capygame' },
+      payload: options.payload ?? {},
+    };
+    const github = {
+      rest: {
+        pulls: {
+          list: async () => {
+            pullsListCalls += 1;
+            return { data: options.openPrs ?? [] };
+          },
+          listFiles: async () => ({ data: options.prFiles ?? [] }),
+        },
+      },
+      paginate: async () => options.prFiles ?? [],
+    };
+    const core = {
+      setOutput: (k: string, v: string) => {
+        outputs[k] = v;
+      },
+      setFailed: (msg: string) => {
+        failed.push(msg);
+      },
+      warning: () => {},
+      info: () => {},
+      summary: {
+        addRaw: () => ({ write: () => {} }),
+      },
+    };
+
+    try {
+      await runTargetScript(context, github, core);
+    } finally {
+      if (prevBase === undefined) delete process.env.BASE_PREVIEW_URL;
+      else process.env.BASE_PREVIEW_URL = prevBase;
+    }
+
+    assert.deepEqual(failed, [], 'Determine deployment target should not fail for valid inputs');
+    return { outputs, pullsListCalls };
+  };
+
+  // 1. Direct push to main -> root '.'
+  const pushMain = await runTargetCase({ eventName: 'push', ref: 'refs/heads/main' });
+  assert.equal(pushMain.outputs.target_dir, '.');
+  assert.equal(pushMain.outputs.preview_url, 'https://example-owner.github.io/capygame/');
+  assert.equal(pushMain.outputs.skip, 'false');
+  assert.equal(pushMain.outputs.pr, '');
+  assert.equal(pushMain.pullsListCalls, 0);
+
+  // 2. Direct push to beta -> 'beta' with ZERO pulls.list lookups (even if a beta->main PR is open)
+  const pushBeta = await runTargetCase({
+    eventName: 'push',
+    ref: 'refs/heads/beta',
+    openPrs: [{ number: 99 }],
+  });
+  assert.equal(pushBeta.outputs.target_dir, 'beta');
+  assert.equal(pushBeta.outputs.preview_url, 'https://example-owner.github.io/capygame/beta/');
+  assert.equal(pushBeta.outputs.skip, 'false');
+  assert.equal(pushBeta.outputs.pr, '');
+  assert.equal(pushBeta.pullsListCalls, 0, 'push to beta must not look up open beta->main PRs');
+
+  // 3. Feature PR targeting main -> pull/42
+  const prToMain = await runTargetCase({
+    eventName: 'pull_request',
+    ref: 'refs/pull/42/merge',
+    payload: { pull_request: { number: 42, head: { ref: 'feat/demo', sha: 'abc111' }, base: { ref: 'main' } } },
+    prFiles: [{ filename: 'src/App.tsx' }],
+  });
+  assert.equal(prToMain.outputs.target_dir, 'pull/42');
+  assert.equal(prToMain.outputs.preview_url, 'https://example-owner.github.io/capygame/pull/42/');
+  assert.equal(prToMain.outputs.skip, 'false');
+  assert.equal(prToMain.outputs.pr, '42');
+
+  // 4. Feature PR targeting beta -> pull/43
+  const prToBeta = await runTargetCase({
+    eventName: 'pull_request',
+    ref: 'refs/pull/43/merge',
+    payload: { pull_request: { number: 43, head: { ref: 'feat/beta-ui', sha: 'abc222' }, base: { ref: 'beta' } } },
+    prFiles: [{ filename: 'src/App.tsx' }],
+  });
+  assert.equal(prToBeta.outputs.target_dir, 'pull/43');
+  assert.equal(prToBeta.outputs.preview_url, 'https://example-owner.github.io/capygame/pull/43/');
+  assert.equal(prToBeta.outputs.skip, 'false');
+  assert.equal(prToBeta.outputs.pr, '43');
+
+  // 5. Promotion PR (beta -> main) isolates to pull/45 instead of overwriting /beta/
+  const betaToMainPr = await runTargetCase({
+    eventName: 'pull_request',
+    ref: 'refs/pull/45/merge',
+    payload: { pull_request: { number: 45, head: { ref: 'beta', sha: 'abc333' }, base: { ref: 'main' } } },
+    prFiles: [{ filename: 'src/App.tsx' }],
+  });
+  assert.equal(betaToMainPr.outputs.target_dir, 'pull/45');
+  assert.equal(betaToMainPr.outputs.preview_url, 'https://example-owner.github.io/capygame/pull/45/');
+  assert.equal(betaToMainPr.outputs.skip, 'false');
+  assert.equal(betaToMainPr.outputs.pr, '45');
+
+  // 6. Back-merge PR (main -> beta) isolates to pull/46 instead of overwriting live root /
+  const mainToBetaPr = await runTargetCase({
+    eventName: 'pull_request',
+    ref: 'refs/pull/46/merge',
+    payload: { pull_request: { number: 46, head: { ref: 'main', sha: 'abc444' }, base: { ref: 'beta' } } },
+    prFiles: [{ filename: 'src/App.tsx' }],
+  });
+  assert.equal(mainToBetaPr.outputs.target_dir, 'pull/46');
+  assert.equal(mainToBetaPr.outputs.preview_url, 'https://example-owner.github.io/capygame/pull/46/');
+  assert.equal(mainToBetaPr.outputs.skip, 'false');
+  assert.equal(mainToBetaPr.outputs.pr, '46');
+
+  // 7. Docs-only PR skips build and deploy
+  const docsPr = await runTargetCase({
+    eventName: 'pull_request',
+    ref: 'refs/pull/44/merge',
+    payload: { pull_request: { number: 44, head: { ref: 'docs/readme', sha: 'abc555' }, base: { ref: 'main' } } },
+    prFiles: [{ filename: 'README.md' }, { filename: 'TESTING.md' }],
+  });
+  assert.equal(docsPr.outputs.skip, 'true');
+
+  // 8. workflow_dispatch on feature branch without open PR respects allow_without_pr
+  const manualSkipped = await runTargetCase({
+    eventName: 'workflow_dispatch',
+    ref: 'refs/heads/main',
+    payload: { inputs: { target_branch: 'feat/manual', allow_without_pr: false } },
+    openPrs: [],
+  });
+  assert.equal(manualSkipped.outputs.skip, 'true');
+  assert.equal(manualSkipped.pullsListCalls, 1);
+
+  const manualAllowed = await runTargetCase({
+    eventName: 'workflow_dispatch',
+    ref: 'refs/heads/main',
+    payload: { inputs: { target_branch: 'feat/manual', allow_without_pr: true } },
+    openPrs: [],
+  });
+  assert.equal(manualAllowed.outputs.target_dir, 'pull/feat-manual');
+  assert.equal(
+    manualAllowed.outputs.preview_url,
+    'https://example-owner.github.io/capygame/pull/feat-manual/'
+  );
+  assert.equal(manualAllowed.outputs.skip, 'false');
+
+  // 9. workflow_dispatch targeting beta deploys to beta without needing a PR
+  const manualBeta = await runTargetCase({
+    eventName: 'workflow_dispatch',
+    ref: 'refs/heads/main',
+    payload: { inputs: { target_branch: 'beta', allow_without_pr: false } },
+    openPrs: [{ number: 99 }],
+  });
+  assert.equal(manualBeta.outputs.target_dir, 'beta');
+  assert.equal(manualBeta.outputs.preview_url, 'https://example-owner.github.io/capygame/beta/');
+  assert.equal(manualBeta.outputs.skip, 'false');
+  assert.equal(manualBeta.outputs.pr, '');
+  assert.equal(manualBeta.pullsListCalls, 0);
+
+  // Behavioral verification of Comment PR with preview link step
+  const commentScript = extractGithubScriptBlock(wf, 'Comment PR with preview link');
+  assert.equal(
+    commentScript.includes('${{'),
+    false,
+    'Comment PR with preview link script must not inline raw GitHub expressions'
+  );
+  const runCommentScript = new AsyncFunctionCtor('context', 'github', 'core', commentScript);
+
+  const runCommentCase = async (options: {
+    prNumber: string;
+    previewUrl: string;
+    existingComments?: Array<{ id: number; body: string }>;
+  }) => {
+    const prevPr = process.env.PR_NUMBER;
+    const prevUrl = process.env.PREVIEW_URL;
+    process.env.PR_NUMBER = options.prNumber;
+    process.env.PREVIEW_URL = options.previewUrl;
+    const createCalls: Array<{ issue_number: number; body: string }> = [];
+    const updateCalls: Array<{ comment_id: number; body: string }> = [];
+    const infoLogs: string[] = [];
+
+    const context = {
+      serverUrl: 'https://github.com',
+      runId: 98765,
+      repo: { owner: 'example-owner', repo: 'capygame' },
+    };
+    const github = {
+      rest: {
+        issues: {
+          listComments: async () => ({ data: options.existingComments ?? [] }),
+          createComment: async (args: { issue_number: number; body: string }) => {
+            createCalls.push(args);
+          },
+          updateComment: async (args: { comment_id: number; body: string }) => {
+            updateCalls.push(args);
+          },
+        },
+      },
+    };
+    const core = {
+      info: (msg: string) => {
+        infoLogs.push(msg);
+      },
+    };
+
+    try {
+      await runCommentScript(context, github, core);
+    } finally {
+      if (prevPr === undefined) delete process.env.PR_NUMBER;
+      else process.env.PR_NUMBER = prevPr;
+      if (prevUrl === undefined) delete process.env.PREVIEW_URL;
+      else process.env.PREVIEW_URL = prevUrl;
+    }
+
+    return { createCalls, updateCalls, infoLogs };
+  };
+
+  // Defensive skip when PR_NUMBER or PREVIEW_URL is missing
+  const commentSkipped = await runCommentCase({ prNumber: '', previewUrl: '' });
+  assert.equal(commentSkipped.createCalls.length, 0);
+  assert.equal(commentSkipped.updateCalls.length, 0);
+  assert.equal(commentSkipped.infoLogs.length, 1);
+
+  // Create new preview comment with clickable preview and workflow run links
+  const commentCreated = await runCommentCase({
+    prNumber: '42',
+    previewUrl: 'https://example-owner.github.io/capygame/pull/42/',
+    existingComments: [],
+  });
+  assert.equal(commentCreated.createCalls.length, 1);
+  assert.equal(commentCreated.updateCalls.length, 0);
+  assert.equal(commentCreated.createCalls[0].issue_number, 42);
+  assert.ok(commentCreated.createCalls[0].body.includes('<!-- capy-pages-preview -->'));
+  assert.ok(
+    commentCreated.createCalls[0].body.includes(
+      '[Open Preview](https://example-owner.github.io/capygame/pull/42/)'
+    )
+  );
+  assert.ok(
+    commentCreated.createCalls[0].body.includes(
+      '[98765](https://github.com/example-owner/capygame/actions/runs/98765)'
+    )
+  );
+
+  // Update existing preview comment idempotently
+  const commentUpdated = await runCommentCase({
+    prNumber: '42',
+    previewUrl: 'https://example-owner.github.io/capygame/pull/42/',
+    existingComments: [{ id: 555, body: '<!-- capy-pages-preview -->\nold body' }],
+  });
+  assert.equal(commentUpdated.createCalls.length, 0);
+  assert.equal(commentUpdated.updateCalls.length, 1);
+  assert.equal(commentUpdated.updateCalls[0].comment_id, 555);
+  assert.ok(
+    commentUpdated.updateCalls[0].body.includes(
+      '[Open Preview](https://example-owner.github.io/capygame/pull/42/)'
+    )
+  );
+
+  // Behavioral verification of Generate PR preview metadata step
+  const prMetaScript = extractGithubScriptBlock(wf, 'Generate PR preview metadata');
+  assert.equal(
+    prMetaScript.includes('${{'),
+    false,
+    'Generate PR preview metadata script must not inline raw GitHub expressions'
+  );
+  const { createRequire } = await import('node:module');
+  const scriptRequire = createRequire(import.meta.url);
+  const runPrMetaScript = new AsyncFunctionCtor(
+    'context',
+    'github',
+    'core',
+    'require',
+    prMetaScript
+  );
+  const tmpMetaDir = fs.mkdtempSync(path.join(os.tmpdir(), 'capy-pr-meta-'));
+  const tmpMetaPath = path.join(tmpMetaDir, 'pr-preview.json');
+  const prevPrEnv = process.env.PR_NUMBER;
+  const prevPreviewEnv = process.env.PREVIEW_URL;
+  const prevRefEnv = process.env.CHECKOUT_REF;
+  const prevOutEnv = process.env.PR_METADATA_PATH;
+  try {
+    process.env.PR_NUMBER = '54';
+    process.env.PREVIEW_URL = 'https://example-owner.github.io/capygame/pull/54/';
+    process.env.CHECKOUT_REF = 'abcdef1234567890';
+    process.env.PR_METADATA_PATH = tmpMetaPath;
+    const logs: string[] = [];
+    const warnings: string[] = [];
+    await runPrMetaScript(
+      {
+        serverUrl: 'https://github.com',
+        repo: { owner: 'example-owner', repo: 'capygame' },
+        payload: {},
+      },
+      {
+        rest: {
+          pulls: {
+            get: async ({ pull_number }: { pull_number: number }) => ({
+              data: {
+                number: pull_number,
+                title: 'feat(capypedia): in-game PR testing instructions',
+                body: '## Summary\n\nSummary text.\n\n## Human Testing\n\n1. Verify step one.',
+                html_url: `https://github.com/example-owner/capygame/pull/${pull_number}`,
+                head: { ref: 'feat/pr-preview', sha: 'deadbeef1234567' },
+                base: { ref: 'main' },
+                draft: false,
+                updated_at: '2026-12-03T02:00:00Z',
+              },
+            }),
+          },
+        },
+      },
+      {
+        info: (m: string) => logs.push(m),
+        warning: (m: string) => warnings.push(m),
+      },
+      scriptRequire
+    );
+    assert.equal(warnings.length, 0);
+    assert.equal(fs.existsSync(tmpMetaPath), true, 'Must write pr-preview.json for PR builds');
+    const written = JSON.parse(fs.readFileSync(tmpMetaPath, 'utf8')) as {
+      number: number;
+      title: string;
+      body: string;
+      htmlUrl: string;
+      repoFullName: string;
+      headBranch: string;
+      baseBranch: string;
+      headSha: string;
+      previewUrl: string;
+    };
+    assert.equal(written.number, 54);
+    assert.equal(written.repoFullName, 'example-owner/capygame');
+    assert.equal(written.headBranch, 'feat/pr-preview');
+    assert.equal(written.baseBranch, 'main');
+    assert.equal(written.headSha, 'deadbeef1234567');
+    assert.equal(written.previewUrl, 'https://example-owner.github.io/capygame/pull/54/');
+    assert.ok(written.body.includes('## Human Testing'));
+  } finally {
+    if (prevPrEnv === undefined) delete process.env.PR_NUMBER;
+    else process.env.PR_NUMBER = prevPrEnv;
+    if (prevPreviewEnv === undefined) delete process.env.PREVIEW_URL;
+    else process.env.PREVIEW_URL = prevPreviewEnv;
+    if (prevRefEnv === undefined) delete process.env.CHECKOUT_REF;
+    else process.env.CHECKOUT_REF = prevRefEnv;
+    if (prevOutEnv === undefined) delete process.env.PR_METADATA_PATH;
+    else process.env.PR_METADATA_PATH = prevOutEnv;
+    fs.rmSync(tmpMetaDir, { recursive: true, force: true });
+  }
+});
+
+
+test('Modular test scripts, scripts/run-unit-tests.mjs, and scripts/test-changed.mjs map changed files and CI mode cleanly', async () => {
+  const root = process.cwd();
+  const pkgPath = path.resolve(root, 'package.json');
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { scripts?: Record<string, string> };
+  assert.ok(pkg.scripts?.['test:changed']?.includes('scripts/test-changed.mjs'));
+  assert.ok(pkg.scripts?.['test:ci']?.includes('scripts/test-changed.mjs --ci'));
+  assert.equal(pkg.scripts?.['test:unit'], 'node scripts/run-unit-tests.mjs --group=all');
+  assert.equal(pkg.scripts?.['test:unit:fast'], 'node scripts/run-unit-tests.mjs --group=fast');
+  assert.equal(pkg.scripts?.['test:unit:core'], 'node scripts/run-unit-tests.mjs --group=core');
+  assert.equal(pkg.scripts?.['test:unit:universe'], 'node scripts/run-unit-tests.mjs --group=universe');
+  assert.equal(pkg.scripts?.['test:unit:capytorio'], 'node scripts/run-unit-tests.mjs --group=capytorio');
+  assert.ok(pkg.scripts?.['test:unit:tutorial:soak']?.includes('CAPY_TUTORIAL_FULL_SEEDS=1'));
+
+  const runnerPath = path.resolve(root, 'scripts/run-unit-tests.mjs');
+  const {
+    ALL_UNIT_SUITES,
+    CI_SMOKE_SUITES,
+    FAST_UNIT_SUITES,
+    HEAVY_TUTORIAL_SUITES,
+    extractTopLevelTestPatterns,
+    parseCliArgs,
+    partitionSuitesForWorkers,
+    resolveSuiteGroup,
+  } = (await import(`file://${runnerPath}`)) as {
+    ALL_UNIT_SUITES: string[];
+    CI_SMOKE_SUITES: string[];
+    FAST_UNIT_SUITES: string[];
+    HEAVY_TUTORIAL_SUITES: string[];
+    extractTopLevelTestPatterns: (filePath: string) => Array<{ pattern: string; label: string }> | null;
+    parseCliArgs: (args: string[]) => {
+      bail: boolean;
+      verbose: boolean;
+      workers?: number;
+      groups: string[];
+      explicitFiles: string[];
+    };
+    partitionSuitesForWorkers: (
+      files: string[],
+      workers: number,
+      weightOverrides?: Record<string, number> | null
+    ) => string[][];
+    resolveSuiteGroup: (group: string) => string[];
+  };
+
+  const modPath = path.resolve(root, 'scripts/test-changed.mjs');
+  const { ALL_UNIT_SUITES: CHANGED_SUITES, selectTestSuitesForFiles } = (await import(
+    `file://${modPath}`
+  )) as {
+    ALL_UNIT_SUITES: string[];
+    selectTestSuitesForFiles: (
+      files: string[],
+      options?: { ci?: boolean }
+    ) => { suites: string[]; reason: string };
+  };
+
+  // Single source of truth: test-changed.mjs re-exports exact ALL_UNIT_SUITES and every suite exists on disk
+  assert.deepEqual(CHANGED_SUITES, ALL_UNIT_SUITES);
+  assert.equal(resolveSuiteGroup('all').length, ALL_UNIT_SUITES.length);
+  assert.equal(
+    FAST_UNIT_SUITES.length + HEAVY_TUTORIAL_SUITES.length,
+    ALL_UNIT_SUITES.length,
+    'FAST_UNIT_SUITES + HEAVY_TUTORIAL_SUITES must partition ALL_UNIT_SUITES'
+  );
+  for (const relSuite of ALL_UNIT_SUITES) {
+    assert.equal(
+      fs.existsSync(path.resolve(root, relSuite)),
+      true,
+      `Registered unit suite must exist on disk: ${relSuite}`
+    );
+  }
+
+  // LPT bin-packing stays pure/deterministic by default and separates the two heaviest tutorial suites across distinct workers
+  const twoCoreBatches = partitionSuitesForWorkers(ALL_UNIT_SUITES, 2);
+  assert.equal(twoCoreBatches.length, 2);
+  assert.equal(
+    twoCoreBatches.reduce((sum, b) => sum + b.length, 0),
+    ALL_UNIT_SUITES.length
+  );
+  assert.equal(
+    twoCoreBatches[0][0],
+    'src/capygame/capytorio/tutorial/CapytorioTutorialScience.test.ts'
+  );
+  assert.equal(
+    twoCoreBatches[1][0],
+    'src/capygame/capytorio/tutorial/CapytorioStarterTutorial.test.ts'
+  );
+
+  // Explicit weightOverrides reorder LPT placement deterministically
+  const overrideBatches = partitionSuitesForWorkers(
+    [
+      'src/capygame/services/AudioSynthesisMath.test.ts',
+      'src/capygame/engine/FocusGuard.test.ts',
+    ],
+    2,
+    {
+      'src/capygame/engine/FocusGuard.test.ts': 99,
+      'src/capygame/services/AudioSynthesisMath.test.ts': 1,
+    }
+  );
+  assert.equal(overrideBatches[0][0], 'src/capygame/engine/FocusGuard.test.ts');
+  assert.equal(overrideBatches[1][0], 'src/capygame/services/AudioSynthesisMath.test.ts');
+
+  // Heavy tutorial virtual shard pattern extractor parses every top-level test cleanly across all 3 heavy suites
+  for (const heavySuite of HEAVY_TUTORIAL_SUITES) {
+    const patterns = extractTopLevelTestPatterns(heavySuite);
+    assert.ok(
+      Array.isArray(patterns) && patterns.length >= 10,
+      `extractTopLevelTestPatterns must parse all top-level tests in ${heavySuite}`
+    );
+    const uniquePatterns = new Set(patterns.map((p) => p.pattern));
+    assert.equal(uniquePatterns.size, patterns.length, `Shard patterns must be unique in ${heavySuite}`);
+  }
+
+  // CLI argument parser supports --bail/-b and rejects unknown or malformed flags
+  const parsedBail = parseCliArgs(['--group=fast', '--bail', '--workers=4', '-v']);
+  assert.equal(parsedBail.bail, true);
+  assert.equal(parsedBail.verbose, true);
+  assert.equal(parsedBail.workers, 4);
+  assert.deepEqual(parsedBail.groups, ['fast']);
+  assert.equal(parseCliArgs(['-b']).bail, true);
+  assert.throws(() => parseCliArgs(['--unknown-flag']), /Unknown CLI option/);
+  assert.throws(() => parseCliArgs(['--workers=0']), /Invalid --workers/);
+
+  // Audio-only change runs only AudioSynthesisMath.test.ts
+  assert.deepEqual(selectTestSuitesForFiles(['src/capygame/services/AudioService.ts']).suites, [
+    'src/capygame/services/AudioSynthesisMath.test.ts',
+  ]);
+
+  // Starter tutorial change runs CapytorioStarterTutorial.test.ts locally, but defers to fast PlannerCore in --ci mode
+  assert.deepEqual(
+    selectTestSuitesForFiles(['src/capygame/capytorio/tutorial/CapytorioStarterTutorialPlanner.ts'])
+      .suites,
+    ['src/capygame/capytorio/tutorial/CapytorioStarterTutorial.test.ts']
+  );
+  assert.deepEqual(
+    selectTestSuitesForFiles(['src/capygame/capytorio/tutorial/CapytorioStarterTutorialPlanner.ts'], {
+      ci: true,
+    }).suites,
+    ['src/capygame/capytorio/tutorial/CapytorioTutorialPlannerCore.test.ts']
+  );
+
+  // Science tutorial change runs CapytorioTutorialScience.test.ts locally, but defers to fast PlannerCore in --ci mode
+  assert.deepEqual(
+    selectTestSuitesForFiles(['src/capygame/capytorio/tutorial/CapytorioTutorialSciencePlanner.ts'])
+      .suites,
+    ['src/capygame/capytorio/tutorial/CapytorioTutorialScience.test.ts']
+  );
+  assert.deepEqual(
+    selectTestSuitesForFiles(['src/capygame/capytorio/tutorial/CapytorioTutorialSciencePlanner.ts'], {
+      ci: true,
+    }).suites,
+    ['src/capygame/capytorio/tutorial/CapytorioTutorialPlannerCore.test.ts']
+  );
+
+  // Privacy Policy edit runs SaveAndCloudSync.test.ts and AnalyticsAndWorker.test.ts
+  assert.deepEqual(selectTestSuitesForFiles(['public/privacy.html']).suites, [
+    'src/capygame/services/SaveAndCloudSync.test.ts',
+    'src/capygame/services/AnalyticsAndWorker.test.ts',
+  ]);
+
+  // Pure prose doc edit skips unit suites completely
+  assert.deepEqual(selectTestSuitesForFiles(['GAME.md', 'CAPYTORIO.md']).suites, []);
+
+  // Empty diff falls back to all suites locally and compact CI_SMOKE_SUITES in --ci mode
+  assert.equal(selectTestSuitesForFiles([]).suites.length, ALL_UNIT_SUITES.length);
+  assert.deepEqual(selectTestSuitesForFiles([], { ci: true }).suites, CI_SMOKE_SUITES);
+
+  // Newly wired visual/QoL/UPS/repo-contract mappings prevent silent CI blind spots
+  assert.ok(
+    selectTestSuitesForFiles(['src/capygame/capytorio/render/CapytorioItemModelBuilder.ts']).suites.includes(
+      'src/capygame/capytorio/render/CapytorioItemVisualAudit.test.ts'
+    ),
+    'Render/model edits must trigger CapytorioItemVisualAudit.test.ts'
+  );
+  assert.ok(
+    selectTestSuitesForFiles(['src/capygame/capytorio/sim/CapytorioPlayController.ts']).suites.includes(
+      'src/capygame/capytorio/sim/CapytorioQolImprovements.test.ts'
+    ),
+    'PlayController edits must trigger CapytorioQolImprovements.test.ts'
+  );
+  assert.ok(
+    selectTestSuitesForFiles(['src/capygame/capytorio/workers/capytorioBackgroundSim.worker.ts']).suites.includes(
+      'src/capygame/capytorio/sim/CapytorioUpsAndOptimization.test.ts'
+    ),
+    'Background sim worker edits must trigger CapytorioUpsAndOptimization.test.ts'
+  );
+  assert.deepEqual(
+    selectTestSuitesForFiles(['.github/workflows/deploy-branch.yml']).suites,
+    ['src/capygame/services/RepoContracts.test.ts']
+  );
+  assert.ok(
+    selectTestSuitesForFiles(['LICENSE']).suites.includes('src/capygame/engine/TutorialCatalog.test.ts'),
+    'LICENSE edits must trigger TutorialCatalog.test.ts license compliance assertions'
+  );
+  assert.ok(
+    selectTestSuitesForFiles(['src/capygame/capytorio/core/CapytorioSmartDragPlanner.ts']).suites.includes(
+      'src/capygame/capytorio/sim/CapytorioQolImprovements.test.ts'
+    ),
+    'CapytorioSmartDragPlanner edits must trigger CapytorioQolImprovements.test.ts'
+  );
+
+  // test-pwa-offline.mjs must derive CACHE_GENERATION dynamically from public/sw.js (never hardcode v2)
+  const pwaTestSrc = fs.readFileSync(path.resolve(root, 'scripts/test-pwa-offline.mjs'), 'utf8');
+  assert.ok(
+    pwaTestSrc.includes('CACHE_GENERATION') && !pwaTestSrc.includes('capygame-cache-v2'),
+    'scripts/test-pwa-offline.mjs must derive CACHE_GENERATION dynamically from public/sw.js'
+  );
+});
+
+
