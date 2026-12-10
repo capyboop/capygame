@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.116.3] - 2026-12-10 ([`v1.116.3`](https://github.com/capyboop/capygame/compare/669d4da...v1.116.3))
+## [1.116.4] - 2026-12-10 ([`v1.116.4`](https://github.com/capyboop/capygame/compare/747e017...v1.116.4))
+
+- **Reliable Red & Green Science autopilot production:** Fixed a bug where the Science & Labs autopilot skipped building dedicated Iron Gear, Transport Belt, Inserter, and Electronic Circuit feeder bays when a Starter Mall was already on the map, leaving new Red and Green Science assemblers waiting on ingredients. Science builds now wire up their own dedicated supply lines so packs flow straight into your Labs across all stages. See [Capytorio Reference](./CAPYTORIO.md) for details.
+- **Calmer fallen trees, rolling oranges & snappier big factories:** Fixed a physics quirk at fast simulation speeds where chopped trees and dropped oranges could keep micro-bouncing indefinitely instead of coming to rest, and made placing new machines, routing underground belts, checking spoilage, and syncing newly placed fluid machines (like Fusion generators) much lighter so large late-game factories stay smooth and responsive.
+- **Faster automated verification with per-test time guards:** Upgraded the automated test runner with cross-suite multi-core sharding, shared tutorial checkpoints, per-test time limits, and automatic slow-test review reporting so regressions and stalled builds are caught rapidly before release. See [Testing & QA](./TESTING.md) for details.
+
+## [1.116.3] - 2026-12-10 ([`747e017`](https://github.com/capyboop/capygame/commit/747e017))
 
 - **Leaner game bundles & dramatically faster release builds:** Upgraded CapyGame's build pipeline to a next-generation native bundler and trimmed redundant icon and background-worker packaging so game downloads stay lean and every update builds and publishes up to 6x faster with zero changes to your saves or controls.
 
