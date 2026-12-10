@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.110.1] - 2026-12-09 ([`v1.110.1`](https://github.com/capyboop/capygame/compare/71939e3...v1.110.1))
+## [1.111.0] - 2026-12-09 ([`v1.111.0`](https://github.com/capyboop/capygame/compare/77fb3a2...v1.111.0))
+
+- **Smart Capytorio Research List & lab science tracking:** Researchable technologies now appear automatically at the top of the Technology window (**Active** and **Queued** first, followed by **Ready**, **Need Sci**, **Locked**, and **Done** at the bottom). Capytorio now remembers which science packs have actually been supplied to your labs across saves and planets—even in Free Build mode—marking technologies that require unsupplied packs as **Need Sci** with highlighted missing packs while still letting you select or queue them ahead of time. See [Capytorio Reference](./CAPYTORIO.md) for details.
+- **Status, Sort & Science Pack filters:** Filter the Research list by status (**All**, **Ready**, **Need Sci**, **Locked**, **Done**), sort by **Smart**, **Cost**, **Name**, or **Catalog**, and toggle compact science pack chips (plus a **Trigger** filter) using multi-select AND matching, automatically revealing only unlocked or lab-supplied science packs to keep mobile screens uncluttered.
+
+## [1.110.1] - 2026-12-09 ([`77fb3a2`](https://github.com/capyboop/capygame/commit/77fb3a2))
 
 - **Cleaner, player-friendly release notes:** Removed the introductory boilerplate from the top of the Changelog and rewrote recent updates into clear, scannable sections that explain what changed, why it matters, and what players should know—without internal filenames or code jargon.
 - **Cleaner public & in-game Changelog views:** Automatically strip internal effort estimates when publishing to the public repository and when viewing the Changelog inside **Capypedia**, and updated Capypedia's Changelog description to focus purely on player release notes.
