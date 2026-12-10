@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.116.0] - 2026-12-10 ([`v1.116.0`](https://github.com/capyboop/capygame/compare/e503991...v1.116.0))
+## [1.116.1] - 2026-12-10 ([`v1.116.1`](https://github.com/capyboop/capygame/compare/2fa363f...v1.116.1))
+
+- **Cleaner collapsible sections in Capypedia PR previews:** Pull request preview guides inside Capypedia now render expandable disclosure sections (such as Modified Files and readiness checklists) as neat click-to-expand panels instead of raw markup, keeping the Human Testing checklist focused and easier to scan.
+
+## [1.116.0] - 2026-12-10 ([`2fa363f`](https://github.com/capyboop/capygame/commit/2fa363f))
 
 - **Silky-smooth panning across huge factories & forests:** Trees, ore patches, and ground props now stream cleanly in cached map sectors across a few frames as you pan and zoom instead of freezing the camera during large view jumps, while fluid pipes, heat pipes, and copper power wires only rebuild when your layout or fill levels actually change. See [Capytorio Reference](./CAPYTORIO.md) for details.
 - **Mega-scale belt engine & wide-zoom lane ribbons:** Upgraded straight transport belts to a Factorio-style gap-encoded simulation that handles thousands of backed-up or streaming items effortlessly while keeping existing saves, inserters, splitters, freshness, quality, and circuit stops 100% compatible. Straight belt items now glide smoothly directly on your graphics card, and zooming far out swaps tiny individual items for clean color-coded lane ribbons so massive factories stay silky at wide overview altitudes.
