@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.117.1] - 2026-12-10 ([`v1.117.1`](https://github.com/capyboop/capygame/compare/5152c20...v1.117.1))
+## [1.117.1] - 2026-12-10 ([`f422a22`](https://github.com/capyboop/capygame/commit/f422a22))
 
 - **Reliable focused Red & Green Science autopilot builds:** Fixed several routing and verification issues when running the standalone **Red Science** and **Green Science** autopilot tutorials along the dual-sided Science Spine. Copper, Iron Gear, Belt, and Inserter half-belt T-mergers now connect flush with zero 1-tile belt gaps, stay clear of adjacent bay output lanes, and reserve their entry aprons so plate taps never cut across Lab feed lines—ensuring Red and Green Science packs flow directly into your Labs and complete promptly without waiting on unbuilt stages. See [Capytorio Reference](./CAPYTORIO.md) for details.
 - **Eliminated autopilot fallen-orange belt ping-pong loops:** Fixed a bug where the Capybara autopilot could abandon active factory construction and pace back and forth for over a minute chasing a single fallen orange riding a distant moving belt across the map. Autopilot now tracks moving oranges smoothly along adjacent belts within the active build zone, applies a brief cooldown after clearing, and saves full-factory orange sweeps for idle Lab verification phases.
