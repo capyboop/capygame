@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.122.0] - 2026-12-13 ([`v1.122.0`](https://github.com/capyboop/capygame/compare/fc7e262...v1.122.0))
+
+- **Deterministic Factory Simulation & Upgraded Capytorio Save Format (v2):** Upgraded Capytorio's factory simulation so quality upgrades, productivity bonuses, mining drill depletion, and probabilistic recipes run from a persisted per-planet random sequence with exact mid-craft progress and consistent machine update order across reloads. Because this clean v2 save format adds first-class per-planet time, crafting progress, and deterministic simulation state, older v1 Capytorio factory saves start fresh while your Infinite Zoom, Forest Games, and Settings progress remain intact. See [Capytorio Reference](./CAPYTORIO.md) for details.
+- **Independent Day/Night Cycles Across Background Planets:** Fixed an issue where off-world planets running in the background could copy your active planet's time of day or stay frozen at a single sun level. Every planet in the CapySol system now advances its own authentic solar cycle independently whether you are on another world or aboard an orbital Space Platform.
+- **Clean Bee-Hum Audio Exit, Circuit Tutorial Recipes & Graphics Cleanup:** Fixed an issue where the Living Bio-World bee-hum could keep playing after leaving Capytorio for Forest Games or Infinite Zoom, enabled circuit-controlled assemblers placed by autopilot tutorials to switch recipes cleanly without unlocking technologies, and closed a small graphics memory leak when recycling Power Switches and Programmable Speakers.
+
 ## [1.121.0] - 2026-12-12
 
 - **Intelligent Non-Clipping Capytron Leg Stepping:** Upgraded the 8-legged **Capytron** mech walker so every leg inspects nearby terrain and factory footprints before choosing where to plant each foot—stepping cleanly onto open ground around assemblers, belts, poles, and obstacles instead of passing or clipping through buildings as you stride across your base. See [Capytorio Reference](./CAPYTORIO.md) for details.
