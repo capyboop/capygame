@@ -1,6 +1,13 @@
 # Changelog
 
-## [1.124.5] - 2026-12-13 ([`v1.124.5`](https://github.com/capyboop/capygame/compare/f0c1768...v1.124.5))
+## [1.124.6] - 2026-12-13 ([`v1.124.6`](https://github.com/capyboop/capygame/compare/6a122ff...v1.124.6))
+
+- **Accessible Dialogs, Keyboard Focus & Mobile Tap Targets:** Settings, Privacy, Terms, Feedback, and the Capytorio Machine Inspector now behave as proper accessible dialogs with keyboard focus trapping, `Escape` dismissal (closing confirmation prompts before the parent dialog and restoring focus cleanly to the button you opened them from), and comfortable 44 px minimum touch targets on mobile close and confirmation buttons; Settings and Genesis Setup also add arrow-key tab navigation that moves focus directly across tabs plus `Escape` dismissal and full screen-reader labels on Genesis Setup controls.
+- **Smoother Sausage Dog Workers & Faster Felled-Log Collisions:** Fixed edge cases where friendly Living Bio-World worker dogs could briefly stall or spawn without a full physics body when switching shifts at full pack capacity, added safeguards against stale background physics frames and invalid coordinates, and moved rolled felled-tree collisions and dog climbing lookups onto fast spatial indexing so bustling meadows stay smooth even with dozens of rolling logs and active packs.
+- **Cleaner 3D Memory Teardown & Distant Log Culling:** Switching between Capytorio themes, completing bee construction jobs, or leaving a factory session now releases temporary building materials and shared Bio-World 3D caches cleanly, and distant felled trees outside camera view skip unnecessary graphics updates.
+- **Hardened Recipe & Prototype Data Parser & Refreshed Guides:** Expanded Capytorio's built-in data parser to support full Lua string escapes and operator precedence for future mod and prototype compatibility, and brought the [Capytorio Reference](./CAPYTORIO.md) and [Testing & QA Guide](./TESTING.md) fully up to date with the latest save format, Living Bio-World features, and modular architecture.
+
+## [1.124.5] - 2026-12-13 ([`6a122ff`](https://github.com/capyboop/capygame/commit/6a122ff))
 
 - **Faster Capytorio HUD Startup & Slice-Isolated Live Controls:** Lazy-loaded the full machine inspector modal into its own on-demand bundle—shrinking the main Capytorio HUD bundle by over 100 KB (40% smaller)—and moved the live hand-crafting queue strip, blueprint cut/copy/paste bar, and Entity Info belt, fluid, and chest sections onto targeted slice subscriptions and memoized panels so active crafting, clipboard drags, and chest transfers stay silky-smooth with minimal UI work.
 - **Modular 3D Building Geometry & Alt-Mode Badge Pipeline:** Split Capytorio's 3D mesh builder into focused procedural geometry/texture, Alt-Mode icon badge, and composite building factory modules while keeping every Classic Mechanical and Living Bio-World model, animation, and visual detail 100% identical.
