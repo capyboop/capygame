@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.124.2] - 2026-12-13 ([`v1.124.2`](https://github.com/capyboop/capygame/compare/6c45429...v1.124.2))
+## [1.124.3] - 2026-12-13 ([`v1.124.3`](https://github.com/capyboop/capygame/compare/5316a07...v1.124.3))
+
+- **Modular Capytorio Simulation & Lighter Factory Bundles:** Split Capytorio's core factory simulation engine into dedicated belt-planning, inserter, belt-topology, and production-step modules—shrinking the main simulation bundle by nearly 80 KB (under 380 KB) for faster factory loading while keeping all gameplay, belt speeds, and save files 100% compatible. Also unified inserter hand-pickup freshness blending and underground belt chain-parity checks into shared, zero-allocation helpers so conveyor lines, smart placement previews, and Meadow Sausage Dogs always follow the exact same rules.
+
+## [1.124.2] - 2026-12-13 ([`5316a07`](https://github.com/capyboop/capygame/commit/5316a07))
 
 - **Unified Pathfinding Queues & Conveyor Belt Tier Definitions:** Consolidated five separate A* priority queues across belt routing, hero navigation, Meadow Sausage Dog pathfinding, train routing, and the rail planner onto one shared zero-allocation heap module, and unified all Yellow, Red, Blue, and Turbo conveyor belt tier specs and underground span rules into a single canonical lookup so belt planning, smart drag, blueprints, and upgrades always agree.
 
