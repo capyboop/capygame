@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.125.0] - 2026-12-13 ([`v1.125.0`](https://github.com/capyboop/capygame/compare/73d76e2...v1.125.0))
+## [1.125.1] - 2026-12-13 ([`v1.125.1`](https://github.com/capyboop/capygame/compare/ea5c2a9...v1.125.1))
+
+- **Zero-Duplication Expandable Tutorials Across Science, Power, Logistics, Rail, Nuclear & Outer Planets:** Migrated Capytorio's Starter, Coal Power, Science (Red through Space Science), Beeport Logistics, Trains & Rail, Nuclear Power, and Penguin World autopilot tutorials onto the shared expandable factory library. Running tutorials in sequence now detects, taps, and expands your existing production bays and Research Lab rows in-place without building duplicate factories, while every individual tutorial remains 100% playable standalone on a fresh map (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Faster Large-Factory Simulation & Snappier 4x Autopilot Belt Runs:** Accelerated conveyor belt transport lines, electric power grid demand tracking, sleeping inserters and machines, settled rolling trees and ground items, and factory layout planners—cutting tick overhead on large multi-science bases and making 4x fast-forward tutorial belt runs lay straight conveyor lines smoothly at true 4x speed.
+- **Blueprint Power-Pole Auto-Wiring & Cleaner Coal Power Undo:** Fixed an edge case where pasting a blueprint containing electric poles could leave newly pasted poles unlinked to adjacent poles on the grid, and aligned Coal Power autopilot Undo behavior with the rest of the tutorial suite.
+
+## [1.125.0] - 2026-12-13 ([`ea5c2a9`](https://github.com/capyboop/capygame/commit/ea5c2a9))
 
 - **Unified Expandable Factory Library for Tutorials:** Introduced Capytorio's shared modular factory library and live supply registry so autopilot tutorials inspect what your factory already produces, tap existing belt and pipe surplus, expand production bays and Research Lab rows in-place along their reserved outward runways, and build new spine bays only when a line does not yet exist—laying the groundwork for running every tutorial in sequence toward a single cohesive, zero-duplication endgame factory (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Starter Imports Transparency Badge on Outer-Planet Tutorials:** Outer-planet tutorials that grant bootstrap starter items (such as Holmium plates or Concrete on Penguin World) now display a clear **Starter imports granted** badge with an itemized tooltip right inside the Autopilot Director Bar, and undo cleanly clears the indicator if you step back before the grant.
