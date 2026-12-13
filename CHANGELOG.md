@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.127.0] - 2026-12-13 ([`v1.127.0`](https://github.com/capyboop/capygame/compare/08dc402...v1.127.0))
+## [1.127.0] - 2026-12-13 ([`1fb3333`](https://github.com/capyboop/capygame/commit/1fb3333))
 
 - **Booped Planet Promethium Endgame Autopilot Tutorial:** Launch the 5-phase Space Age finale from Capypedia to build a 75 MW Fusion-powered Flagship with closed-loop Fluoroketone cooling (immune to 1% deep-space solar), layered Railgun, Rocket, and Gun bow defenses, triple daisy-chained stern thrusters, and an onboard Promethium Science Cryogenic Plant. Watch the Flagship fly past Penguin World to cross the Solar System Edge (triggering Space Age Victory), harvest Promethium asteroids toward the Booped Planet, craft Promethium Science Packs in orbit, and drop-pod them straight into your existing Capys World Research Labs without duplicating pads or labs (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Numbered Sequential Capytorio Campaign Progression (`#1`–`#18`):** Capypedia's Capytorio Tutorials now display numbered `#1` through `#18` campaign badges across Foundations, Science Packs, Factory Systems, and Alien Planets so you can play through every tutorial in order on one save—growing a single cohesive empire across all 5 planets, 3 orbital platforms, and all 12 Space Age science packs to Space Age Victory.
