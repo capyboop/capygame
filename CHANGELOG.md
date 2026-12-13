@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.124.1] - 2026-12-13 ([`v1.124.1`](https://github.com/capyboop/capygame/compare/86dcf1c...v1.124.1))
+## [1.124.2] - 2026-12-13 ([`v1.124.2`](https://github.com/capyboop/capygame/compare/6c45429...v1.124.2))
+
+- **Unified Pathfinding Queues & Conveyor Belt Tier Definitions:** Consolidated five separate A* priority queues across belt routing, hero navigation, Meadow Sausage Dog pathfinding, train routing, and the rail planner onto one shared zero-allocation heap module, and unified all Yellow, Red, Blue, and Turbo conveyor belt tier specs and underground span rules into a single canonical lookup so belt planning, smart drag, blueprints, and upgrades always agree.
+
+## [1.124.1] - 2026-12-13 ([`6c45429`](https://github.com/capyboop/capygame/commit/6c45429))
 
 - **Zero-Hitch Capytorio HUD & Coalesced UI Updates:** Moved live Capytorio factory snapshots onto a lightweight subscription store so the outer game shell no longer re-renders 10 times per second during active factory play, with targeted subscriptions for the Tech progress pill, Alt-Mode button, and open modals. Rapid back-to-back build, mine, and drag events now coalesce to a single UI refresh per frame and route autosave dirty-flagging cleanly through one sandbox-safe guard.
 - **Silky Belt Planner Hover & Instant Belt Network Inspection:** Cached Belt Planner route previews across repeated pointer hovers on the same tile, reused pathfinding scratch buffers across drags for zero per-hover memory churn, switched internal machine lookups to instant ID indexing, and stopped moving belt items from invalidating the cached belt network highlight every frame while inspecting active conveyor lines.
