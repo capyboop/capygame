@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.131.2] - 2026-12-14 ([`v1.131.2`](https://github.com/capyboop/capygame/compare/bf7220a...v1.131.2))
+## [1.131.3] - 2026-12-14 ([`v1.131.3`](https://github.com/capyboop/capygame/compare/72c4186...v1.131.3))
+
+- **Immediate UFO Orbit Button & Removed Boost Control:** Boarding the UFO now immediately shows an **Orbit** button right beside **Land UFO** (as well as on the side rail) so you can launch straight into planetary orbit with a single tap instead of manually zooming out first, and removes the unused **Boost** hold button and `Shift` boost control to keep flight controls clean.
+- **Fixed Planet Disappearing During Orbital Ascent & Descent:** Fixed a camera far-clipping bug where surface draw-distance culling reset the view distance to `3.5 km` right before rendering during orbital transitions, causing the planet globe and starfield to vanish into black between ~`3.5 km` and `11,180 km` altitude when launching to or returning from orbit, and added depth offset to the atmospheric limb shell to prevent horizon edge flicker.
+
+## [1.131.2] - 2026-12-14 ([`72c4186`](https://github.com/capyboop/capygame/commit/72c4186))
 
 - **Clean Static Hollow Map Search Circles:** Replaced the oversized pulsing discs and solid center dots on **Map Search** highlights with crisp, bold, non-animated hollow rings framed by dark contrast outlines. Each ring leaves the interior completely open and hides vertical map beacons when zoomed out so you can always see the exact ore bed or Crude Oil spots right inside every circle (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Grouped Crude Oil Fields Under One Circle:** Nearby Crude Oil wells within the same oil field now group cleanly into a single search result and one enclosing circle centered on the field—eliminating overlapping rings on multi-well oil deposits while keeping separate fields clearly marked.
