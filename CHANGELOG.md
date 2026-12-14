@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.129.0] - 2026-12-14 ([`v1.129.0`](https://github.com/capyboop/capygame/compare/655130b...v1.129.0))
+## [1.130.0] - 2026-12-14 ([`v1.130.0`](https://github.com/capyboop/capygame/compare/b9683d8...v1.130.0))
+
+- **Auto-Expanding Map Search for Visible Map Extents:** **Map Search** (`Ctrl+F`) now automatically expands its scan area to cover everything currently visible on screen as you zoom out or pan around the planet (up to a fast regional ceiling of `640` tiles / ~`2.4 km` square, warming outer areas smoothly without freezing the frame) so distant Crude Oil, Uranium, and ore patches across your view light up automatically without needing to toggle scan ranges manually (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Two-Level Map Search Minimize & Sleeker Search Field:** You can now collapse **Map Search** in two stages—hide just the results list while keeping the search box, category tabs (`All / Resources / Buildings / Recipes`), quick resource chips (Crude oil, Iron, Copper, Uranium), and prev/next match steppers right at your fingertips, or minimize all the way down to a single-row top-left bar. The Map Search input is also trimmed to match the compact inventory and crafting search fields and removes the duplicate mobile clear button.
+
+## [1.129.0] - 2026-12-14 ([`b9683d8`](https://github.com/capyboop/capygame/commit/b9683d8))
 
 - **Minimizable Map Search Window with Quick Match Stepping:** You can now minimize the **Map Search** window (`Ctrl+F`) into a compact single-row bar at the top-left of the screen so the map stays unobstructed while you inspect every highlighted resource patch or building—especially helpful on mobile screens. All search highlights remain live while minimized, previous/next buttons let you step straight between matching patches without reopening the full list, and tapping the pill or pressing `Ctrl+F` expands your search right back where you left off (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **High-Contrast Crude Oil & Zoomed-Out Map Search Highlights:** Crude Oil search highlights now glow in vivid electric magenta with dark contrast outlines, thicker un-dimmed rings, and luminous radar bullseye center dots that automatically keep a clear minimum screen size as you zoom far out across the planet—up to full regional overview altitude and up to 128 simultaneous matches—so even single-spot Crude Oil fields pop unmistakably off every biome.
