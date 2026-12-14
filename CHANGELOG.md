@@ -1,6 +1,13 @@
 # Changelog
 
-## [1.131.3] - 2026-12-14 ([`v1.131.3`](https://github.com/capyboop/capygame/compare/72c4186...v1.131.3))
+## [1.131.4] - 2026-12-14 ([`v1.131.4`](https://github.com/capyboop/capygame/compare/8efe9db...v1.131.4))
+
+- **Crisp Black-Bordered Map Search Circles & Smaller Far-Zoom Rings:** Added a sharp solid black inner and outer outline around every hollow **Map Search** circle so Coal, Stone, Iron, Copper, Uranium, and Crude Oil highlights pop unmistakably against bright desert sand and dark terrain alike, and gently scaled circles smaller when zoomed far out so dense map overviews stay clean without overlapping (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Full Visible-Map Search Coverage, Default Compact Mode & Cleaner Header:** **Map Search** now always extends across the full visible map extents (including high-altitude UFO flight views), automatically stopping only once the visible screen is covered, the match limit (`128`) is reached, or the background scan time limit (`5 s`) elapses—so the manual scan-radius button has been removed. Opening **Map Search** now starts in compact mode with the results list tucked away by default and remembers whether you expand or minimize it.
+- **Exact Page Refresh Restoration (Map Search & Boarded UFO):** Refreshing the browser now takes you straight back to what you were doing—preserving your open **Map Search** query, category filter, results-list expansion state, Remote View, and whether you are currently boarded and flying in your UFO at your exact position and altitude.
+- **Brisker Zoomed-Out On-Foot Running Speed:** Increased on-foot running speed in Capytorio to scale smoothly up with your zoomed-out camera height (capped at a reasonable upper limit well below UFO flight speed) so traversing large factories while zoomed out feels snappy while keeping the UFO essential for rapid cross-continent travel.
+
+## [1.131.3] - 2026-12-14 ([`8efe9db`](https://github.com/capyboop/capygame/commit/8efe9db))
 
 - **Immediate UFO Orbit Button & Removed Boost Control:** Boarding the UFO now immediately shows an **Orbit** button right beside **Land UFO** (as well as on the side rail) so you can launch straight into planetary orbit with a single tap instead of manually zooming out first, and removes the unused **Boost** hold button and `Shift` boost control to keep flight controls clean.
 - **Fixed Planet Disappearing During Orbital Ascent & Descent:** Fixed a camera far-clipping bug where surface draw-distance culling reset the view distance to `3.5 km` right before rendering during orbital transitions, causing the planet globe and starfield to vanish into black between ~`3.5 km` and `11,180 km` altitude when launching to or returning from orbit, and added depth offset to the atmospheric limb shell to prevent horizon edge flicker.
