@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.130.0] - 2026-12-14 ([`v1.130.0`](https://github.com/capyboop/capygame/compare/b9683d8...v1.130.0))
+## [1.131.0] - 2026-12-14 ([`v1.131.0`](https://github.com/capyboop/capygame/compare/b777e8c...v1.131.0))
+
+- **Zero-Ore Belt, Pipe & Power Pole Routing Across Every Tutorial:** Capytorio autopilot tutorials now strictly keep transport belts, underground belt spans, fluid pipes, splitters, and non-mining electric relay poles off solid ore deposits across Capys World and all outer planets—reserving ore beds exclusively for mining drills and their shortest straight exit strip off the patch so every resource deposit stays clean for full mining expansion (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Clean Back-to-Back Underground Pipelines & Faster Pipe Laying:** Long straight water, crude oil, sulfuric acid, lubricant, steam, and alien-planet fluid runs now consistently chain tightly packed Pipe to ground pairs (up to 10-tile spans with zero messy alternating surface-pipe gaps), and autopilot runs sprint smoothly across chained underground pipe pairs instead of stopping between every pair.
+- **Conditional Landfill & Planetary Foundation Support with Protected Pump Shorelines:** Added cost-weighted conditional Landfill and planetary Foundation paving so constrained factory routes and alien-planet layouts (including tight Zappy World Scrap islands and Swamp World marshlands) can bridge minimal water or shallow Heavy oil edge tiles when dry space is pinched while always keeping a protective liquid apron clear around every Offshore pump.
+
+## [1.130.0] - 2026-12-14 ([`b777e8c`](https://github.com/capyboop/capygame/commit/b777e8c))
 
 - **Auto-Expanding Map Search for Visible Map Extents:** **Map Search** (`Ctrl+F`) now automatically expands its scan area to cover everything currently visible on screen as you zoom out or pan around the planet (up to a fast regional ceiling of `640` tiles / ~`2.4 km` square, warming outer areas smoothly without freezing the frame) so distant Crude Oil, Uranium, and ore patches across your view light up automatically without needing to toggle scan ranges manually (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Two-Level Map Search Minimize & Sleeker Search Field:** You can now collapse **Map Search** in two stages—hide just the results list while keeping the search box, category tabs (`All / Resources / Buildings / Recipes`), quick resource chips (Crude oil, Iron, Copper, Uranium), and prev/next match steppers right at your fingertips, or minimize all the way down to a single-row top-left bar. The Map Search input is also trimmed to match the compact inventory and crafting search fields and removes the duplicate mobile clear button.
