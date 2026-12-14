@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.131.5] - 2026-12-14 ([`v1.131.5`](https://github.com/capyboop/capygame/compare/9d54cbc...v1.131.5))
+## [1.131.6] - 2026-12-14 ([`v1.131.6`](https://github.com/capyboop/capygame/compare/ba7794c...v1.131.6))
+
+- **Inline World Preset & Seed Row:** Moved the **World Preset** dropdown onto the same compact top line as the **Map Seed**, **Set**, and **Random** controls in the **Worlds & Seed** generator tab—trimming extra blank space from the numeric seed field so the planet selector, terrain preview, and planet stats fit cleanly together on screen (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Interactive Pan & Zoom Planet Terrain Preview Modal:** Tapping the planet terrain preview image now opens a large interactive preview modal where you can drag to pan across the procedural world, pinch or scroll to zoom smoothly from close-up ore patches to wide continental coastlines, switch between all five planets, roll new random seeds or presets directly inside the viewer, and recenter on Spawn `(0, 0)` at any time.
+
+## [1.131.5] - 2026-12-14 ([`ba7794c`](https://github.com/capyboop/capygame/commit/ba7794c))
 
 - **Cleaner Main Menu with FPS & Tech Display Toggles:** Added quick **FPS** and **Tech** visibility toggles directly to the main menu (styled like **Alt-Mode** and saved across sessions) so you can show or hide the top-right FPS readout and Tech progress badge with a single tap, swapped **Pause** to the top-left and **Settings** to the top-right for faster access, and removed the cluttering **DNA** telemetry strip and **JSON Config** button from the main menu (JSON Config remains available inside Settings).
 - **Streamlined Top-Left Capytorio Bar:** Removed the top-left Power meter readout to stop narrow mobile screens from colliding with the top-right Tech badge (Power and Production Graphs remain available via `[P]`), and replaced the **Remote** button text label with a clean globe icon matching the compact Undo and Search buttons beside it (see the [Capytorio Reference](./CAPYTORIO.md)).
