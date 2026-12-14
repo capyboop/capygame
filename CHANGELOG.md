@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.131.6] - 2026-12-14 ([`v1.131.6`](https://github.com/capyboop/capygame/compare/ba7794c...v1.131.6))
+## [1.132.0] - 2026-12-14 ([`v1.132.0`](https://github.com/capyboop/capygame/compare/b6caa8c...v1.132.0))
+
+- **16-Tile Central Spine Corridor with Main Bus & Reserved Fluid Chase:** Expanded the Capytorio factory spine from a narrow aisle into a wide 16-tile central corridor featuring dedicated Feed-Once Main Bus tracks for **Iron Plates**, **Copper Plates**, **Steel Plates**, and **Electronic Circuits**, plus a clear 4-tile **Fluid Chase** reserved for future **Foundry** molten-metal pipelines and fluid mains—keeping Coal and Plastic cleanly off the main bus so they never crowd shared corridors (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Exact Parity Between Full Science Spine & Individual Red/Green Tutorials:** Unified the **Full Science & Labs Spine** autopilot to run the exact same sequential **Red Science -> Green Science** spine pipeline as launching each science tutorial one by one—producing identical lab arrays, main bus layout, and clean outward-expanding production bays with zero spaghetti crossover belts inside the Fluid Chase.
+- **Conditional Spine Landfill & Protected Fluid Nozzles:** Allowed the spine layout planner to place minimal **Landfill** when ponds clip an otherwise ideal corridor (while preserving 3-tile water aprons around Offshore Pumps), and protected open **Oil Refinery** and **Offshore Pump** output nozzles during Production Science builds so downstream Utility Science pipelines always connect cleanly.
+
+## [1.131.6] - 2026-12-14 ([`b6caa8c`](https://github.com/capyboop/capygame/commit/b6caa8c))
 
 - **Inline World Preset & Seed Row:** Moved the **World Preset** dropdown onto the same compact top line as the **Map Seed**, **Set**, and **Random** controls in the **Worlds & Seed** generator tab—trimming extra blank space from the numeric seed field so the planet selector, terrain preview, and planet stats fit cleanly together on screen (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Interactive Pan & Zoom Planet Terrain Preview Modal:** Tapping the planet terrain preview image now opens a large interactive preview modal where you can drag to pan across the procedural world, pinch or scroll to zoom smoothly from close-up ore patches to wide continental coastlines, switch between all five planets, roll new random seeds or presets directly inside the viewer, and recenter on Spawn `(0, 0)` at any time.
