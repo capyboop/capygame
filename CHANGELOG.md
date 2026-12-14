@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.128.1] - 2026-12-14 ([`v1.128.1`](https://github.com/capyboop/capygame/compare/36ef881...v1.128.1))
+## [1.129.0] - 2026-12-14 ([`v1.129.0`](https://github.com/capyboop/capygame/compare/655130b...v1.129.0))
+
+- **Minimizable Map Search Window with Quick Match Stepping:** You can now minimize the **Map Search** window (`Ctrl+F`) into a compact single-row bar at the top-left of the screen so the map stays unobstructed while you inspect every highlighted resource patch or building—especially helpful on mobile screens. All search highlights remain live while minimized, previous/next buttons let you step straight between matching patches without reopening the full list, and tapping the pill or pressing `Ctrl+F` expands your search right back where you left off (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **High-Contrast Crude Oil & Zoomed-Out Map Search Highlights:** Crude Oil search highlights now glow in vivid electric magenta with dark contrast outlines, thicker un-dimmed rings, and luminous radar bullseye center dots that automatically keep a clear minimum screen size as you zoom far out across the planet—up to full regional overview altitude and up to 128 simultaneous matches—so even single-spot Crude Oil fields pop unmistakably off every biome.
+
+## [1.128.1] - 2026-12-14 ([`655130b`](https://github.com/capyboop/capygame/commit/655130b))
 
 - **Eliminated Flickering Dark Ore Squares & Z-Fighting:** Fixed a cache-eviction thrashing bug that caused `16x16` blocks of darker 3D ore plates and isolated tree clusters to pop in and flicker over iron and other ore patches while flying around. Flat 3D ore beds now match the map-layer ore tones, apply depth offset against the 3D ground mesh to prevent Z-fighting, and dissolve smoothly alongside the close-range 3D ground before the high-resolution planetary map layer takes over.
 - **Unified Mid-Altitude Terrain Handoff with 3D-Shaded Map Cliffs & Forests:** Upgraded the first three planetary map layers with directional sunlight-and-shadow cliff relief and forest canopy depth shadows, and unified 3D trees, ore crystals, and cliff walls to hand off smoothly at mid-altitude (`~450–680 m`) while keeping factory machines, belts, rails, and Sausage Dogs sharp in full 3D at higher zoom (see the [Capytorio Reference](./CAPYTORIO.md)).
