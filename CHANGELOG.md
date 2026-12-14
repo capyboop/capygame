@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.133.1] - 2026-12-14 ([`v1.133.1`](https://github.com/capyboop/capygame/compare/f6a5e49...v1.133.1))
+## [1.133.2] - 2026-12-14 ([`v1.133.2`](https://github.com/capyboop/capygame/compare/f583ef1...v1.133.2))
+
+- **More Noticeable Map Search Circles Close-Up:** Boosted the ring thickness, black contrast border, building margin, and opacity of Map Search highlight circles at low and mid-zoom altitudes so highlighted machines, recipes, and ore patches stand out cleanly at a glance while keeping the open hollow center readable over buildings (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Fly UFO or Glide Remote View to Tapped & Pinned Results:** Tapping any individual Map Search result, 1-item type group, `<` / `>` step button, or Pinned Watchlist entry now smoothly flies your boarded **UFO** directly toward the target when airborne instead of getting ignored while opening Remote View—and smoothly glides **Remote View** from your current position when on foot or inspecting remotely (with immediate WASD/joystick override at any moment).
+
+## [1.133.1] - 2026-12-14 ([`f583ef1`](https://github.com/capyboop/capygame/commit/f583ef1))
 
 - **Cleaner, Transparent Close-Up Map Search Circles (No Center Spikes):** Removed the vertical center spikes from Map Search highlight circles and refined close-up rings to be smaller, slimmer, and semi-transparent when zoomed in over your factory so inserters, poles, and assemblers remain clearly visible underneath—while still smoothly transitioning to bold, high-contrast black-bordered rings when zoomed out over ore and Crude Oil fields (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Instant Full-Factory Building & Recipe Search:** Massively raised the building and recipe search result and map-highlight limit to `4,096` (32x higher) so every matching machine across large factories lights up simultaneously instead of cutting off at 128. Building and recipe searches now bypass terrain chunk scanning completely and refresh instantaneously as you move low over your factory or place, remove, and reconfigure buildings.
