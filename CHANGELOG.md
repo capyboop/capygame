@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.131.4] - 2026-12-14 ([`v1.131.4`](https://github.com/capyboop/capygame/compare/8efe9db...v1.131.4))
+## [1.131.5] - 2026-12-14 ([`v1.131.5`](https://github.com/capyboop/capygame/compare/9d54cbc...v1.131.5))
+
+- **Cleaner Main Menu with FPS & Tech Display Toggles:** Added quick **FPS** and **Tech** visibility toggles directly to the main menu (styled like **Alt-Mode** and saved across sessions) so you can show or hide the top-right FPS readout and Tech progress badge with a single tap, swapped **Pause** to the top-left and **Settings** to the top-right for faster access, and removed the cluttering **DNA** telemetry strip and **JSON Config** button from the main menu (JSON Config remains available inside Settings).
+- **Streamlined Top-Left Capytorio Bar:** Removed the top-left Power meter readout to stop narrow mobile screens from colliding with the top-right Tech badge (Power and Production Graphs remain available via `[P]`), and replaced the **Remote** button text label with a clean globe icon matching the compact Undo and Search buttons beside it (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Combined Worlds & Seed Generator with Preset Dropdown & Map String Modal:** Merged the **Planets** and **Seed** World Generator tabs into a single **Worlds & Seed** view with **Map Seed** controls right at the top—so clicking **Random** immediately updates the live planetary terrain preview right below it without switching tabs or scrolling. Converted **World Preset** choices into a compact dropdown selector and moved **Factorio Map Exchange String** import/export into its own dedicated popup modal.
+
+## [1.131.4] - 2026-12-14 ([`9d54cbc`](https://github.com/capyboop/capygame/commit/9d54cbc))
 
 - **Crisp Black-Bordered Map Search Circles & Smaller Far-Zoom Rings:** Added a sharp solid black inner and outer outline around every hollow **Map Search** circle so Coal, Stone, Iron, Copper, Uranium, and Crude Oil highlights pop unmistakably against bright desert sand and dark terrain alike, and gently scaled circles smaller when zoomed far out so dense map overviews stay clean without overlapping (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Full Visible-Map Search Coverage, Default Compact Mode & Cleaner Header:** **Map Search** now always extends across the full visible map extents (including high-altitude UFO flight views), automatically stopping only once the visible screen is covered, the match limit (`128`) is reached, or the background scan time limit (`5 s`) elapses—so the manual scan-radius button has been removed. Opening **Map Search** now starts in compact mode with the results list tucked away by default and remembers whether you expand or minimize it.
