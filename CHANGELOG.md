@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.133.0] - 2026-12-14 ([`v1.133.0`](https://github.com/capyboop/capygame/compare/d08ae8f...v1.133.0))
+## [1.133.1] - 2026-12-14 ([`v1.133.1`](https://github.com/capyboop/capygame/compare/f6a5e49...v1.133.1))
+
+- **Cleaner, Transparent Close-Up Map Search Circles (No Center Spikes):** Removed the vertical center spikes from Map Search highlight circles and refined close-up rings to be smaller, slimmer, and semi-transparent when zoomed in over your factory so inserters, poles, and assemblers remain clearly visible underneath—while still smoothly transitioning to bold, high-contrast black-bordered rings when zoomed out over ore and Crude Oil fields (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Instant Full-Factory Building & Recipe Search:** Massively raised the building and recipe search result and map-highlight limit to `4,096` (32x higher) so every matching machine across large factories lights up simultaneously instead of cutting off at 128. Building and recipe searches now bypass terrain chunk scanning completely and refresh instantaneously as you move low over your factory or place, remove, and reconfigure buildings.
+- **Removed Duplicate Center Orbit Button:** Removed the redundant bottom-center **Orbit** pill during UFO air flight now that the compact **Orbit** icon sits directly above Home and Zoom `+`/`-` on the right rail, keeping the center screen uncluttered over the UFO (only **Land UFO `[E]`** appears at bottom-center when hovering over clear landing ground).
+
+## [1.133.0] - 2026-12-14 ([`f6a5e49`](https://github.com/capyboop/capygame/commit/f6a5e49))
 
 - **Grouped Building & Recipe Map Search with Expandable Types:** Map Search (`[Ctrl+F]`) now groups placed buildings by machine type and active crafters by recipe across the **Buildings**, **Recipes**, and **All** tabs—showing exact total counts for every placed type even in huge factories (without rare buildings like a Rocket Silo getting crowded out by nearby drills or inserters). Select any type chip in compact mode or any group row in the expanded results list to isolate the 3D map highlight circles strictly to that type, step through its locations with `<` / `>`, or expand the inline accordion to inspect and jump to individual machines sorted nearest-first; single-instance types jump immediately on tap, and your selected type group is remembered across page refreshes (see the [Capytorio Reference](./CAPYTORIO.md)).
 
