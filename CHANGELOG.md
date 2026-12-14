@@ -1,6 +1,12 @@
 # Changelog
 
-## [1.131.1] - 2026-12-14 ([`v1.131.1`](https://github.com/capyboop/capygame/compare/ee24bf7...v1.131.1))
+## [1.131.2] - 2026-12-14 ([`v1.131.2`](https://github.com/capyboop/capygame/compare/bf7220a...v1.131.2))
+
+- **Clean Static Hollow Map Search Circles:** Replaced the oversized pulsing discs and solid center dots on **Map Search** highlights with crisp, bold, non-animated hollow rings framed by dark contrast outlines. Each ring leaves the interior completely open and hides vertical map beacons when zoomed out so you can always see the exact ore bed or Crude Oil spots right inside every circle (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Grouped Crude Oil Fields Under One Circle:** Nearby Crude Oil wells within the same oil field now group cleanly into a single search result and one enclosing circle centered on the field—eliminating overlapping rings on multi-well oil deposits while keeping separate fields clearly marked.
+- **Smooth Background-Thread Map Search While Flying:** Moved uncached regional map search scans off the main gameplay thread onto the multi-core background terrain worker pool and bounded cached scan clustering to the active camera region—eliminating hitches and framerate drops when flying across the planet with Map Search open.
+
+## [1.131.1] - 2026-12-14 ([`bf7220a`](https://github.com/capyboop/capygame/commit/bf7220a))
 
 - **Seamless Planetary Orbit Without Concentric Texture Circles (`300 km`--`10,000 km`):** Eliminated the visible bullseye rings and central gray disc that appeared over the landing zone when zooming far out into Capytorio orbit. High-orbit detail layers now fade out smoothly with altitude using natural, organic shoreline blending instead of sharp geometric circles, while the regional and continental orbital maps are upgraded to `4x` denser anti-aliased textures aligned seamlessly to the planet's continents (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **High-Resolution Continental Planet Globes & Smooth Sunset Shading:** Upgraded full-planet maps for all five Capytorio worlds to `4x` higher resolution (`1024x512`) with continuous, seed-faithful continents across the entire sphere and replaced blocky pixel-edge bump shading with smooth 3D planetary relief—removing the raised square-block look across the planet face and along the dark sunset terminator.
