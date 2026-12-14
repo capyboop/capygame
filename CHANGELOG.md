@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.132.4] - 2026-12-14 ([`v1.132.4`](https://github.com/capyboop/capygame/compare/8b38f75...v1.132.4))
+## [1.133.0] - 2026-12-14 ([`v1.133.0`](https://github.com/capyboop/capygame/compare/d08ae8f...v1.133.0))
+
+- **Grouped Building & Recipe Map Search with Expandable Types:** Map Search (`[Ctrl+F]`) now groups placed buildings by machine type and active crafters by recipe across the **Buildings**, **Recipes**, and **All** tabs—showing exact total counts for every placed type even in huge factories (without rare buildings like a Rocket Silo getting crowded out by nearby drills or inserters). Select any type chip in compact mode or any group row in the expanded results list to isolate the 3D map highlight circles strictly to that type, step through its locations with `<` / `>`, or expand the inline accordion to inspect and jump to individual machines sorted nearest-first; single-instance types jump immediately on tap, and your selected type group is remembered across page refreshes (see the [Capytorio Reference](./CAPYTORIO.md)).
+
+## [1.132.4] - 2026-12-14 ([`d08ae8f`](https://github.com/capyboop/capygame/commit/d08ae8f))
 
 - **Steady Camera When Stopping the UFO in Mid-Air:** Fixed a jarring zoom-out/zoom-in camera bounce that triggered every time the UFO decelerated to a halt while flying above the ground. Kept the camera field-of-view completely locked during UFO flight, takeoff/touchdown sequences, and Capytorio's oblique map view while preserving the dynamic speed FOV effect during grounded third-person exploration (see the [Capytorio Reference](./CAPYTORIO.md)).
 
