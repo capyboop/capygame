@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.137.0] - 2026-12-15 ([`v1.137.0`](https://github.com/capyboop/capygame/compare/51b128b...v1.137.0))
+## [1.137.1] - 2026-12-15 ([`v1.137.1`](https://github.com/capyboop/capygame/compare/c1a17fd...v1.137.1))
+
+- **No Starter Companion Bees in Classic Mechanical Mode:** Removed the 4 orbiting Starter Companion Bees and physical bee construction animations whenever the **Classic Mechanical** visual theme is active (including `#factory` and `#blueprint` deep links), so placed buildings snap into place immediately in classic style without bees flying around your Capybara. Switching back to **Living Bio-World** (`#capytorio`) restores your companion bees right away (see the [Capytorio Reference](./CAPYTORIO.md)).
+
+## [1.137.0] - 2026-12-15 ([`c1a17fd`](https://github.com/capyboop/capygame/commit/c1a17fd))
 
 - **Direct `#blueprint` Shortcut to the Blueprint Library:** Added a `#blueprint` (also `#blueprints`) URL shortcut that jumps straight into your Capytorio factory and opens the **Blueprint Library** immediately—clearing any previously open popups or overlays so you can browse, import, or stamp blueprints in one click (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Theme-Aware `#factory` and `#capytorio` Deep Links:** Visiting `#factory` or `#blueprint` now loads the **Classic Mechanical** visual theme directly from Frame 1, while `#capytorio` (and `#capytorio,blueprint`) loads the **Living Bio-World** theme—and your URL bar automatically stays in sync (`#factory,...` vs. `#capytorio,...`) when you switch visual themes in Settings or refresh the page. Also fixed an initial load bug where Classic Mechanical factories could briefly default to Living Bio-World meshes until a setting was toggled.
