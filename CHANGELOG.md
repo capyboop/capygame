@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.136.1] - 2026-12-15 ([`v1.136.1`](https://github.com/capyboop/capygame/compare/9676c84...v1.136.1))
+## [1.137.0] - 2026-12-15 ([`v1.137.0`](https://github.com/capyboop/capygame/compare/51b128b...v1.137.0))
+
+- **Direct `#blueprint` Shortcut to the Blueprint Library:** Added a `#blueprint` (also `#blueprints`) URL shortcut that jumps straight into your Capytorio factory and opens the **Blueprint Library** immediately—clearing any previously open popups or overlays so you can browse, import, or stamp blueprints in one click (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Theme-Aware `#factory` and `#capytorio` Deep Links:** Visiting `#factory` or `#blueprint` now loads the **Classic Mechanical** visual theme directly from Frame 1, while `#capytorio` (and `#capytorio,blueprint`) loads the **Living Bio-World** theme—and your URL bar automatically stays in sync (`#factory,...` vs. `#capytorio,...`) when you switch visual themes in Settings or refresh the page. Also fixed an initial load bug where Classic Mechanical factories could briefly default to Living Bio-World meshes until a setting was toggled.
+
+## [1.136.1] - 2026-12-15 ([`51b128b`](https://github.com/capyboop/capygame/commit/51b128b))
 
 - **High-Detail Industrial Space Platform Foundation & 3D Hull Perimeter:** Overhauled Space Platform Foundation decking from uniform flat grey squares into weathered dark titanium aerospace plating featuring coherent `2x2` bolted hull modules, perforated floor grating revealing recessed sub-deck trusses and copper/steel conduits, bolted maintenance hatches, cross-braced structural truss frames, cable trays, and ribbed armor plates. Exposed platform edges now automatically frame themselves with 3D armored outer bulkheads, raised structural ribs, corner gussets, and angled underside space-frame trusses so your starship reads like a weighty engineered orbital vessel (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Cleaner Interplanetary Transit Destination View:** Removed the large yellow target ring around destination planets in the live 3D **CapySol** solar system transit view so the glowing transfer trajectory arc leads directly into the destination planet cleanly without obscuring its globe.
