@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.135.0] - 2026-12-15 ([`v1.135.0`](https://github.com/capyboop/capygame/compare/39c3cb1...v1.135.0))
+## [1.135.1] - 2026-12-15 ([`v1.135.1`](https://github.com/capyboop/capygame/compare/87837d5...v1.135.1))
+
+- **Faster, More Reliable Autopilot Tutorial Verification:** Accelerated the automated verification suites for **Capytorio** tutorials (covering Starter, Coal Power, Red through Blue Science, Space Science, outer planets, and the full multi-planet campaign) with instant build-phase traversal, shared disk checkpoints, and balanced parallel sharding—eliminating long-run timeouts while keeping every live factory production check and real player pacing behavior untouched (see the [Testing Guide](./TESTING.md)).
+
+## [1.135.0] - 2026-12-15 ([`87837d5`](https://github.com/capyboop/capygame/commit/87837d5))
 
 - **Compressed Multi-Planet Factory Storage (~85%–93% Smaller Saves):** Capytorio factories reaching `64 KB` now automatically compress off the main thread using native gzip and store each planet and orbital platform independently in your browser's IndexedDB storage—freeing nearly all `localStorage` space, eliminating autosave frame hitches, and skipping redundant re-saves for untouched planets. Switching browser tabs or backgrounding the app on mobile now flushes your latest factory changes reliably without blocking gameplay (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Compact `.json.gz` Backups & Compressed Cloud Sync:** Added a one-click **Export .gz** button alongside **Export JSON** under **Settings -> Saves & App**, cutting huge megabase backups by ~85%–90% while **Import File** and drag-and-drop automatically detect both `.json` and `.json.gz` files. **Google Drive** and **Google Play Games** cloud backups now automatically compress large saves (`> 256 KB`) so sprawling multi-planet factories stay comfortably inside cloud snapshot limits.
