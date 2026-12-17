@@ -1,6 +1,11 @@
 # Changelog
 
-## [1.139.0] - 2026-12-16 ([`v1.139.0`](https://github.com/capyboop/capygame/compare/200b21b...v1.139.0))
+## [1.140.0] - 2026-12-17 ([`v1.140.0`](https://github.com/capyboop/capygame/compare/71878e4...v1.140.0))
+
+- **Unified Compact `.txt` & Single-Planet Save Export:** Replaced the separate **Export JSON** and **Export .gz** buttons under **Settings -> Saves** with a unified **Scope + Format** export control defaulting to a minified pure-ASCII **Compact `.txt`** format (`gzip-base64`, ~85%–90% smaller than raw JSON) alongside **Plain `.json`** and one-click **Copy**. Players can now export their full profile, their entire Capytorio factory, or a **single planet or space platform** to keep shared and diagnostic snapshots lightweight and easy to upload to text-only tools (see the [Capytorio Reference](./CAPYTORIO.md)).
+- **Safe Single-Planet Merge Re-Import & 1-Click Storage Export:** Added a 1-click **Export `.txt`** button next to every planet and space platform row inside **Storage Space Analysis**. Re-importing a single-planet `.txt` or `.json` file via **Import File**, drag-and-drop, or **Paste Save** now opens a confirmation preview that safely merges only that planet into your existing universe—leaving all other planets, Forest/Sanctuary progress, settings, world seeds, and Parkour personal bests untouched (with an opt-in toggle to also update shared player techs, pocket inventory, and blueprints, and full backwards compatibility for existing `.json` and `.json.gz` backups).
+
+## [1.139.0] - 2026-12-16 ([`71878e4`](https://github.com/capyboop/capygame/commit/71878e4))
 
 - **Cleaner Middle-Edge Mining Layouts:** Capytorio autopilot tutorials now place mining exits on the middle edge of each ore patch and build the longest continuous inward row of drills first—filling up to a full yellow belt before starting a second row or patchy edge strips, with zero wasted row gaps (see the [Capytorio Reference](./CAPYTORIO.md)).
 - **Smarter Belt Routing, Module-First Building & Factory-Adjacent Oil Refineries:** Tutorials now build each factory module before connecting its belts and pipes, keep perpendicular crossings over empty open space on the surface instead of placing unnecessary underground belts over grass, eliminate pointless belt detours, and place the Oil Refinery, Sulfur, and Plastic plants close to your main factory and nearby water—pumping Crude Oil longer distances via underground pipes instead of dragging long Coal, Sulfur, and Plastic belts across the map.
